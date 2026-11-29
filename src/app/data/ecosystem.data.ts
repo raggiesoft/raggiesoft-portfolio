@@ -9,32 +9,34 @@
  *
  * 1. What is this file, and what UI views does it power?
  *    `ecosystem.data.ts` holds `POLYGLOT_ECOSYSTEM`—our strongly typed catalog
- *    of all **19 live production web applications** across `michaelpragsdale.com`,
- *    `raggiesoftstudio.com` (+ `/accessibility-studio`), `raggiesoft.dev`,
+ *    of all **21 live production web applications** across `michaelpragsdale.com`,
+ *    `raggiesoftstudio.com` (+ `/accessibility-studio`), `raggiesoft.dev`
+ *    (+ `raggiescript.raggiesoft.dev` & `finsharp.raggiesoft.dev`),
  *    `raggiesoft.com`, and fourteen `*.raggiesoft.com` subdomains.
  *    This single array powers THREE views without duplicating a single string:
  *      - **Home Dossier (`/`)**: Compact scannable cards for recruiter `Cmd+F`.
- *      - **Section Landing Page (`/web-apps`)**: Dedicated 19-application directory
+ *      - **Section Landing Page (`/web-apps`)**: Dedicated 21-application directory
  *        with interactive Role-Lens filtering.
  *      - **Individual Deep-Dive Pages (`/web-apps/:id`)**: Full technical specs
  *        explaining frontend/SSR architecture, static data routing, and exact
  *        code-level WCAG 2.1/2.2 AA & Section 508 web implementations!
  *
- * 2. Why build 19 applications with distinct frameworks instead of one monolith?
+ * 2. Why build 21 applications with distinct frameworks instead of one monolith?
  *    Each property pairs the right tool with its job—Angular 19 Zoneless Signals
  *    for this portfolio, Alpine.js 3 + TypeScript SSG for RaggieSoft Studio and
- *    raggiesoft.dev, PHP 8.5 MVC for SSR hubs, Svelte 5 Runes for live audio
- *    & WebVTT captioning, Next.js 16 + React 19 for accessible `<canvas>` graphs,
- *    Astro 6 & Nuxt 4 for content catalogs, SolidJS/Preact/Mithril/Lit 3 for
- *    fine-grained reactive & Web Component islands, and Fluent UI / IBM Carbon
- *    for desktop companion portals—all with **zero SQL database attack surface**.
+ *    raggiesoft.dev, Help Studio Reference Portal SSG for standalone language docs,
+ *    PHP 8.5 MVC for SSR hubs, Svelte 5 Runes for live audio & WebVTT captioning,
+ *    Next.js 16 + React 19 for accessible `<canvas>` graphs, Astro 6 & Nuxt 4 for
+ *    content catalogs, SolidJS/Preact/Mithril/Lit 3 for fine-grained reactive &
+ *    Web Component islands, and Fluent UI / IBM Carbon for desktop companion
+ *    portals—all with **zero SQL database attack surface**.
  * =============================================================================
  */
 
 import type { EcosystemProperty } from './portfolio.types.ts';
 
 /**
- * Complete dataset for all 19 live production web applications.
+ * Complete dataset for all 21 live production web applications.
  * Notice `import type` above: in modern TypeScript and Node.js 22+/26 native TS
  * execution, `import type` explicitly marks type-only imports so Node erases
  * them cleanly at load time with zero runtime overhead!
@@ -51,22 +53,22 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
     primaryStack: 'Angular 19 (Standalone + Zoneless Signals + TypeScript 5.7) + Native CSS',
     architecturalPattern: 'Multi-Tier Static Pre-Rendered SPA with CSS Cascade Layers (@layer), Subgrid & View Transitions',
     summary:
-      'Built on a dedicated engineering domain combining an all-in-one Cmd+F homepage dossier with 5 section hubs and 37 pre-rendered deep-dive pages using Zoneless Angular Signals and dependency-free CSS.',
+      'Built on a dedicated engineering domain combining an all-in-one Cmd+F homepage dossier with 5 section hubs and 41 pre-rendered deep-dive pages using Zoneless Angular Signals and dependency-free CSS.',
     highlights: [
       'Zero zone.js runtime overhead via provideExperimentalZonelessChangeDetection() and reactive Angular Signals (signal, computed).',
       '100% Native CSS architecture (@layer, CSS Grid subgrid, container queries, light-dark() with prefers-color-scheme and forced-colors fallbacks) with zero CSS framework bloat.',
-      'Pre-renders 43 static HTML route entry points with tailored OpenGraph cards, genuine HTTP 404 routing, and View Transitions focus management.'
+      'Pre-renders 47 static HTML route entry points with tailored OpenGraph cards, genuine HTTP 404 routing, and View Transitions focus management.'
     ],
     tags: ['Angular 19', 'TypeScript 5.7', 'Zoneless Signals', 'CSS @layer', 'CSS Subgrid', 'View Transitions', 'WCAG / Section 508 Web'],
     lenses: ['architecture', 'accessibility'],
     isCurrentSite: true,
     ogTitle: 'michaelpragsdale.com — Angular 19 Zoneless Specs',
     ogDescription:
-      'Architecture and Section 508 web accessibility breakdown of michaelpragsdale.com: Angular 19 Zoneless Signals, CSS @layer/subgrid, and 43 static routes.',
+      'Architecture and Section 508 web accessibility breakdown of michaelpragsdale.com: Angular 19 Zoneless Signals, CSS @layer/subgrid, and 47 static routes.',
     vitalStats: [
       { label: 'Live Domain', value: 'michaelpragsdale.com' },
       { label: 'Frontend Engine', value: 'Angular 19 Standalone (Zoneless Signals)' },
-      { label: 'Pre-Rendered Routes', value: '43 Static HTML + OpenGraph Pages', isBadge: true },
+      { label: 'Pre-Rendered Routes', value: '47 Static HTML + OpenGraph Pages', isBadge: true },
       { label: 'Styling Engine', value: '100% Native CSS (@layer + subgrid)', isBadge: true }
     ],
     deepDiveArchitecture: [
@@ -76,9 +78,9 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
           'Eliminates legacy Zone.js monkey-patching across browser events and timers. Writable signal() state and memoized computed() selectors drive instantaneous filtering and hierarchical route transitions (/ -> /<section> -> /<section>/<slug>).'
       },
       {
-        title: 'Dual-Mode Information Architecture (Cmd+F Dossier + 44 Sub-Routes)',
+        title: 'Dual-Mode Information Architecture (Cmd+F Dossier + 46 Sub-Routes)',
         detail:
-          'Preserves all cards on / so recruiters can scan or Cmd+F any keyword in seconds, while scripts/postbuild-routes.mjs imports this TypeScript dataset directly in Node.js to pre-render 44 sub-route index.html files and a 45-URL sitemap.xml.'
+          'Preserves all cards on / so recruiters can scan or Cmd+F any keyword in seconds, while scripts/postbuild-routes.mjs imports this TypeScript dataset directly in Node.js to pre-render 46 sub-route index.html files and a 47-URL sitemap.xml.'
       },
       {
         title: 'Dependency-Free CSS Cascade Layers & Subgrid Alignment',
@@ -115,11 +117,11 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
     primaryStack: 'Alpine.js 3 + TypeScript + Vite Static SSG + Native <dialog> Lightboxes',
     architecturalPattern: 'Two-Tier Contextual Navigation Static SSG Hosting Product Hubs, VPAT 2.5 Reports & /llms.txt Specs',
     summary:
-      'Dedicated B2B software portal (301 target of installwithoutlimits.com and a11y.raggiesoft.com) uniting RaggieSoft Installer Studio, Accessibility Studio, Help Studio, and the RaggieScript v1.0 language hub.',
+      'Dedicated B2B software portal (301 target of installwithoutlimits.com and a11y.raggiesoft.com) uniting RaggieSoft Installer Studio, Accessibility Studio, Help Studio, Showcase Studio, Book SDK, and the RaggieScript v1.3 language hub.',
     highlights: [
-      'Pre-renders 16+ static TypeScript routes with strict build-time <= 60-char <title> and <= 155-char <meta name="description"> verification gates.',
+      'Pre-renders 22+ static TypeScript routes with strict build-time <= 60-char <title> and <= 155-char <meta name="description"> verification gates.',
       'Implements two-tier contextual desktop navigation that folds cleanly into a single >= 44x44px mobile disclosure drawer (< 768px) with zero double hamburger bars.',
-      'Hosts compiler-emitted HTML5 VPAT 2.5 WCAG 2.2 AA conformance matrices, interactive RaggieScript (.rssc) documentation, and machine-readable /llms.txt specs.'
+      'Hosts compiler-emitted HTML5 VPAT 2.5 WCAG 2.2 AA conformance matrices, offline NIST P-256 ECDSA licensing docs, and machine-readable /llms.txt specs.'
     ],
     tags: ['Alpine.js 3', 'TypeScript', 'Vite Static SSG', 'Win32 C++20 Companion', 'VPAT 2.5 Center', 'WCAG 2.2 AA / Section 508 Web'],
     lenses: ['architecture', 'accessibility', 'devops'],
@@ -179,10 +181,10 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
     primaryStack: 'Alpine.js 3 + TypeScript + Vite Static SSG + ARIA Live Filters',
     architecturalPattern: 'Static Developer Documentation & Open-Source Index Synchronized in 1:1 Lockstep with Studio Toolchains',
     summary:
-      'Dedicated engineering umbrella portal indexing RaggieSoft’s MIT-licensed repositories, RaggieScript v1.0 bytecode/LSP architecture, compiler R&D labs, and machine-readable AI SKILL.md specifications.',
+      'Dedicated engineering umbrella portal indexing RaggieSoft’s MIT-licensed repositories, RaggieScript v1.3 bytecode/LSP/test architecture, Fin# double-entry conservation labs, and machine-readable AI SKILL.md specifications.',
     highlights: [
       'Provides interactive Alpine.js discipline filters backed by semantic <button> groups and aria-live="polite" announcements.',
-      'Documents multi-target compiler engineering across static /MT Win32 C++20, C# / .NET (10/11), JSON-RPC 2.0 Language Servers, and zero-eval() ES2022 runtimes.',
+      'Documents multi-target compiler engineering across static /MT Win32 C++20, C# / .NET 11, JSON-RPC 2.0 Language Servers, and zero-eval() ES2022 runtimes.',
       'Serves deterministic llms.txt and SKILL.md endpoints for developer tooling and automated build verification.'
     ],
     tags: ['Alpine.js 3', 'TypeScript', 'Vite Static SSG', 'RaggieScript LSP / VM', 'Open-Source MIT', 'llms.txt / SKILL.md'],
@@ -1243,6 +1245,134 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
         title: 'Live Vision, Reflow & Tab-Order Emulation Documentation',
         detail:
           'Details how the workstation IDE tests 400% zoom reflow (WCAG 1.4.10), Windows Forced-Colors (High Contrast), and sequential Tab-stop numbering directly against live DOM trees.'
+      }
+    ]
+  },
+  {
+    id: 'raggiescript-docs',
+    shortName: '20 • RaggieScript Docs',
+    name: 'RaggieScript v1.3 Language & Standard Library Reference Portal',
+    domain: 'raggiescript.raggiesoft.dev',
+    url: 'https://raggiescript.raggiesoft.dev',
+    repoUrl: 'https://github.com/raggiesoft',
+    categoryLabel: '20 • Dogfooded Help Studio v0.7 3-Column API Reference Portal',
+    primaryStack: 'RaggieSoft Help Studio (rshbuild.exe C++20 Static SSG) + Ctrl+K Client Search + VPAT 2.5',
+    architecturalPattern: 'Compiler-Generated Three-Column Technical Reference Portal with JSON Search Index & llms.txt',
+    summary:
+      'Canonical standalone documentation subdomain for RaggieScript v1.3 (.rssc)—dogfooded and compiled directly from plain-text .rshp + Markdown sources by RaggieSoft Help Studio (rshbuild.exe) into a fast, zero-database 3-column reference site.',
+    highlights: [
+      'Documents all 17 language chapters, 31 standard-library namespaces, 275+ API calls, RSW701–RSW715 static binder diagnostics, and built-in test runner commands.',
+      'Emits a compact client-side search-index.json (Ctrl+K instant API lookup), sitemap.xml, /llms-full.txt, and an automated HTML5 VPAT 2.5 report (/vpat-2.5.html).',
+      'Served via Nginx with clean extensionless URL routing, genuine =404 handling, and WCAG 2.2 AA Light/Dark/Forced-Colors parity.'
+    ],
+    tags: ['Help Studio SSG (C++20)', 'RaggieScript v1.3', '31 Namespaces', 'Ctrl+K JSON Search', 'VPAT 2.5', 'WCAG 2.2 AA / Section 508 Web'],
+    lenses: ['architecture', 'accessibility', 'devops'],
+    ctaLabel: 'Visit RaggieScript Docs',
+    ogTitle: 'raggiescript.raggiesoft.dev — Language & API Docs Portal',
+    ogDescription:
+      'Architecture of raggiescript.raggiesoft.dev: Help Studio v0.7 3-column Reference Portal SSG for RaggieScript v1.3, 31 namespaces, and llms.txt.',
+    vitalStats: [
+      { label: 'Live Domain', value: 'raggiescript.raggiesoft.dev' },
+      { label: 'Build Compiler', value: 'RaggieSoft Help Studio (rshbuild.exe C++20)' },
+      { label: 'Documented Surface', value: '17 Chapters • 31 Namespaces • 275+ APIs', isBadge: true },
+      { label: 'Compliance Output', value: 'HTML5 VPAT 2.5 + llms-full.txt', isBadge: true }
+    ],
+    deepDiveArchitecture: [
+      {
+        title: 'Dogfooded C++20 Static Portal Compilation (rshbuild.exe)',
+        detail:
+          'Compiles desktop-apps/raggiescript/help/source/raggiescript-docs.rshp into both an offline Named-Pipe F1 help pack (.rshm.json) for Windows IDEs and a standalone static web Reference Portal deployed to Nginx.'
+      },
+      {
+        title: 'Sub-Millisecond Client-Side API Search (search-index.json)',
+        detail:
+          'Pre-indexes every namespace, signature, and diagnostic code at compile time so developers can filter 275+ API calls instantaneously via Ctrl+K without a backend search server.'
+      },
+      {
+        title: 'Clean URL & Inline Markdown Content Negotiation',
+        detail:
+          'Configured in Nginx to resolve clean paths (/ns-sys), serve raw .md specifications inline as UTF-8 text/markdown, and enforce strict =404 status codes.'
+      }
+    ],
+    accessibilityDeepDive: [
+      {
+        title: 'Three-Column Landmark & Sticky TOC Navigation',
+        detail:
+          'Pairs a semantic chapter navigation tree, main article region, and "On This Page" heading outline with keyboard skip links and responsive single-button mobile drawers.'
+      },
+      {
+        title: 'Accessible Ctrl+K Search Dialog & Live Result Counts',
+        detail:
+          'Manages keyboard focus, Arrow-key result selection, Escape dismissal, and aria-live="polite" match announcements for screen-reader users.'
+      },
+      {
+        title: 'Compiler-Verified WCAG 2.2 AA & VPAT 2.5 Self-Audit',
+        detail:
+          'Passes rshbuild.exe compile-time heading, alt-text, table-header, and contrast gates before emitting its own /vpat-2.5.html conformance report.'
+      }
+    ]
+  },
+  {
+    id: 'finsharp-docs',
+    shortName: '21 • Fin# Spec Portal',
+    name: 'Fin# (Financial Sharp) Linear-Type Ledger Specification Portal',
+    domain: 'finsharp.raggiesoft.dev',
+    url: 'https://finsharp.raggiesoft.dev',
+    repoUrl: 'https://github.com/raggiesoft',
+    categoryLabel: '21 • Dogfooded Help Studio v0.7 Language & Type-System Spec Portal',
+    primaryStack: 'RaggieSoft Help Studio (rshbuild.exe C++20 Static SSG) + Linear Type Specs + VPAT 2.5',
+    architecturalPattern: 'Standalone Compiler & Formal Accounting Type-System Reference Portal',
+    summary:
+      'Dedicated specification portal for Fin# (finsc)—RaggieSoft Labs’ experimental domain-specific language applying linear resource types and fixed-point arithmetic to enforce double-entry accounting conservation at compile time.',
+    highlights: [
+      'Details compile-time Conservation of Capital rules (FIN0001–FIN0005) preventing unbalanced debits/credits, silent rounding drops, or IEEE 754 float misuse.',
+      'Compiled from plain-text .rshp + Markdown sources via RaggieSoft Help Studio (rshbuild.exe) with instant Ctrl+K search, sitemap.xml, and /llms.txt.',
+      'Demonstrates cross-domain systems design bridging formal programming-language type theory (.NET / Roslyn) with auditable financial ledger invariants.'
+    ],
+    tags: ['Help Studio SSG (C++20)', 'Fin# (finsc)', 'Linear Type Theory', '.NET Compiler R&D', 'Fixed-Point Ledger', 'WCAG 2.2 AA / Section 508 Web'],
+    lenses: ['architecture', 'accessibility', 'data-etl'],
+    ctaLabel: 'Visit Fin# Spec Portal',
+    ogTitle: 'finsharp.raggiesoft.dev — Fin# Conservation Spec Portal',
+    ogDescription:
+      'Architecture of finsharp.raggiesoft.dev: Help Studio 3-column Reference Portal documenting Fin# linear resource types and compile-time ledgers.',
+    vitalStats: [
+      { label: 'Live Domain', value: 'finsharp.raggiesoft.dev' },
+      { label: 'Build Compiler', value: 'RaggieSoft Help Studio (rshbuild.exe C++20)' },
+      { label: 'Core Invariant', value: 'Compile-Time Debits == Credits (FIN0001)', isBadge: true },
+      { label: 'Numeric Model', value: '128-Bit Scaled Fixed-Point (0 Floats)', isBadge: true }
+    ],
+    deepDiveArchitecture: [
+      {
+        title: 'Linear Resource Types for Monetary Safety (Capital<TCurrency>)',
+        detail:
+          'Models monetary values with Move semantics (no implicit Copy or silent Drop), turning unbalanced journal entries (FIN0002) and unallocated rounding remainders (FIN0005) into compile-time errors.'
+      },
+      {
+        title: 'Zero Binary Floating-Point Enforcement (FIN0003)',
+        detail:
+          'Bans IEEE 754 float/double arithmetic on monetary and rate types at compile time in favor of deterministic 128-bit scaled fixed-point integers and explicit FX settlement bridges (FIN0004).'
+      },
+      {
+        title: 'Shared Help Studio Static Portal Pipeline',
+        detail:
+          'Uses the exact same C++20 rshbuild.exe Reference Portal generator as raggiescript.raggiesoft.dev, proving reusable multi-site documentation tooling with zero JavaScript framework churn.'
+      }
+    ],
+    accessibilityDeepDive: [
+      {
+        title: 'Semantic Diagnostic & Grammar Reference Tables',
+        detail:
+          'Formats compiler error catalogs (FIN0001–FIN0005) and fixed-point rounding matrices with native <table>, <caption>, and <th scope="col/row"> headers.'
+      },
+      {
+        title: 'High-Contrast Code & T-Account Ledger Examples',
+        detail:
+          'Maintains >= 7:1 syntax contrast across Light and Dark OS color schemes and preserves explicit borders under @media (forced-colors: active).'
+      },
+      {
+        title: 'Keyboard-Complete Navigation & 400% Zoom Reflow',
+        detail:
+          'Reflows three-column desktop documentation cleanly to a single vertical column at 320 CSS pixels without horizontal text clipping.'
       }
     ]
   }

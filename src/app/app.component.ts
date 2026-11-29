@@ -17,12 +17,12 @@
  *
  * 2. How does our 3-Tier "Listening Room" Information Architecture work?
  *    To give recruiters both instant `Cmd+F` scannability AND deep engineering
- *    documentation, `syncRouteFromPathname()` routes across **45 URLs**:
+ *    documentation, `syncRouteFromPathname()` routes across **47 URLs**:
  *      - **Tier 1 (`/` — `'dossier'`)**: Complete all-in-one homepage dossier
  *        showing every card across all 5 sections for fast `Cmd+F` search.
  *      - **Tier 2 (`/<section>`)**: Five dedicated section landing hubs
  *        (`/web-apps`, `/case-studies`, `/build-team`, `/experience`, `/education`).
- *      - **Tier 3 (`/<section>/<slug>`)**: 39 individual deep-dive pages (`19`
+ *      - **Tier 3 (`/<section>/<slug>`)**: 41 individual deep-dive pages (`21`
  *        web apps + `6` case studies + `7` CI/CD tools + `4` career roles + `3`
  *        credentials) with sibling switcher pills and circular Prev/Next links!
  *

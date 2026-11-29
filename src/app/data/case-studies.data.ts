@@ -149,33 +149,33 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
   },
   {
     id: 'native-desktop-suite',
-    shortName: 'CASE-03 • .NET 10 & SwiftUI',
+    shortName: 'CASE-03 • C++20/.NET/SwiftUI',
     code: 'CASE-03',
-    title: 'Cross-Platform Native Desktop & Mobile Suite (.NET 10 WPF & Multiplatform SwiftUI)',
+    title: 'Cross-Platform Native Desktop & Mobile Suite (Win32 C++20, .NET 11 WPF & Multiplatform SwiftUI)',
     organization: 'RaggieSoft Media (BookReader, ListeningRoom & Backstage Apps)',
     timeframe: '2025 – 2026',
     lenses: ['architecture', 'accessibility', 'data-etl'],
     problemStatement:
       'Readers and listeners wanted native offline desktop and mobile applications on Windows and Apple devices capable of downloading compressed book/audio archives and synchronizing live chapter soundtracks across apps without bundling a local database server.',
     architecturalSolution:
-      'Engineered parallel native client suites in C# / .NET 10 WPF (Visual Studio 2026 + RaggieSoft Setup Wizard & Inno Setup 7.1.1 installers for Windows x64/ARM64) and multiplatform SwiftUI (Xcode project targeting macOS, iOS, iPadOS, tvOS, and visionOS). Implemented shared core libraries consuming static CDN JSON APIs, bundled 7-Zip offline archive extraction, tri-directional cross-app IPC (Windows Named Pipes and Apple DistributedNotificationCenter / custom URL schemes), and full UIAutomation (Narrator/NVDA) and VoiceOver accessibility.',
+      'Engineered parallel native client suites in Win32 C++20 (static WebView2 BookReader v2.1 & Book SDK), C# / .NET 11 WPF (Visual Studio 2026 + RaggieSoft Setup Wizard & Inno Setup 7.1.1 installers for Windows x64/ARM64), and multiplatform SwiftUI (Xcode project targeting macOS, iOS, iPadOS, tvOS, and visionOS). Implemented shared core libraries consuming static CDN JSON APIs, bundled 7-Zip offline archive extraction, tri-directional cross-app IPC (Windows Named Pipes and Apple DistributedNotificationCenter / custom URL schemes), and full UIAutomation (Narrator/NVDA) and VoiceOver accessibility.',
     quantifiedImpact: [
-      { label: 'Windows Stack', value: 'C# / .NET 10 WPF + Named Pipes IPC' },
+      { label: 'Windows Stack', value: 'Win32 C++20 & .NET 11 WPF + IPC' },
       { label: 'Apple Stack', value: 'Multiplatform SwiftUI + StoreKit 2' },
       { label: 'Assistive Support', value: 'UIAutomation & VoiceOver Ready' }
     ],
-    technologies: ['C#', '.NET 10 WPF', 'SwiftUI', 'Named Pipes IPC', 'UIAutomation', 'VoiceOver', 'Inno Setup 7 / MSI', 'Static JSON APIs'],
+    technologies: ['Win32 C++20', 'C# / .NET 11 WPF', 'SwiftUI', 'Named Pipes IPC', 'UIAutomation', 'VoiceOver', 'Inno Setup 7 / MSI', 'Static JSON APIs'],
     referenceLinks: [
       { label: 'Visit Desktop Launcher Portal (launcher.raggiesoft.com)', url: 'https://launcher.raggiesoft.com' },
       { label: 'Inspect Web Book Companion (books.raggiesoft.com)', url: 'https://books.raggiesoft.com' },
       { label: 'Inspect Web Audio Companion (music.raggiesoft.com)', url: 'https://music.raggiesoft.com' }
     ],
-    ogTitle: 'CASE-03: .NET 10 WPF & SwiftUI Native Suite Specs',
+    ogTitle: 'CASE-03: C++20, .NET 11 & SwiftUI Native Suite Specs',
     ogDescription:
-      'Cross-platform desktop/mobile suite: C#/.NET 10 WPF (Named Pipes IPC, UIAutomation) and multiplatform SwiftUI (VoiceOver) consuming static JSON APIs.',
+      'Cross-platform desktop/mobile suite: Win32 C++20, C#/.NET 11 WPF (Named Pipes IPC, UIAutomation), and SwiftUI (VoiceOver) consuming static JSON APIs.',
     vitalStats: [
       { label: 'Case Identifier', value: 'CASE-03 • Cross-Platform Native Clients' },
-      { label: 'Windows Targets', value: 'Windows 11 x64 & ARM64 (.NET 10 WPF)' },
+      { label: 'Windows Targets', value: 'Windows 11 x64 & ARM64 (C++20 & .NET 11)' },
       { label: 'Apple Targets', value: 'macOS, iOS, iPadOS, tvOS & visionOS', isBadge: true },
       { label: 'Local IPC Transport', value: 'Kernel Named Pipes (0 Open TCP Ports)', isBadge: true }
     ],
@@ -262,30 +262,30 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
   },
   {
     id: 'cascade-protocol-decoupling',
-    shortName: 'CASE-05 • 19-App CI/CD',
+    shortName: 'CASE-05 • 21-App CI/CD',
     code: 'CASE-05',
-    title: '19-Application DRY Web Decoupling & Single-Command CI/CD',
+    title: '21-Application DRY Web Decoupling & Single-Command CI/CD',
     organization: 'RaggieSoft Infrastructure (NYC1 Linux VPS + S3 CDN)',
     timeframe: '2024 – 2026',
     lenses: ['architecture', 'devops', 'data-etl'],
     problemStatement:
       'Hosting corporate licensing, 40+ music albums, serialized books, interactive visualizations, developer/accessibility Studio suites, and an engineering portfolio inside one monolithic repository created tight coupling—while adding SQL databases would increase patching overhead and attack surface.',
     architecturalSolution:
-      'Decoupled the platform into 19 focused web applications (`michaelpragsdale.com`, `raggiesoftstudio.com` + `/accessibility-studio`, `raggiesoft.dev`, `raggiesoft.com`, and fourteen `*.raggiesoft.com` subdomains) with strict DRY role separation (`waystation` as global directory & 404 router, `jessica` as project backstories, `launcher` as consumer desktop hub, `raggiesoftstudio.com` & `raggiesoft.dev` as B2B/engineering portals) backed by flat-file JSON/Markdown repositories plus DigitalOcean Spaces CDN (`assets.raggiesoft.com`). Automated builds, validation, and non-root server deployments via `jenna-sync.sh` and `sarah-deploy.sh`.',
+      'Decoupled the platform into 21 focused web applications (`michaelpragsdale.com`, `raggiesoftstudio.com` + `/accessibility-studio`, `raggiesoft.dev` + `raggiescript.raggiesoft.dev` & `finsharp.raggiesoft.dev`, `raggiesoft.com`, and fourteen `*.raggiesoft.com` subdomains) with strict DRY role separation (`waystation` as global directory & 404 router, `jessica` as project backstories, `launcher` as consumer desktop hub, `raggiesoftstudio.com` & `raggiesoft.dev` as B2B/engineering portals) backed by flat-file JSON/Markdown repositories plus DigitalOcean Spaces CDN (`assets.raggiesoft.com`). Automated builds, validation, and non-root server deployments via `jenna-sync.sh` and `sarah-deploy.sh`.',
     quantifiedImpact: [
       { label: 'SQL Attack Surface', value: '0 Relational Databases' },
-      { label: 'Live Web Applications', value: '19 Decoupled Production Apps' },
+      { label: 'Live Web Applications', value: '21 Decoupled Production Apps' },
       { label: 'Release Workflow', value: 'Automated Pre-Push Build Gates' }
     ],
     technologies: ['Angular 19', 'PHP 8.5 MVC', 'Svelte 5', 'Astro 6', 'Nuxt 4', 'Alpine.js 3', 'Next.js 16', 'IBM Carbon / Web Awesome', 'Nginx', 'DigitalOcean Spaces'],
     referenceLinks: [
       { label: 'Inspect CI/CD Tooling Suite (/build-team)', url: '/build-team' },
-      { label: 'Browse All 19 Web Apps (/web-apps)', url: '/web-apps' },
+      { label: 'Browse All 21 Web Apps (/web-apps)', url: '/web-apps' },
       { label: 'Visit Global Waystation Directory (waystation.raggiesoft.com)', url: 'https://waystation.raggiesoft.com' }
     ],
-    ogTitle: 'CASE-05: 19-App Zero-Database Web & CI/CD Topology',
+    ogTitle: 'CASE-05: 21-App Zero-Database Web & CI/CD Topology',
     ogDescription:
-      'How 19 decoupled web applications run on one hardened Ubuntu/Nginx VPS with zero SQL databases, S3 CDN sync, and automated pre-push build gates.',
+      'How 21 decoupled web applications run on one hardened Ubuntu/Nginx VPS with zero SQL databases, S3 CDN sync, and automated pre-push build gates.',
     vitalStats: [
       { label: 'Case Identifier', value: 'CASE-05 • Cloud & Release Engineering' },
       { label: 'Production Host', value: 'DigitalOcean NYC1 Ubuntu VPS + Nginx' },
@@ -315,7 +315,7 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
       }
     ],
     verificationAndTradeoffs: [
-      'Eliminating relational databases across content/catalog properties removes SQL injection vectors, credential rotation overhead, and RAM-hungry database daemons—allowing a single lean Ubuntu Droplet to serve all 19 Nginx virtual hosts effortlessly.',
+      'Eliminating relational databases across content/catalog properties removes SQL injection vectors, credential rotation overhead, and RAM-hungry database daemons—allowing a single lean Ubuntu Droplet to serve all 21 Nginx virtual hosts effortlessly.',
       'Pull-based deployments on NYC1 avoid storing production SSH private keys inside external CI providers while still promoting verified commits live within minutes.'
     ]
   },
@@ -323,54 +323,54 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     id: 'raggiesoft-installer-studio',
     shortName: 'CASE-06 • RaggieSoft Studio',
     code: 'CASE-06',
-    title: 'RaggieSoft Studio — Native Win32 C++20 Installer & Help Suites, MSI Prism & RaggieScript v1.0',
+    title: 'RaggieSoft Studio — Win32 C++20 Packaging, Help & Showcase Suites, MSI Prism & RaggieScript v1.3',
     organization: 'Open-Source Packaging, Help & Accessibility Suite (raggiesoftstudio.com • MIT)',
     timeframe: '2026 – Present',
     lenses: ['architecture', 'accessibility', 'devops'],
     problemStatement:
       'Authoring enterprise Windows Installer packages and offline F1 documentation traditionally forces teams to choose between multi-thousand-dollar per-seat proprietary suites, runtime-heavy bootstrapper stubs, or retired 1990s compilers (hhc.exe / hcw.exe)—while binary project formats resist Git diffs, screen-reader accessibility, and AI-assisted maintenance.',
     architecturalSolution:
-      'Engineered RaggieSoft Studio (raggiesoftstudio.com & raggiesoft.dev), anchored by zero-dependency static /MT Win32 C++20 and C#/.NET suites across x64 and ARM64: Installer Studio (12-view InstallerStudio.exe IDE, instbuild.exe .rsip/.rsis compiler, 11-style WCAG 2.2 AA SetupWizard.exe bootstrapper, MSI Prism 64-bit read/write SQL editor, rswsfx.exe LZMS self-extractor, and HTML5 VPAT 2.5 emitter), Help Studio (8-view HelpStudio.exe IDE, rshbuild.exe compiler, pure C++20 .CHM ITSF/LZX & WinHelp .HLP LZ77 decompilers + HTML5 sanitizer, and <5ms Named-Pipe RaggieSoftHelp.exe F1 viewer), Accessibility Studio (.NET + Monaco Guided Fix IDE & SARIF 2.1.0 CLI), and RaggieScript v1.0 (.rssc static type binder, RSWBC2 stack bytecode VM, JSON-RPC 2.0 LSP, .NET SDK & ES2022 transpiler).',
+      'Engineered RaggieSoft Studio (raggiesoftstudio.com & raggiesoft.dev), anchored by zero-dependency static /MT Win32 C++20 and C#/.NET 11 suites across x64 and ARM64: Installer Studio (12-view InstallerStudio.exe IDE, instbuild.exe .rsip/.rsis compiler, RsscMsiCa.dll custom actions, MSI Prism 64-bit SQL editor, offline NIST P-256 ECDSA licensing via bcrypt.dll, and HTML5 VPAT 2.5 emitter), Help Studio (9-view HelpStudio.exe IDE, pure C++20 .CHM/.HLP decompilers, Reference Portal SSG, and <5ms Named-Pipe F1 viewer), Showcase Studio & Book SDK (shared C++20 2D WYSIWYG canvas & <1 MB accessible launcher), Accessibility Studio (.NET 11 + Monaco Guided Fix IDE & SARIF 2.1.0 CLI), and RaggieScript v1.3 (31-namespace bytecode VM, LSP, test CLI, .NET SDK & ES2022 transpiler).',
     quantifiedImpact: [
-      { label: 'Shipped Studio Core', value: 'Installer • A11y • Help • RaggieScript' },
+      { label: 'Shipped Studio Core', value: 'Installer • A11y • Help • Showcase' },
       { label: 'Native Outputs', value: 'MSI/MSM/MST/MSP • F1 Help • SARIF' },
       { label: 'Accessibility & AI', value: 'WCAG 2.2 AA VPAT 2.5 + llms.txt' }
     ],
-    technologies: ['Native Win32 C++20 (/MT)', 'C# / .NET (Monaco & SARIF 2.1.0)', 'RaggieScript v1.0 (Bytecode VM & LSP)', 'Windows Installer SQL (msiquery.h)', 'Cabinet LZMS/LZX & ITSF .CHM', 'UIAutomation & Dark Mode Mica', 'HTML5 VPAT 2.5 Report Generation'],
+    technologies: ['Native Win32 C++20 (/MT)', 'C# / .NET 11 (Monaco & SARIF 2.1.0)', 'RaggieScript v1.3 (Bytecode VM, LSP & Test CLI)', 'Windows Installer SQL (msiquery.h)', 'NIST P-256 ECDSA (bcrypt.dll)', 'Shared C++20 2D WYSIWYG Canvas', 'HTML5 VPAT 2.5 Report Generation'],
     referenceLinks: [
       { label: 'Visit RaggieSoft Studio (raggiesoftstudio.com)', url: 'https://raggiesoftstudio.com' },
       { label: 'Visit Developer Hub (raggiesoft.dev)', url: 'https://raggiesoft.dev' },
       { label: 'View Installer Studio on GitHub (MIT)', url: 'https://github.com/raggiesoft/installer-studio' }
     ],
-    ogTitle: 'CASE-06: RaggieSoft Studio — C++20 MSI, Help & RaggieScript',
+    ogTitle: 'CASE-06: RaggieSoft Studio — C++20, Help & RaggieScript',
     ogDescription:
-      'Zero-dependency Win32 C++20 Installer & Help Studios, MSI Prism SQL editor, RaggieScript v1.0 LSP/VM, and WCAG 2.2 AA VPAT 2.5 conformance tooling.',
+      'Zero-dependency Win32 C++20 Installer, Help & Showcase Studios, MSI Prism SQL editor, RaggieScript v1.3, and WCAG 2.2 AA VPAT 2.5 tooling.',
     vitalStats: [
       { label: 'Case Identifier', value: 'CASE-06 • RaggieSoft Studio Suite' },
       { label: 'Suite Portals', value: 'raggiesoftstudio.com • raggiesoft.dev' },
-      { label: 'Native Toolchains', value: 'Installer • Accessibility • Help • RaggieScript', isBadge: true },
+      { label: 'Native Toolchains', value: 'Installer • A11y • Help • Showcase • Book SDK', isBadge: true },
       { label: 'Compliance Outputs', value: 'MSI/MSM/MST/MSP + VPAT 2.5 + SARIF 2.1', isBadge: true }
     ],
     implementationSteps: [
       {
-        title: '1. Comment-Preserving Plain-Text ASTs (.rsip, .rsis, .rshp) & constexpr AI Specs',
+        title: '1. Comment-Preserving Plain-Text ASTs (.rsip, .rsis, .rshp, .rssp) & Shared 2D WYSIWYG Canvas',
         detail:
-          'Designed human-readable, Git-diffable project grammars backed by lossless line-token ASTs so GUI edits in InstallerStudio.exe (12 views) and HelpStudio.exe (8 views) preserve 100% of developer comments, while constexpr schema tables emit JSON diagnostics and llms.txt / SKILL.md agent specs (--emit-ai-spec).'
+          'Designed Git-diffable project grammars backed by lossless line-token ASTs and a shared header-only C++20 2D WYSIWYG canvas designer (RaggieSoftVisualCanvas.hpp) across InstallerStudio.exe and ShowcaseStudio.exe, while constexpr schema tables emit llms.txt / SKILL.md agent specs (--emit-ai-spec).'
       },
       {
-        title: '2. Direct Windows SDK Relational SQL, LZMS/LZX Cabinets & MSI Prism (msiprism.exe)',
+        title: '2. Direct Windows SDK SQL, Offline P-256 ECDSA Licensing & MSI Prism (msiprism.exe)',
         detail:
-          'Calls MsiOpenDatabaseW, MsiDatabaseOpenViewW, MsiDatabaseGenerateTransformW, and FCICreate directly from static /MT C++20 to build x64/ARM64 .msi installers, .msm Merge Modules, .mst Transforms, and msdelta.dll .msp Patches—paired with MSI Prism, a full 64-bit read/write relational SQL DDL/DML editor.'
+          'Calls MsiOpenDatabaseW, MsiDatabaseOpenViewW, FCICreate, and bcrypt.dll ECDSA P-256 directly from static /MT C++20 to build x64/ARM64 .msi/.msm/.mst/.msp packages, RsscMsiCa.dll custom actions, 100% offline .rswlic licenses, and MSI Prism (a 64-bit read/write SQL DDL/DML editor).'
       },
       {
-        title: '3. Pure C++20 Legacy .CHM / WinHelp .HLP Decompilers & Sub-5ms Named-Pipe F1 Help',
+        title: '3. Pure C++20 .CHM / .HLP Decompilers, Reference Portal SSG & Named-Pipe F1 Help',
         detail:
-          'Implemented clean-room C++20 ITSF v3 + LZX Huffman (.chm) and WinHelp 3.1/4.0 B+ tree + LZ77 (.hlp/.cnt) decompilers with a Word/FrontPage HTML5 sanitizer in Help Studio, compiling modular help packs served across all Studio IDEs by a <650 KB RaggieSoftHelp.exe viewer over Named Pipe IPC.'
+          'Implemented clean-room C++20 ITSF v3 + LZX Huffman (.chm) and WinHelp LZ77 (.hlp/.cnt) decompilers in Help Studio, compiling both <650 KB Named-Pipe F1 help packs and standalone 3-column static web Reference Portals (dogfooded on raggiescript.raggiesoft.dev and finsharp.raggiesoft.dev).'
       },
       {
-        title: '4. RaggieScript v1.0 (.rssc) Multi-Target SDK, Accessible SetupWizard & Auto-VPAT 2.5',
+        title: '4. RaggieScript v1.3 (.rssc) Multi-Target SDK, Accessible SetupWizard & VPAT 2.5 Reports',
         detail:
-          'Built a gradually typed scripting & declarative Per-Monitor V2 DPI Wizard UI language featuring compile-time diagnostics (RSW701–RSW715), RSWBC2 linear stack bytecode, a JSON-RPC 2.0 Language Server (lsp), .NET Core SDK, zero-eval() ES2022 transpiler, and automated HTML5 VPAT 2.5 conformance generation (--emit-vpat).'
+          'Built a gradually typed scripting & declarative Per-Monitor V2 DPI Wizard UI language featuring 31 standard-library namespaces, RSWBC2 linear stack bytecode, JSON-RPC 2.0 LSP, built-in test CLI, .NET Host SDK, zero-eval() ES2022 transpiler, and HTML5 VPAT 2.5 report generation (--emit-vpat).'
       }
     ],
     verificationAndTradeoffs: [

@@ -10,7 +10,7 @@
  * 1. What is this file, and what views does it power?
  *    `build-team.data.ts` documents the **7 modular CLI & server components**
  *    that provision workstations, compile Markdown routes, master audio/WebVTT
- *    captions, enforce pre-push build gates, and deploy 19 web applications:
+ *    captions, enforce pre-push build gates, and deploy 21 web applications:
  *      1. `michael`      -> `brooke.sh` & `backup.sh` (Workstation Bootstrap & Sync)
  *      2. `paige`        -> `paige.php` (Markdown Manuscript & Search Compiler)
  *      3. `jessica`      -> `NYC1 Ubuntu VPS` (Hardened Linux & 19 Nginx Vhosts)
@@ -73,10 +73,10 @@ export const DEVOPS_CONSTRUCTS: readonly DevOpsConstruct[] = [
     roleTitle: 'Hardened Ubuntu Linux, Nginx & PHP 8.5-FPM Production Host',
     stack: 'Ubuntu Linux • Nginx • PHP 8.5-FPM • UFW / Ed25519 SSH',
     summary:
-      'Consolidated DigitalOcean production Droplet in NYC1 serving all 19 web applications behind Cloudflare TLS 1.3, strict CSP headers, and isolated virtual host configurations.',
+      'Consolidated DigitalOcean production Droplet in NYC1 serving all 21 web applications behind Cloudflare TLS 1.3, strict CSP headers, and isolated virtual host configurations.',
     capabilities: [
       'Enforces Ed25519 SSH key-only authentication, UFW perimeter firewall rules, and zero open database ports.',
-      'Serves 19 Nginx virtual hosts (/var/www/*) with immutable static asset caching, clean 301 edge redirects, and PHP 8.5-FPM worker pools.',
+      'Serves 21 Nginx virtual hosts (/var/www/*) with immutable static asset caching, clean 301 edge redirects, and PHP 8.5-FPM worker pools.',
       'Version-controls all server virtual host definitions inside a dedicated nginx-config repository.'
     ],
     profileSlug: 'jessica',
@@ -183,7 +183,7 @@ export const BUILD_TEAM_OVERVIEW = {
     {
       step: '05 • Hardened Edge & Gateway Serving',
       command: 'NYC1 Nginx -> amanda/elara.php',
-      outcome: 'Serves all 19 Nginx virtual hosts behind Cloudflare TLS 1.3, CSP headers, and isolated PHP 8.5 front-controller routing.'
+      outcome: 'Serves all 21 Nginx virtual hosts behind Cloudflare TLS 1.3, CSP headers, and isolated PHP 8.5 front-controller routing.'
     }
   ]
 } as const;
@@ -333,10 +333,10 @@ export const BUILD_TEAM_PROFILES: readonly BuildTeamMember[] = [
     stackBadge: 'Ubuntu Linux • Nginx • PHP 8.5-FPM • UFW / TLS 1.3',
     quote: 'Consolidating static and SSR virtual hosts onto a hardened, database-free Linux VPS keeps cloud costs low and security tight.',
     cardSummary:
-      'Production Ubuntu Linux server in DigitalOcean NYC1 hosting all 19 Nginx virtual hosts, PHP 8.5-FPM worker pools, TLS origin certificates, and UFW perimeter rules.',
+      'Production Ubuntu Linux server in DigitalOcean NYC1 hosting all 21 Nginx virtual hosts, PHP 8.5-FPM worker pools, TLS origin certificates, and UFW perimeter rules.',
     ogTitle: 'NYC1 Linux & Nginx Production Host | CI/CD Suite',
     ogDescription:
-      'Hardened Ubuntu Linux VPS on DigitalOcean NYC1 serving 19 Nginx virtual hosts, PHP 8.5-FPM worker pools, TLS 1.3 origin certs, and CSP headers.',
+      'Hardened Ubuntu Linux VPS on DigitalOcean NYC1 serving 21 Nginx virtual hosts, PHP 8.5-FPM worker pools, TLS 1.3 origin certs, and CSP headers.',
     ogImageUrl: DEFAULT_OG_IMG,
     vitalStats: [
       { label: 'Region & IPv4', value: 'DigitalOcean NYC1 (142.93.244.239)' },
@@ -346,7 +346,7 @@ export const BUILD_TEAM_PROFILES: readonly BuildTeamMember[] = [
     ],
     technicalHeading: 'Multi-Tenant Nginx Virtual Hosting & Edge Hardening',
     technicalIntro:
-      'Rather than paying per-seat SaaS hosting fees for 19 separate domains and subdomains, all web properties run on a single hardened Ubuntu VPS paired with Cloudflare CDN and DigitalOcean Spaces:',
+      'Rather than paying per-seat SaaS hosting fees for 21 separate domains and subdomains, all web properties run on a single hardened Ubuntu VPS paired with Cloudflare CDN and DigitalOcean Spaces:',
     technicalCapabilities: [
       {
         title: 'SSH, VPC & Firewall Hardening',
@@ -499,7 +499,7 @@ export const BUILD_TEAM_PROFILES: readonly BuildTeamMember[] = [
     operationsHeading: 'Preventing Partial Releases Across Micro-Properties',
     operationsLead: 'Coordinating shared assets, sitemaps, and frontend bundles in a single deterministic workflow.',
     operationsParagraphs: [
-      'Operating 19 distinct web applications gives each domain the right tool for its job, but manual per-repo deployments would quickly cause version drift or missing CDN assets.',
+      'Operating 21 distinct web applications gives each domain the right tool for its job, but manual per-repo deployments would quickly cause version drift or missing CDN assets.',
       'Centralizing pre-push checks in jenna-sync.sh guarantees that TypeScript compiler errors, broken OpenGraph tags, or invalid sitemaps halt the release locally before any commit reaches GitHub or the production server.'
     ],
     terminalBlock: {
