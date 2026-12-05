@@ -41,7 +41,7 @@ export const EXECUTIVE_PROFILE = {
   location: 'Norfolk / Virginia Beach, VA (Hampton Roads)',
   statusBadge: 'Available for W-2 Full-Stack Web, Software & Web Accessibility Roles',
   executiveSummary:
-    'Full-Stack Web Developer and Web Accessibility Engineer combining source-level PLE and Canvas LMS web accessibility engineering at Old Dominion University, public-facing municipal operations with the City of Virginia Beach, and continuous hands-on software development. Author and maintainer of the open-source Stardust Engine CMS and RaggieSoft Studio developer suite—spanning Accessibility Studio (.NET 11 + Monaco/SARIF), Installer Studio (C++20 MSI + offline ECDSA licensing + VPAT 2.5 report generation), Help Studio (.CHM/.HLP + Reference Portal SSG + F1 IPC), Showcase Studio & Book SDK (shared C++20 2D WYSIWYG canvas), and RaggieScript v1.3—alongside 21 decoupled zero-database web applications and companion Win32 C++20, C#/.NET 11, and SwiftUI client apps.',
+    'Full-Stack Web Developer and Web Accessibility Engineer combining source-level PLE and Canvas LMS web accessibility engineering at Old Dominion University, public-facing municipal operations with the City of Virginia Beach, and continuous hands-on software development. Author of the RaggieSoft Studio software delivery and accessibility platform (raggiesoftstudio.com — Installer Studio Open Technical Preview 1, MPL-2.0 Prism & Capsule, Accessibility Studio, Help Studio, Showcase Studio, and MIT Publishing Studio) and open-source Stardust Engine CMS & RaggieScript (.rssc) on raggiesoft.dev—alongside 21 decoupled zero-database web applications and companion Win32 C++20, C#/.NET 11, and SwiftUI client apps.',
   valueProposition:
     'I focus on three practical engineering standards across every project: code-level WCAG 2.1/2.2 AA and Section 508 web accessibility in semantic HTML5 and WAI-ARIA, fast static-first performance, and clear, well-documented code that teams can maintain.',
   assets: {
@@ -129,7 +129,7 @@ export const ROLE_LENSES: readonly RoleLensOption[] = [
     id: 'architecture',
     label: 'Full-Stack & Native Apps',
     shortDescription:
-      'Focused on multi-framework web apps (TypeScript, Angular 19, PHP 8.5 MVC, React 19 / Next.js 16, Svelte 5, Astro 6, Nuxt 4, Alpine.js 3, SolidJS, Preact, Mithril, Lit 3, Fluent UI, IBM Carbon), C#/.NET 11 WinForms/WPF, Win32 C++20 & SwiftUI software, and RaggieScript v1.3 LSP/VM tooling.'
+      'Focused on multi-framework web apps (TypeScript, Angular 19, PHP 8.5 MVC, React 19 / Next.js 16, Svelte 5, Astro 6, Nuxt 4, Alpine.js 3, SolidJS, Preact, Mithril, Lit 3, Fluent UI, IBM Carbon), C#/.NET 11 WinForms/WPF, Win32 C++20 & SwiftUI software, and RaggieScript (.rssc) LSP/VM tooling.'
   },
   {
     id: 'accessibility',
@@ -213,7 +213,7 @@ export const EXPERIENCE_TIMELINE: readonly ExperienceEntry[] = [
       'Authored RaggieSoft Studio (raggiesoftstudio.com, Common Paper SLA v1.1 + MPL-2.0 utilities + MIT compilers) across Windows 11 x64 & ARM64: Installer Studio (shipped Open Technical Preview 1 — Win32 C++20 IDE, MPL-2.0 Prism SQL editor & Capsule archiver, .msi/.msm/.mst/.msp compiler, offline P-256 ECDSA licensing, 20-chapter F1 Help & HTML5 VPAT 2.5 report generation), Accessibility Studio (.NET WinForms + Monaco Guided Fix IDE & SARIF 2.1.0 CLI), Help Studio, Showcase Studio, and MIT-licensed RaggieScript (.rssc) on raggiesoft.dev.',
       'Engineered offline-capable companion apps in Win32 C++20 (static WebView2), C# / .NET 11 WPF (Named Pipes IPC, UIAutomation), and multiplatform SwiftUI (VoiceOver), and automated multi-repo build verification, FFmpeg audio normalization, WebVTT caption checks, S3 CDN sync, and non-root Ubuntu/Nginx deployments.'
     ],
-    technologies: ['TypeScript', 'PHP 8.5', 'CSS (Container Queries, Subgrid)', 'Angular 19', 'React 19 / Next.js', 'Svelte 5 / Alpine.js', 'REST/JSON APIs', 'C# / .NET 11 (WinForms & WPF)', 'Win32 C++20 / SwiftUI', 'RaggieSoft Studio (MSI, VPAT 2.5, SARIF, RaggieScript v1.3)', 'Linux / Nginx', 'WCAG / Section 508 Web'],
+    technologies: ['TypeScript', 'PHP 8.5', 'CSS (Container Queries, Subgrid)', 'Angular 19', 'React 19 / Next.js', 'Svelte 5 / Astro / Alpine.js', 'REST/JSON APIs', 'C# / .NET 11 (WinForms & WPF)', 'Win32 C++20 / SwiftUI', 'RaggieSoft Studio (MSI, VPAT 2.5, SARIF, Prism, RaggieScript)', 'Linux / Nginx', 'WCAG / Section 508 Web'],
     ogTitle: 'RaggieSoft Media — Full-Stack & Open-Source Role',
     ogDescription:
       'Independent Full-Stack Web Developer & Open-Source Maintainer (2008–Present): 21 live web apps, RaggieSoft Studio, Stardust CMS, .NET 11, C++20 & SwiftUI.',
@@ -237,7 +237,7 @@ export const EXPERIENCE_TIMELINE: readonly ExperienceEntry[] = [
       {
         title: 'RaggieSoft Studio (raggiesoftstudio.com) & Cross-Platform Client Suites',
         detail:
-          'Built Installer Studio (Win32 C++20 MSI/MSM/MST/MSP compiler, 12-view IDE, MSI Prism SQL editor, RsscMsiCa.dll custom actions, offline P-256 ECDSA licensing & VPAT 2.5 emitter), Help Studio (.CHM/.HLP decompilers, Reference Portal SSG & Named-Pipe F1 viewer), Showcase Studio & Book SDK (shared C++20 2D WYSIWYG canvas & <1 MB accessible launcher), RaggieScript v1.3 (31-namespace bytecode VM, LSP, test CLI, .NET SDK & ES2022 transpiler), and companion Win32 C++20, .NET 11 WPF + SwiftUI apps.'
+          'Built Installer Studio (Open Technical Preview 1 — Win32 C++20 MSI/MSM/MST/MSP & Setup.exe compiler, 12-view IDE, MPL-2.0 RaggieSoft Prism SQL/ICE editor & Capsule LZMS archiver, RsscMsiCa.dll custom actions, offline P-256 ECDSA licensing & VPAT 2.5 emitter), Help Studio (.CHM/.HLP decompilers, Reference Portal SSG & Named-Pipe F1 viewer), Showcase Studio & MIT Publishing Studio (shared C++20 2D WYSIWYG canvas & switchable commercial UI shell), MIT RaggieScript (.rssc 31-namespace bytecode VM, LSP, test CLI, .NET SDK & ES2022 transpiler), and companion Win32 C++20, .NET 11 WPF + SwiftUI apps.'
       },
       {
         title: 'Hardened Linux Hosting & Deterministic CI/CD Automation',

@@ -23,7 +23,8 @@
  *
  * 2. Why build 21 applications with distinct frameworks instead of one monolith?
  *    Each property pairs the right tool with its job—Angular 19 Zoneless Signals
- *    for this portfolio, Alpine.js 3 + TypeScript SSG for RaggieSoft Studio and
+ *    for this portfolio, Astro + Tailwind CSS v4 Static SSG for the buyer-focused
+ *    RaggieSoft Studio enterprise portal, Alpine.js 3 + TypeScript SSG for
  *    raggiesoft.dev, Help Studio Reference Portal SSG for standalone language docs,
  *    PHP 8.5 MVC for SSR hubs, Svelte 5 Runes for live audio & WebVTT captioning,
  *    Next.js 16 + React 19 for accessible `<canvas>` graphs, Astro 6 & Nuxt 4 for
@@ -53,22 +54,22 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
     primaryStack: 'Angular 19 (Standalone + Zoneless Signals + TypeScript 5.7) + Native CSS',
     architecturalPattern: 'Multi-Tier Static Pre-Rendered SPA with CSS Cascade Layers (@layer), Subgrid & View Transitions',
     summary:
-      'Built on a dedicated engineering domain combining an all-in-one Cmd+F homepage dossier with 5 section hubs and 41 pre-rendered deep-dive pages using Zoneless Angular Signals and dependency-free CSS.',
+      'Built on a dedicated engineering domain combining an all-in-one Cmd+F homepage dossier with a RaggieSoft Studio flagship explainer, 5 section hubs, and 41 pre-rendered deep-dive pages using Zoneless Angular Signals and dependency-free CSS.',
     highlights: [
       'Zero zone.js runtime overhead via provideExperimentalZonelessChangeDetection() and reactive Angular Signals (signal, computed).',
       '100% Native CSS architecture (@layer, CSS Grid subgrid, container queries, light-dark() with prefers-color-scheme and forced-colors fallbacks) with zero CSS framework bloat.',
-      'Pre-renders 47 static HTML route entry points with tailored OpenGraph cards, genuine HTTP 404 routing, and View Transitions focus management.'
+      'Pre-renders 48 static HTML route entry points with tailored OpenGraph cards, genuine HTTP 404 routing, and View Transitions focus management.'
     ],
     tags: ['Angular 19', 'TypeScript 5.7', 'Zoneless Signals', 'CSS @layer', 'CSS Subgrid', 'View Transitions', 'WCAG / Section 508 Web'],
     lenses: ['architecture', 'accessibility'],
     isCurrentSite: true,
     ogTitle: 'michaelpragsdale.com — Angular 19 Zoneless Specs',
     ogDescription:
-      'Architecture and Section 508 web accessibility breakdown of michaelpragsdale.com: Angular 19 Zoneless Signals, CSS @layer/subgrid, and 47 static routes.',
+      'Architecture and Section 508 web accessibility breakdown of michaelpragsdale.com: Angular 19 Zoneless Signals, CSS @layer/subgrid, and 48 static routes.',
     vitalStats: [
       { label: 'Live Domain', value: 'michaelpragsdale.com' },
       { label: 'Frontend Engine', value: 'Angular 19 Standalone (Zoneless Signals)' },
-      { label: 'Pre-Rendered Routes', value: '47 Static HTML + OpenGraph Pages', isBadge: true },
+      { label: 'Pre-Rendered Routes', value: '48 Static HTML + OpenGraph Pages', isBadge: true },
       { label: 'Styling Engine', value: '100% Native CSS (@layer + subgrid)', isBadge: true }
     ],
     deepDiveArchitecture: [
@@ -78,9 +79,9 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
           'Eliminates legacy Zone.js monkey-patching across browser events and timers. Writable signal() state and memoized computed() selectors drive instantaneous filtering and hierarchical route transitions (/ -> /<section> -> /<section>/<slug>).'
       },
       {
-        title: 'Dual-Mode Information Architecture (Cmd+F Dossier + 46 Sub-Routes)',
+        title: 'Dual-Mode Information Architecture (Cmd+F Dossier + 47 Sub-Routes)',
         detail:
-          'Preserves all cards on / so recruiters can scan or Cmd+F any keyword in seconds, while scripts/postbuild-routes.mjs imports this TypeScript dataset directly in Node.js to pre-render 46 sub-route index.html files and a 47-URL sitemap.xml.'
+          'Preserves all cards on / so recruiters can scan or Cmd+F any keyword in seconds, while scripts/postbuild-routes.mjs imports this TypeScript dataset directly in Node.js to pre-render 47 sub-route index.html files and a 48-URL sitemap.xml.'
       },
       {
         title: 'Dependency-Free CSS Cascade Layers & Subgrid Alignment',
@@ -180,11 +181,11 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
     primaryStack: 'Alpine.js 3 + TypeScript + Vite Static SSG + ARIA Live Filters',
     architecturalPattern: 'Static Developer Documentation & Open-Source Index Synchronized in 1:1 Lockstep with Studio Toolchains',
     summary:
-      'Dedicated engineering umbrella portal indexing RaggieSoft’s MIT-licensed repositories, RaggieScript v1.3 bytecode/LSP/test architecture, Fin# double-entry conservation labs, and machine-readable AI SKILL.md specifications.',
+      'Dedicated engineering umbrella portal indexing RaggieSoft’s MIT-licensed repositories, RaggieScript (.rssc) bytecode/LSP/test architecture, Switchable UI Shell (/ui-shell), Fin# double-entry conservation labs, and CC BY 4.0 AI SKILL.md specifications.',
     highlights: [
-      'Provides interactive Alpine.js discipline filters backed by semantic <button> groups and aria-live="polite" announcements.',
+      'Provides interactive Alpine.js discipline filters and a live Switchable UI Shell showcase (/ui-shell) backed by semantic <button> groups and aria-live="polite" announcements.',
       'Documents multi-target compiler engineering across static /MT Win32 C++20, C# / .NET 11, JSON-RPC 2.0 Language Servers, and zero-eval() ES2022 runtimes.',
-      'Serves deterministic llms.txt and SKILL.md endpoints for developer tooling and automated build verification.'
+      'Serves deterministic CC BY 4.0 schemas, llms.txt, and SKILL.md endpoints for developer tooling and automated build verification.'
     ],
     tags: ['Alpine.js 3', 'TypeScript', 'Vite Static SSG', 'RaggieScript LSP / VM', 'Open-Source MIT', 'llms.txt / SKILL.md'],
     lenses: ['architecture', 'accessibility', 'devops'],
@@ -201,8 +202,8 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
     deepDiveArchitecture: [
       {
         title: '1:1 Lockstep Engineering Index Across Web & Native Repos',
-        detail:
-          'Acts as the technical engineering counterpart to raggiesoftstudio.com—indexing source repositories, RaggieScript v1.0 bytecode/LSP internals, compiler labs, and architectural notes in one fast static site.'
+    detail:
+          'Acts as the technical engineering counterpart to raggiesoftstudio.com—indexing source repositories, RaggieScript (.rssc) bytecode/LSP internals, compiler labs, and architectural notes in one fast static site.'
       },
       {
         title: 'Build-Time SEO & Metadata Length Assertions',
@@ -1250,26 +1251,26 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
   {
     id: 'raggiescript-docs',
     shortName: '20 • RaggieScript Docs',
-    name: 'RaggieScript v1.3 Language & Standard Library Reference Portal',
+    name: 'RaggieScript Language & Standard Library Reference Portal',
     domain: 'raggiescript.raggiesoft.dev',
     url: 'https://raggiescript.raggiesoft.dev',
     repoUrl: 'https://github.com/raggiesoft',
-    categoryLabel: '20 • Dogfooded Help Studio v0.7 3-Column API Reference Portal',
+    categoryLabel: '20 • Dogfooded Help Studio 3-Column API Reference Portal',
     primaryStack: 'RaggieSoft Help Studio (rshbuild.exe C++20 Static SSG) + Ctrl+K Client Search + VPAT 2.5',
     architecturalPattern: 'Compiler-Generated Three-Column Technical Reference Portal with JSON Search Index & llms.txt',
     summary:
-      'Canonical standalone documentation subdomain for RaggieScript v1.3 (.rssc)—dogfooded and compiled directly from plain-text .rshp + Markdown sources by RaggieSoft Help Studio (rshbuild.exe) into a fast, zero-database 3-column reference site.',
+      'Canonical standalone documentation subdomain for RaggieScript (.rssc)—dogfooded and compiled directly from plain-text .rshp + Markdown sources by RaggieSoft Help Studio (rshbuild.exe) into a fast, zero-database 3-column reference site.',
     highlights: [
       'Documents all 17 language chapters, 31 standard-library namespaces, 275+ API calls, RSW701–RSW715 static binder diagnostics, and built-in test runner commands.',
       'Emits a compact client-side search-index.json (Ctrl+K instant API lookup), sitemap.xml, /llms-full.txt, and an automated HTML5 VPAT 2.5 report (/vpat-2.5.html).',
       'Served via Nginx with clean extensionless URL routing, genuine =404 handling, and WCAG 2.2 AA Light/Dark/Forced-Colors parity.'
     ],
-    tags: ['Help Studio SSG (C++20)', 'RaggieScript v1.3', '31 Namespaces', 'Ctrl+K JSON Search', 'VPAT 2.5', 'WCAG 2.2 AA / Section 508 Web'],
+    tags: ['Help Studio SSG (C++20)', 'RaggieScript (.rssc)', '31 Namespaces', 'Ctrl+K JSON Search', 'VPAT 2.5', 'WCAG 2.2 AA / Section 508 Web'],
     lenses: ['architecture', 'accessibility', 'devops'],
     ctaLabel: 'Visit RaggieScript Docs',
     ogTitle: 'raggiescript.raggiesoft.dev — Language & API Docs Portal',
     ogDescription:
-      'Architecture of raggiescript.raggiesoft.dev: Help Studio v0.7 3-column Reference Portal SSG for RaggieScript v1.3, 31 namespaces, and llms.txt.',
+      'Architecture of raggiescript.raggiesoft.dev: Help Studio 3-column Reference Portal SSG for RaggieScript (.rssc), 31 namespaces, and llms.txt.',
     vitalStats: [
       { label: 'Live Domain', value: 'raggiescript.raggiesoft.dev' },
       { label: 'Build Compiler', value: 'RaggieSoft Help Studio (rshbuild.exe C++20)' },
@@ -1318,7 +1319,7 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
     domain: 'finsharp.raggiesoft.dev',
     url: 'https://finsharp.raggiesoft.dev',
     repoUrl: 'https://github.com/raggiesoft',
-    categoryLabel: '21 • Dogfooded Help Studio v0.7 Language & Type-System Spec Portal',
+    categoryLabel: '21 • Dogfooded Help Studio Language & Type-System Spec Portal',
     primaryStack: 'RaggieSoft Help Studio (rshbuild.exe C++20 Static SSG) + Linear Type Specs + VPAT 2.5',
     architecturalPattern: 'Standalone Compiler & Formal Accounting Type-System Reference Portal',
     summary:

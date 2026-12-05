@@ -191,8 +191,8 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
       ]
     },
     {
-      pillarCode: 'PILLAR 02 • ACCESSIBILITY & DOCUMENT CONFORMANCE',
-      title: 'Shift-Left WCAG 2.2 AA Remediation & Tagged PDF/UA-1 Publishing',
+      pillarCode: 'PILLAR 02 • ACCESSIBILITY & SPECIFICATION CONFORMANCE',
+      title: 'Shift-Left Source-Code WCAG 2.2 AA & Section 508 Engineering',
       executiveOutcome:
         'Catch accessibility defects in source code and compile audit-ready Section 508 deliverables.',
       tools: [
@@ -209,16 +209,16 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
           statusBadge: 'In Active Development',
           cliAndSchema: 'rsdoc.exe • .rsdp',
           summary:
-            'Deterministic Markdown/DOCX-to-tagged PDF/UA-1 (ISO 14289-1) and accessible HTML5 specification compiler.',
+            'Deterministic Markdown-to-structured print and accessible HTML5 specification compiler with automated heading and table verification.',
           studioUrl: 'https://raggiesoftstudio.com/document-studio'
         }
       ]
     },
     {
       pillarCode: 'PILLAR 03 • ENTERPRISE ENABLEMENT, HELP & LOCALIZATION',
-      title: 'Accessible Workforce Training, Offline F1 Help & String Localization',
+      title: 'Accessible Workforce Enablement, Offline F1 Help & String Localization',
       executiveOutcome:
-        'Deliver air-gapped F1 help packs, SCORM/cmi5 training, and localized UI catalogs from plain text.',
+        'Deliver air-gapped F1 help packs, WebVTT-captioned training modules, and localized UI catalogs from plain text.',
       tools: [
         {
           name: 'RaggieSoft Help Studio',
@@ -233,7 +233,7 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
           statusBadge: 'In Active Development',
           cliAndSchema: 'rstbuild.exe • .rstp',
           summary:
-            'Plain-text Markdown + WebVTT compiler producing WCAG 2.2 AA SCORM 1.2, SCORM 2004, xAPI, and cmi5 e-learning packages.',
+            'Plain-text Markdown + WebVTT compiler producing WCAG 2.2 AA interactive HTML5 training packages for enterprise LMS deployments.',
           studioUrl: 'https://raggiesoftstudio.com/training-studio'
         },
         {
