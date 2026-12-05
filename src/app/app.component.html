@@ -171,6 +171,16 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
           <li>
             <a
               class="nav-link"
+              href="/raggiesoft-studio"
+              [attr.aria-current]="isStudioSection() ? 'page' : null"
+              (click)="navigateInternal('/raggiesoft-studio', $event)"
+            >
+              RaggieSoft Studio
+            </a>
+          </li>
+          <li>
+            <a
+              class="nav-link"
               href="/web-apps"
               [attr.aria-current]="isWebAppsSection() ? 'page' : null"
               (click)="navigateInternal('/web-apps', $event)"
@@ -412,6 +422,66 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
         </div>
       </aside>
     </div>
+  </section>
+
+  <!-- Flagship Systems & Accessibility Platform Spotlight: RaggieSoft Studio -->
+  <section id="raggiesoft-studio-spotlight" class="dossier-section" style="padding-block-end: 0.5rem;">
+    <article
+      class="case-study-card"
+      style="border-inline-start: 4px solid var(--accent-primary);"
+      aria-labelledby="studio-spotlight-heading"
+    >
+      <div class="card-header-top">
+        <span class="eyebrow-label">{{ studioExplainer.eyebrow }}</span>
+        <span class="domain-badge">Open Technical Preview 1 • x64 &amp; ARM64</span>
+      </div>
+
+      <h2 id="studio-spotlight-heading" style="font-size: 1.35rem; margin-block-start: 0.25rem;">
+        <a
+          class="card-title-link"
+          href="/raggiesoft-studio"
+          (click)="navigateInternal('/raggiesoft-studio', $event)"
+        >
+          {{ studioExplainer.heading }}
+        </a>
+      </h2>
+
+      <p class="card-body-text" style="margin-block: 0.45rem 0.75rem;">
+        {{ studioExplainer.subtitle }}
+      </p>
+
+      <ul class="bullet-list" style="font-size: 0.92rem;">
+        @for (bullet of studioExplainer.homeSpotlightBullets; track bullet) {
+          <li>{{ bullet }}</li>
+        }
+      </ul>
+
+      <div class="card-footer-actions" style="margin-block-start: 0.9rem;">
+        <a
+          class="btn btn-primary"
+          href="/raggiesoft-studio"
+          (click)="navigateInternal('/raggiesoft-studio', $event)"
+        >
+          <span>Read RaggieSoft Studio Explainer (/raggiesoft-studio) →</span>
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="https://raggiesoftstudio.com"
+          target="_blank"
+          rel="noopener"
+        >
+          <span>Visit raggiesoftstudio.com</span>
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="https://raggiesoftstudio.com/download"
+          target="_blank"
+          rel="noopener"
+        >
+          <span>Download Open Preview 1</span>
+        </a>
+      </div>
+    </article>
   </section>
 
   <!-- Interactive Angular Signals Role-Lens Filter Bar -->
@@ -2555,6 +2625,220 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
   }
 
     }
+  } @else if (activeView() === 'studio-overview') {
+
+  <!-- =======================================================================
+       DEDICATED RAGGIESOFT STUDIO ARCHITECTURAL EXPLAINER (`/raggiesoft-studio`)
+       ======================================================================= -->
+  <div class="build-team-subnav">
+    <nav class="breadcrumb" aria-label="Breadcrumbs">
+      <ol>
+        <li><a href="/" (click)="navigateInternal('/', $event)">Portfolio</a></li>
+        <li>
+          <a
+            href="/raggiesoft-studio"
+            aria-current="page"
+            (click)="navigateInternal('/raggiesoft-studio', $event)"
+          >
+            RaggieSoft Studio Architecture
+          </a>
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <section id="top" class="hero-bento" aria-labelledby="page-main-heading">
+    <div class="hero-panel-grid">
+      <article class="executive-card">
+        <div style="display: flex; flex-direction: column; gap: 0.95rem;">
+          <div class="card-header-top">
+            <span class="eyebrow-label">{{ studioExplainer.eyebrow }}</span>
+            <span class="domain-badge">raggiesoftstudio.com</span>
+          </div>
+
+          <h1 id="page-main-heading" tabindex="-1">{{ studioExplainer.heading }}</h1>
+
+          <p style="font-size: 1.05rem; font-weight: 600; color: var(--text-secondary);">
+            {{ studioExplainer.subtitle }}
+          </p>
+
+          @for (para of studioExplainer.overviewParagraphs; track para) {
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">
+              {{ para }}
+            </p>
+          }
+
+          <blockquote
+            style="
+              border-inline-start: 3px solid var(--accent-primary);
+              padding-inline-start: 0.9rem;
+              color: var(--text-primary);
+              font-weight: 500;
+              font-size: 0.92rem;
+            "
+          >
+            {{ studioExplainer.executiveQuote }}
+          </blockquote>
+        </div>
+
+        <div class="cta-row">
+          @for (link of studioExplainer.ecosystemLinks; track link.url) {
+            @if (link.url.startsWith('/')) {
+              <a class="btn btn-secondary" [href]="link.url" (click)="navigateInternal(link.url, $event)">
+                <span>{{ link.label }}</span>
+              </a>
+            } @else {
+              <a class="btn btn-primary" [href]="link.url" target="_blank" rel="noopener">
+                <span>{{ link.label }}</span>
+              </a>
+            }
+          }
+        </div>
+      </article>
+
+      <aside class="logistics-card" aria-labelledby="studio-vital-heading">
+        <div>
+          <div class="card-header-top" style="margin-block-end: 0.5rem;">
+            <span class="eyebrow-label">Platform Specifications</span>
+            <span class="domain-badge">/raggiesoft-studio</span>
+          </div>
+          <h2 id="studio-vital-heading" style="font-size: 1.3rem; margin-block-end: 0.75rem;">
+            Engineering &amp; Governance Summary
+          </h2>
+          <dl class="logistics-dl">
+            @for (stat of studioExplainer.vitalStats; track stat.label) {
+              <div class="logistics-item">
+                <dt class="logistics-dt">{{ stat.label }}</dt>
+                <dd class="logistics-dd">
+                  @if (stat.isBadge) {
+                    <span class="domain-badge" style="display: inline-block; margin-block-start: 0.15rem;">
+                      {{ stat.value }}
+                    </span>
+                  } @else {
+                    <strong>{{ stat.value }}</strong>
+                  }
+                </dd>
+              </div>
+            }
+          </dl>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-secondary" href="/" (click)="navigateInternal('/', $event)">
+            <span>← Return to All-in-One Dossier (/)</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="dossier-section" aria-labelledby="studio-flagship-heading">
+    <div class="dual-column-grid">
+      <article class="case-study-card">
+        <div class="card-header-top">
+          <span class="eyebrow-label">Shipped Flagship Today</span>
+          <span class="domain-badge">Open Technical Preview 1</span>
+        </div>
+        <h2 id="studio-flagship-heading">RaggieSoft Installer Studio (x64 &amp; ARM64)</h2>
+        <ul class="bullet-list">
+          @for (cap of studioExplainer.flagshipCapabilities; track cap.title) {
+            <li>
+              <strong style="color: var(--text-primary);">{{ cap.title }}:</strong>
+              {{ cap.detail }}
+            </li>
+          }
+        </ul>
+      </article>
+
+      <article class="case-study-card">
+        <div class="card-header-top">
+          <span class="eyebrow-label">Open-Source Companions &amp; Open Standards</span>
+          <span class="domain-badge">MPL-2.0 • MIT • CC BY 4.0</span>
+        </div>
+        <h2>Prism, Capsule, RaggieScript &amp; Open Schemas</h2>
+        <ul class="bullet-list">
+          @for (oss of studioExplainer.openSourceCompanions; track oss.title) {
+            <li>
+              <strong style="color: var(--text-primary);">{{ oss.title }}:</strong>
+              {{ oss.detail }}
+            </li>
+          }
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="dossier-section" aria-labelledby="studio-pillars-heading">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow-label">Three Operational Pillars • 8 Enterprise Studio Modules</p>
+        <h2 id="studio-pillars-heading">Unified Enterprise Platform Roadmap</h2>
+        <p class="section-lead">
+          Every RaggieSoft Studio product owns a pre-provisioned canonical route on <code>raggiesoftstudio.com</code>, shares our lossless plain-text AST and Per-Monitor V2 DPI UI architecture, and gates public downloads until Azure-signed binaries pass automated self-tests.
+        </p>
+      </div>
+      <div>
+        <a class="btn btn-primary" href="https://raggiesoftstudio.com/platform" target="_blank" rel="noopener">
+          <span>Explore Full Roadmap on raggiesoftstudio.com →</span>
+        </a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+      @for (pillar of studioExplainer.pillars; track pillar.pillarCode) {
+        <article class="case-study-card">
+          <div class="card-header-top">
+            <span class="eyebrow-label">{{ pillar.pillarCode }}</span>
+            <span class="domain-badge">raggiesoftstudio.com</span>
+          </div>
+          <h3 style="font-size: 1.2rem; margin-block-start: 0.25rem;">{{ pillar.title }}</h3>
+          <p class="card-body-text" style="margin-block-end: 0.85rem;">{{ pillar.executiveOutcome }}</p>
+
+          <div class="subgrid-card-matrix">
+            @for (tool of pillar.tools; track tool.name) {
+              <div class="timeline-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem;">
+                <div>
+                  <div class="card-header-top">
+                    <span class="domain-badge">{{ tool.statusBadge }}</span>
+                  </div>
+                  <h4 style="font-size: 1.02rem; margin-block-start: 0.4rem;">{{ tool.name }}</h4>
+                  <p style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-primary); margin-block-start: 0.2rem;">
+                    {{ tool.cliAndSchema }}
+                  </p>
+                  <p class="card-body-text" style="margin-block-start: 0.45rem; font-size: 0.88rem;">
+                    {{ tool.summary }}
+                  </p>
+                </div>
+                <div>
+                  <a class="btn btn-secondary" [href]="tool.studioUrl" target="_blank" rel="noopener">
+                    <span>Product Specs<span class="sr-only">: {{ tool.name }}</span> →</span>
+                  </a>
+                </div>
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="dossier-section" aria-labelledby="studio-governance-heading">
+    <article class="case-study-card">
+      <div class="card-header-top">
+        <span class="eyebrow-label">Procurement, Licensing &amp; Domain Separation</span>
+        <span class="domain-badge">Common Paper SLA v1.1 + REDIST</span>
+      </div>
+      <h2 id="studio-governance-heading">Enterprise Licensing &amp; Three-Domain Architecture</h2>
+      <ul class="bullet-list">
+        @for (gov of studioExplainer.licensingAndGovernance; track gov.title) {
+          <li>
+            <strong style="color: var(--text-primary);">{{ gov.title }}:</strong>
+            {{ gov.detail }}
+          </li>
+        }
+      </ul>
+    </article>
+  </section>
+
   }
 
 </main>
@@ -2568,7 +2852,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
           {{ profile.fullName }} — Full-Stack &amp; Web Accessibility Portfolio (michaelpragsdale.com)
         </strong>
         <p style="margin-block-start: 0.2rem;">
-          Built with Angular 19 (Standalone + Zoneless Signals + TypeScript) &amp; Modern Native CSS (<code>&#64;layer</code>, <code>subgrid</code>, <code>&#64;container</code>, <code>light-dark()</code>). 45 Pre-Rendered Static Routes Hosted on NYC1 (142.93.244.239).
+          Built with Angular 19 (Standalone + Zoneless Signals + TypeScript) &amp; Modern Native CSS (<code>&#64;layer</code>, <code>subgrid</code>, <code>&#64;container</code>, <code>light-dark()</code>). 48 Pre-Rendered Static Routes Hosted on NYC1 (142.93.244.239).
         </p>
       </div>
 
@@ -2587,7 +2871,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
 
     <div class="disclaimer-box" role="note" aria-label="Fictitious Entities and Licensing Disclaimer">
       <p style="margin-block-end: 0.5rem;">
-        <strong>Licensing Notice:</strong> All application source code powering <code>michaelpragsdale.com</code> and the RaggieSoft engineering ecosystem is licensed under the <strong>MIT License</strong>. Creative narrative and musical works referenced in RaggieSoft Media case studies are licensed under <strong>CC BY-SA 4.0</strong> (alongside applicable DSP consumer licenses or direct commercial licenses cleared via <a href="https://corporate.raggiesoft.com/licensing/commercial" target="_blank" rel="noopener">corporate.raggiesoft.com/licensing/commercial</a>).
+        <strong>Licensing Notice:</strong> Application source code powering <code>michaelpragsdale.com</code>, RaggieSoft web frameworks, open-source compilers (<code>RaggieScript</code>, <code>Fin#</code>), and creator tools is licensed under the <strong>MIT License</strong>; companion utilities <strong>RaggieSoft Prism</strong> and <strong>RaggieSoft Capsule</strong> are open-source under <strong>MPL-2.0</strong>; public Studio schemas and AI specs are licensed under <strong>CC BY 4.0</strong>; and the 8 commercial B2B <strong>RaggieSoft Studio</strong> products (<a href="https://raggiesoftstudio.com/licensing" target="_blank" rel="noopener">raggiesoftstudio.com/licensing</a>) are governed by the <strong>Common Paper Software License Agreement v1.1</strong>. Creative narrative and musical works referenced in RaggieSoft Media case studies are licensed under <strong>CC BY-SA 4.0</strong> (alongside applicable DSP consumer licenses or direct commercial licenses cleared via <a href="https://corporate.raggiesoft.com/licensing/commercial" target="_blank" rel="noopener">corporate.raggiesoft.com/licensing/commercial</a>).
       </p>
       <p>
         <strong>Fictitious Persons &amp; Entities Disclaimer:</strong> While all professional employment records, academic credentials, municipal/university achievements, and software architecture specifications on this page represent the factual career of <strong>Michael P. Ragsdale</strong>, all narrative characters, bands, biographies, universities (including Commonwealth Polytechnic Institute / CPI, Virginia Dominion University / VDU, The Forgers, and The Crucible), corporations (including OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (Blue Ridge Transit, Commonwealth Valley Transit Authority), in-universe legal filings, and events referenced within RaggieSoft creative properties (<code>raggiesoft.com</code>, <code>*.raggiesoft.com</code> subdomains) are works of fiction. Any resemblance to actual persons (living or dead), businesses, institutions, or events is purely coincidental.

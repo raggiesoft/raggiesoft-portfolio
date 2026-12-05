@@ -210,7 +210,7 @@ export const EXPERIENCE_TIMELINE: readonly ExperienceEntry[] = [
       'Design, build, and maintain an independent software development and digital publishing ecosystem spanning open-source PHP/JS web frameworks, 21 decoupled production web applications, RaggieSoft Studio developer/accessibility IDEs and Win32 C++20 compilers, cross-platform C++20, C#/.NET 11 & SwiftUI client apps, and Linux cloud infrastructure.',
     achievements: [
       'Built and open-sourced Stardust Engine CMS (MIT License, PHP 8.5 MVC + JSON routing) alongside 21 decoupled production web applications in Angular 19, SvelteKit 2 + Svelte 5, React 19 + Next.js 16, Astro 6, Nuxt 4, Alpine.js 3, SolidJS, Preact 10, Mithril.js, Lit 3, Fluent UI, IBM Carbon, Bootstrap 5.3.8, Web Awesome, and Help Studio Reference Portals.',
-      'Authored RaggieSoft Studio (raggiesoftstudio.com, MIT License) across Windows 11 x64 & ARM64: Accessibility Studio (C# / .NET 11 WinForms + Monaco WebView2 Guided Fix diff IDE & headless OASIS SARIF 2.1.0 CI scanner), Installer Studio (Win32 C++20 IDE, MSI Prism SQL editor, .msi/.msm/.mst/.msp compiler, offline P-256 ECDSA licensing & HTML5 VPAT 2.5 report generation), Help Studio (.CHM/.HLP decompilers, Reference Portal SSG & Named-Pipe F1 viewer), Showcase Studio & Book SDK (accessible C++20 launchers & shared 2D WYSIWYG canvas), and RaggieScript v1.3 (31-namespace bytecode VM, JSON-RPC 2.0 LSP, test CLI, .NET SDK & zero-eval() ES2022 transpiler).',
+      'Authored RaggieSoft Studio (raggiesoftstudio.com, Common Paper SLA v1.1 + MPL-2.0 utilities + MIT compilers) across Windows 11 x64 & ARM64: Installer Studio (shipped Open Technical Preview 1 — Win32 C++20 IDE, MPL-2.0 Prism SQL editor & Capsule archiver, .msi/.msm/.mst/.msp compiler, offline P-256 ECDSA licensing, 20-chapter F1 Help & HTML5 VPAT 2.5 report generation), Accessibility Studio (.NET WinForms + Monaco Guided Fix IDE & SARIF 2.1.0 CLI), Help Studio, Showcase Studio, and MIT-licensed RaggieScript (.rssc) on raggiesoft.dev.',
       'Engineered offline-capable companion apps in Win32 C++20 (static WebView2), C# / .NET 11 WPF (Named Pipes IPC, UIAutomation), and multiplatform SwiftUI (VoiceOver), and automated multi-repo build verification, FFmpeg audio normalization, WebVTT caption checks, S3 CDN sync, and non-root Ubuntu/Nginx deployments.'
     ],
     technologies: ['TypeScript', 'PHP 8.5', 'CSS (Container Queries, Subgrid)', 'Angular 19', 'React 19 / Next.js', 'Svelte 5 / Alpine.js', 'REST/JSON APIs', 'C# / .NET 11 (WinForms & WPF)', 'Win32 C++20 / SwiftUI', 'RaggieSoft Studio (MSI, VPAT 2.5, SARIF, RaggieScript v1.3)', 'Linux / Nginx', 'WCAG / Section 508 Web'],
@@ -221,7 +221,7 @@ export const EXPERIENCE_TIMELINE: readonly ExperienceEntry[] = [
       { label: 'Organization', value: 'RaggieSoft Media (Unincorporated Imprint)' },
       { label: 'Tenure', value: 'July 2008 – Present (Norfolk, VA)' },
       { label: 'Production Footprint', value: '21 Web Apps + RaggieSoft Studio Suite', isBadge: true },
-      { label: 'Open-Source Licensing', value: 'MIT (Software) • Azure Authenticode Signed', isBadge: true }
+      { label: 'Licensing & Signing', value: 'Common Paper SLA • MPL-2.0 • MIT • Azure Signed', isBadge: true }
     ],
     deepDiveDeliverables: [
       {
@@ -247,9 +247,10 @@ export const EXPERIENCE_TIMELINE: readonly ExperienceEntry[] = [
     ],
     environmentAndPractices: [
       'Every repository is maintained with production discipline: automated pre-push build and SEO assertions, genuine HTTP 404 guards, zero SQL database attack surface on static/catalog properties, and top-to-bottom inline documentation so unfamiliar engineers can read any file cold.',
-      'All public software tools—including Stardust Engine CMS, RaggieSoft Accessibility Studio, RaggieSoft Installer Studio, Help Studio, Showcase Studio, Book SDK, RaggieScript, and StoreTrainer—are published under the MIT License on GitHub (@raggiesoft) and indexed at raggiesoft.dev.'
+      'Open-source web frameworks, compilers, and utilities—including Stardust Engine CMS, RaggieScript, Fin#, StoreTrainer (MIT), and RaggieSoft Prism & Capsule (MPL-2.0)—are indexed at raggiesoft.dev alongside the 8 commercial B2B RaggieSoft Studio products governed by the Common Paper Software License Agreement v1.1 at raggiesoftstudio.com.'
     ],
     relatedLinks: [
+      { label: 'RaggieSoft Studio Explainer (/raggiesoft-studio)', url: '/raggiesoft-studio' },
       { label: 'Visit RaggieSoft Studio (raggiesoftstudio.com)', url: 'https://raggiesoftstudio.com' },
       { label: 'Visit Developer Hub (raggiesoft.dev)', url: 'https://raggiesoft.dev' },
       { label: 'Browse All 21 Web Apps (/web-apps)', url: '/web-apps' },

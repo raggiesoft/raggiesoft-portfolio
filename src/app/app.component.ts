@@ -68,7 +68,8 @@ import {
   PortfolioView,
   ROLE_LENSES,
   RoleLens,
-  SECTION_LANDINGS
+  SECTION_LANDINGS,
+  STUDIO_EXPLAINER
 } from './data/portfolio.data.ts';
 
 /**
@@ -148,6 +149,7 @@ export class AppComponent implements OnInit {
   protected readonly educationList = EDUCATION_CREDENTIALS;
   protected readonly buildTeamOverview = BUILD_TEAM_OVERVIEW;
   protected readonly buildTeamProfiles = BUILD_TEAM_PROFILES;
+  protected readonly studioExplainer = STUDIO_EXPLAINER;
 
   /*
    * ===========================================================================
@@ -174,6 +176,10 @@ export class AppComponent implements OnInit {
    * Returns `true` when the visitor is on either a section's landing hub OR
    * one of its nested child detail pages!
    */
+  protected readonly isStudioSection = computed(
+    () => this.activeView() === 'studio-overview'
+  );
+
   protected readonly isWebAppsSection = computed(() => {
     const v = this.activeView();
     return v === 'web-apps-overview' || v === 'web-app-detail';
@@ -488,8 +494,14 @@ export class AppComponent implements OnInit {
   private syncRouteFromPathname(rawPathname: string): void {
     const cleanPath = (rawPathname || '/').replace(/\/+$/, '') || '/';
 
-    // 1. Live Web Application Ecosystem (`/web-apps` & `/web-apps/:slug`)
-    if (cleanPath === '/web-apps') {
+    // 0. Dedicated RaggieSoft Studio Architectural Explainer (`/raggiesoft-studio`)
+    if (cleanPath === '/raggiesoft-studio') {
+      this.activeView.set('studio-overview');
+      this.activeItemSlug.set(null);
+      this.document.title = this.studioExplainer.ogTitle;
+
+      // 1. Live Web Application Ecosystem (`/web-apps` & `/web-apps/:slug`)
+    } else if (cleanPath === '/web-apps') {
       this.activeView.set('web-apps-overview');
       this.activeItemSlug.set(null);
       this.document.title = this.sectionLandings.webApps.ogTitle;

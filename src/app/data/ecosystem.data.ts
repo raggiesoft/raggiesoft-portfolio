@@ -109,64 +109,63 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
   {
     id: 'raggiesoft-studio',
     shortName: '02 • Studio Suite',
-    name: 'RaggieSoft Studio (Developer, Packaging & VPAT 2.5 Suite Portal)',
+    name: 'RaggieSoft Studio (Enterprise Packaging & VPAT 2.5 Suite Portal)',
     domain: 'raggiesoftstudio.com',
     url: 'https://raggiesoftstudio.com',
-    repoUrl: 'https://github.com/raggiesoft/installer-studio',
-    categoryLabel: '02 • B2B Developer, Packaging & Accessibility Suite Portal',
-    primaryStack: 'Alpine.js 3 + TypeScript + Vite Static SSG + Native <dialog> Lightboxes',
-    architecturalPattern: 'Two-Tier Contextual Navigation Static SSG Hosting Product Hubs, VPAT 2.5 Reports & /llms.txt Specs',
+    categoryLabel: '02 • B2B Enterprise Packaging, Accessibility & VPAT 2.5 Portal',
+    primaryStack: 'Astro Static Config + Tailwind CSS v4 + TypeScript + Phosphor Icons + JSON-LD',
+    architecturalPattern: '19-Route Static B2B Portal with Sticky Sidebars, VPAT 2.5 Center, Schema.org @graph & /llms.txt Specs',
     summary:
-      'Dedicated B2B software portal (301 target of installwithoutlimits.com and a11y.raggiesoft.com) uniting RaggieSoft Installer Studio, Accessibility Studio, Help Studio, Showcase Studio, Book SDK, and the RaggieScript v1.3 language hub.',
+      'Dedicated B2B enterprise software portal (301 target of installwithoutlimits.com and a11y.raggiesoft.com) presenting RaggieSoft Installer Studio (Open Technical Preview 1), the 8-tool Studio roadmap, SHA-256 Trust Center, and Common Paper SLA v1.1 licensing.',
     highlights: [
-      'Pre-renders 22+ static TypeScript routes with strict build-time <= 60-char <title> and <= 155-char <meta name="description"> verification gates.',
-      'Implements two-tier contextual desktop navigation that folds cleanly into a single >= 44x44px mobile disclosure drawer (< 768px) with zero double hamburger bars.',
-      'Hosts compiler-emitted HTML5 VPAT 2.5 WCAG 2.2 AA conformance matrices, offline NIST P-256 ECDSA licensing docs, and machine-readable /llms.txt specs.'
+      'Pre-renders 19 canonical TypeScript routes (/, /platform, /download, /why-switch, /trust, /licensing, /docs, /about, and 10 product hubs) with build-time SEO, OpenGraph, and JSON-LD QA gates.',
+      'Implements sticky desktop sidebars on internal pages, self-hosted Phosphor iconography, and a single >= 44x44px mobile disclosure drawer (< 768px) with 100% B2B brand isolation.',
+      'Publishes Microsoft Azure Artifact Signed x64/ARM64 evaluation binaries, compiler-emitted HTML5 VPAT 2.5 reports, Common Paper SLA v1.1 governance, and CC BY 4.0 /llms.txt + /schemas/v1/* specs.'
     ],
-    tags: ['Alpine.js 3', 'TypeScript', 'Vite Static SSG', 'Win32 C++20 Companion', 'VPAT 2.5 Center', 'WCAG 2.2 AA / Section 508 Web'],
+    tags: ['Astro Static SSG', 'Tailwind CSS v4', 'TypeScript', 'Schema.org JSON-LD', 'VPAT 2.5 Center', 'WCAG 2.2 AA / Section 508 Web'],
     lenses: ['architecture', 'accessibility', 'devops'],
     ctaLabel: 'Visit RaggieSoft Studio (raggiesoftstudio.com)',
-    ogTitle: 'raggiesoftstudio.com — Developer & WCAG Suite Portal',
+    ogTitle: 'raggiesoftstudio.com — Enterprise Packaging & VPAT Portal',
     ogDescription:
-      'Architecture of raggiesoftstudio.com: Alpine.js 3 + TypeScript SSG portal for RaggieSoft Studio, VPAT 2.5 Center, RaggieScript, and llms.txt specs.',
+      'Architecture of raggiesoftstudio.com: Astro + Tailwind v4 SSG portal for RaggieSoft Studio, VPAT 2.5 reports, JSON-LD, and llms.txt specs.',
     vitalStats: [
       { label: 'Live Domain', value: 'raggiesoftstudio.com' },
-      { label: 'Frontend Engine', value: 'Alpine.js 3 + TypeScript + Vite SSG' },
-      { label: 'Mounted Sub-App', value: '/accessibility-studio (IBM Carbon SSG)', isBadge: true },
+      { label: 'Frontend Engine', value: 'Astro Static Config + Tailwind CSS v4 + TS' },
+      { label: 'Shipped Flagship', value: 'Installer Studio (Open Technical Preview 1)', isBadge: true },
       { label: '301 Consolidation', value: 'installwithoutlimits.com & a11y -> 301', isBadge: true }
     ],
     deepDiveArchitecture: [
       {
-        title: 'Type-Safe Route Pre-Rendering & Sub-App Composition',
+        title: '19 Canonical Static Routes with Build-Time SEO, Competitor & JSON-LD Gates',
         detail:
-          'Compiles suite-wide routes, /installer-studio/* sub-pages, /help-studio, and /raggiescript in TypeScript + Vite SSG while mounting the IBM Carbon SSG sub-application cleanly at /accessibility-studio.'
+          'Compiles /, /platform, /download, /why-switch, /trust, /licensing, /docs, /about, and all 10 Studio product routes via Tailwind CSS v4 (@tailwindcss/oxide) while verifying <= 60-char titles, <= 155-char descriptions, OpenGraph tags, and 4+ node Schema.org @graph blocks.'
       },
       {
-        title: 'Two-Tier Contextual Navigation with Single-Drawer Mobile Collapse',
+        title: 'Sticky Internal Sidebars & Single-Drawer Mobile Header',
         detail:
-          'Displays a secondary contextual sub-bar on desktop (>= 768px) under /installer-studio/* while folding both tiers into one unified #header-navigation-panel on mobile viewports.'
+          'Provides sticky desktop On This Page + Studio Navigation sidebars across all internal evaluation pages while collapsing < 768px navigation into a single >= 44x44px accessible disclosure panel.'
       },
       {
-        title: 'Compiler-Emitted Documentation & SHA-256 Release Integrity',
+        title: 'Compiler-Emitted VPAT 2.5 Reports, SHA-256 Ledger & CC BY 4.0 AI Specs',
         detail:
-          'Publishes live HTML5 VPAT 2.5 conformance reports (--emit-vpat) and /llms-full.txt specifications generated directly from the C++20 compiler schema tables.'
+          'Publishes live HTML5 ITI VPAT 2.5 conformance reports (--emit-vpat), copyable PowerShell Get-FileHash verification snippets, EBNF/JSON schemas (/schemas/v1/*), and /llms-full.txt.'
       }
     ],
     accessibilityDeepDive: [
       {
-        title: 'Native HTML <dialog> Screenshot & Architecture Galleries',
+        title: 'WCAG 2.2 AA Light/Dark Tokens & Self-Hosted First-Party Iconography',
         detail:
-          'Uses native showModal() <dialog> elements with automatic focus trapping, Escape dismissal, and explicit trigger focus restoration across all 14+ native Win32 C++20 UI captures.'
+          'Pairs high-contrast slate/blue/sky Tailwind CSS v4 tokens across OS Light and Dark modes with self-hosted Phosphor Icons (assets.raggiesoft.com) for zero third-party font tracking.'
       },
       {
-        title: 'Theme-Adaptive <picture> Captures & Forced-Colors Parity',
+        title: 'Keyboard-Accessible Sticky Sidebars & Scroll-Margin Landmarks',
         detail:
-          'Pairs prefers-color-scheme Light and Dark UI previews with >= 4.5:1 AA / >= 7:1 AAA surface tokens and @media (forced-colors: active) system borders.'
+          'Applies scroll-mt-24/28 to every anchored <h2> section and aria-current="page" on active sidebar and header routes so keyboard and screen-reader evaluators navigate long specs effortlessly.'
       },
       {
-        title: 'Semantic Conformance Matrices (<th scope="col/row">)',
+        title: 'Semantic Conformance & Licensing Matrices (<th scope="col/row">)',
         detail:
-          'Presents Revised Section 508, WCAG 2.2 Level AA, and 4-edition capability comparisons in accessible, keyboard-scrollable HTML5 data tables.'
+          'Presents Revised Section 508, WCAG 2.2 Level AA, SHA-256 artifact checksums, and Common Paper SLA v1.1 edition comparisons in accessible HTML5 data tables.'
       }
     ]
   },

@@ -62,6 +62,7 @@ export type RoleLens =
  */
 export type PortfolioView =
   | 'dossier'
+  | 'studio-overview'
   | 'web-apps-overview'
   | 'web-app-detail'
   | 'case-studies-overview'

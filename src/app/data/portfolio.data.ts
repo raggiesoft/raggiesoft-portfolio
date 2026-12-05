@@ -65,6 +65,11 @@ export {
   BUILD_TEAM_PROFILES,
   DEVOPS_CONSTRUCTS
 } from './build-team.data.ts';
+export { STUDIO_EXPLAINER } from './studio-explainer.data.ts';
+export type {
+  StudioExplainerData,
+  StudioExplainerPillar
+} from './studio-explainer.data.ts';
 
 import {
   EDUCATION_CREDENTIALS,
@@ -74,6 +79,7 @@ import {
 import { POLYGLOT_ECOSYSTEM } from './ecosystem.data.ts';
 import { ARCHITECTURAL_CASE_STUDIES } from './case-studies.data.ts';
 import { BUILD_TEAM_PROFILES } from './build-team.data.ts';
+import { STUDIO_EXPLAINER } from './studio-explainer.data.ts';
 import type { StaticRouteMeta } from './portfolio.types.ts';
 
 const PORTFOLIO_OG_IMAGE = 'https://assets.raggiesoft.com/common/images/mragsdale-social.jpg';
@@ -90,6 +96,15 @@ const PORTFOLIO_OG_ALT =
  * - 3 Education & Credential Deep Dives (`/education/:slug`)
  */
 export const PORTFOLIO_STATIC_ROUTES: readonly StaticRouteMeta[] = [
+  // 0. Dedicated RaggieSoft Studio Flagship Explainer (`/raggiesoft-studio`)
+  {
+    routePath: STUDIO_EXPLAINER.routePath,
+    title: STUDIO_EXPLAINER.ogTitle,
+    description: STUDIO_EXPLAINER.ogDescription,
+    image: STUDIO_EXPLAINER.ogImageUrl,
+    imageAlt: STUDIO_EXPLAINER.ogImageAlt
+  },
+
   // 1. Five Section Landing Pages
   {
     routePath: SECTION_LANDINGS.webApps.routePath,

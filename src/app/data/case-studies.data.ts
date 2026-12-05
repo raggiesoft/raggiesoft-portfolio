@@ -323,59 +323,59 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     id: 'raggiesoft-installer-studio',
     shortName: 'CASE-06 • RaggieSoft Studio',
     code: 'CASE-06',
-    title: 'RaggieSoft Studio — Win32 C++20 Packaging, Help & Showcase Suites, MSI Prism & RaggieScript v1.3',
-    organization: 'Open-Source Packaging, Help & Accessibility Suite (raggiesoftstudio.com • MIT)',
+    title: 'RaggieSoft Studio — Native Win32 C++20 Packaging, MPL-2.0 Prism/Capsule & Automated VPAT 2.5',
+    organization: 'Enterprise Software Packaging & Accessibility Platform (raggiesoftstudio.com)',
     timeframe: '2026 – Present',
     lenses: ['architecture', 'accessibility', 'devops'],
     problemStatement:
-      'Authoring enterprise Windows Installer packages and offline F1 documentation traditionally forces teams to choose between multi-thousand-dollar per-seat proprietary suites, runtime-heavy bootstrapper stubs, or retired 1990s compilers (hhc.exe / hcw.exe)—while binary project formats resist Git diffs, screen-reader accessibility, and AI-assisted maintenance.',
+      'Authoring enterprise Windows Installer packages and offline F1 documentation traditionally forces teams to choose between multi-thousand-dollar legacy desktop suites, runtime-heavy bootstrapper stubs, or retired 1990s compilers—while binary project formats resist Git diffs, screen-reader accessibility, and automated Section 508 VPAT verification.',
     architecturalSolution:
-      'Engineered RaggieSoft Studio (raggiesoftstudio.com & raggiesoft.dev), anchored by zero-dependency static /MT Win32 C++20 and C#/.NET 11 suites across x64 and ARM64: Installer Studio (12-view InstallerStudio.exe IDE, instbuild.exe .rsip/.rsis compiler, RsscMsiCa.dll custom actions, MSI Prism 64-bit SQL editor, offline NIST P-256 ECDSA licensing via bcrypt.dll, and HTML5 VPAT 2.5 emitter), Help Studio (9-view HelpStudio.exe IDE, pure C++20 .CHM/.HLP decompilers, Reference Portal SSG, and <5ms Named-Pipe F1 viewer), Showcase Studio & Book SDK (shared C++20 2D WYSIWYG canvas & <1 MB accessible launcher), Accessibility Studio (.NET 11 + Monaco Guided Fix IDE & SARIF 2.1.0 CLI), and RaggieScript v1.3 (31-namespace bytecode VM, LSP, test CLI, .NET SDK & ES2022 transpiler).',
+      'Engineered RaggieSoft Studio (raggiesoftstudio.com & raggiesoft.dev), led by our shipped flagship RaggieSoft Installer Studio (Open Technical Preview 1) in zero-dependency static /MT Win32 C++20 across x64 and ARM64: 12-view InstallerStudio.exe IDE, instbuild.exe .rsip/.rsis compiler, RsscMsiCa.dll custom actions, open-source MPL-2.0 RaggieSoft Prism (msiprism.exe 64-bit SQL/ICE editor) and RaggieSoft Capsule (rswsfx.exe LZMS archiver), 20-chapter offline RaggieSoftHelp.exe F1 viewer, offline NIST P-256 ECDSA licensing via bcrypt.dll, automated HTML5 VPAT 2.5 emission (--emit-vpat), and MIT-licensed RaggieScript (.rssc) on raggiesoft.dev—anchoring an 8-tool B2B roadmap.',
     quantifiedImpact: [
-      { label: 'Shipped Studio Core', value: 'Installer • A11y • Help • Showcase' },
-      { label: 'Native Outputs', value: 'MSI/MSM/MST/MSP • F1 Help • SARIF' },
-      { label: 'Accessibility & AI', value: 'WCAG 2.2 AA VPAT 2.5 + llms.txt' }
+      { label: 'Shipped Flagship', value: 'Installer Studio (Open Preview 1)' },
+      { label: 'Native Outputs', value: 'x64/ARM64 MSI • Setup.exe • F1 Help' },
+      { label: 'Compliance & OSS', value: 'HTML5 VPAT 2.5 • MPL-2.0 Prism/Capsule' }
     ],
-    technologies: ['Native Win32 C++20 (/MT)', 'C# / .NET 11 (Monaco & SARIF 2.1.0)', 'RaggieScript v1.3 (Bytecode VM, LSP & Test CLI)', 'Windows Installer SQL (msiquery.h)', 'NIST P-256 ECDSA (bcrypt.dll)', 'Shared C++20 2D WYSIWYG Canvas', 'HTML5 VPAT 2.5 Report Generation'],
+    technologies: ['Native Win32 C++20 (/MT)', 'Windows Installer SQL (msiquery.h)', 'Microsoft Azure Artifact Signing', 'MPL-2.0 Prism & Capsule', 'RaggieScript (.rssc Bytecode VM & LSP)', 'NIST P-256 ECDSA (bcrypt.dll)', 'HTML5 VPAT 2.5 (--emit-vpat)'],
     referenceLinks: [
+      { label: 'RaggieSoft Studio Explainer (/raggiesoft-studio)', url: '/raggiesoft-studio' },
       { label: 'Visit RaggieSoft Studio (raggiesoftstudio.com)', url: 'https://raggiesoftstudio.com' },
-      { label: 'Visit Developer Hub (raggiesoft.dev)', url: 'https://raggiesoft.dev' },
-      { label: 'View Installer Studio on GitHub (MIT)', url: 'https://github.com/raggiesoft/installer-studio' }
+      { label: 'Visit Open-Source Hub (raggiesoft.dev)', url: 'https://raggiesoft.dev' }
     ],
-    ogTitle: 'CASE-06: RaggieSoft Studio — C++20, Help & RaggieScript',
+    ogTitle: 'CASE-06: RaggieSoft Studio — C++20, VPAT 2.5 & RaggieScript',
     ogDescription:
-      'Zero-dependency Win32 C++20 Installer, Help & Showcase Studios, MSI Prism SQL editor, RaggieScript v1.3, and WCAG 2.2 AA VPAT 2.5 tooling.',
+      'Native Win32 C++20 Installer Studio (Open Technical Preview), MPL-2.0 Prism & Capsule, RaggieScript, and automated HTML5 VPAT 2.5 conformance.',
     vitalStats: [
-      { label: 'Case Identifier', value: 'CASE-06 • RaggieSoft Studio Suite' },
+      { label: 'Case Identifier', value: 'CASE-06 • RaggieSoft Studio Platform' },
       { label: 'Suite Portals', value: 'raggiesoftstudio.com • raggiesoft.dev' },
-      { label: 'Native Toolchains', value: 'Installer • A11y • Help • Showcase • Book SDK', isBadge: true },
-      { label: 'Compliance Outputs', value: 'MSI/MSM/MST/MSP + VPAT 2.5 + SARIF 2.1', isBadge: true }
+      { label: 'Shipped Flagship', value: 'Installer Studio (Open Technical Preview 1)', isBadge: true },
+      { label: 'Governance', value: 'Common Paper SLA v1.1 + MPL-2.0 + MIT', isBadge: true }
     ],
     implementationSteps: [
       {
-        title: '1. Comment-Preserving Plain-Text ASTs (.rsip, .rsis, .rshp, .rssp) & Shared 2D WYSIWYG Canvas',
+        title: '1. Comment-Preserving Plain-Text ASTs (.rsip, .rsis, .rsii) & CC BY 4.0 Schemas',
         detail:
-          'Designed Git-diffable project grammars backed by lossless line-token ASTs and a shared header-only C++20 2D WYSIWYG canvas designer (RaggieSoftVisualCanvas.hpp) across InstallerStudio.exe and ShowcaseStudio.exe, while constexpr schema tables emit llms.txt / SKILL.md agent specs (--emit-ai-spec).'
+          'Designed Git-diffable project grammars backed by lossless line-token ASTs and a shared header-only C++20 2D WYSIWYG canvas designer (RaggieSoftVisualCanvas.hpp), while constexpr schema tables emit CC BY 4.0 EBNF/JSON schemas, llms.txt, and SKILL.md agent specs.'
       },
       {
-        title: '2. Direct Windows SDK SQL, Offline P-256 ECDSA Licensing & MSI Prism (msiprism.exe)',
+        title: '2. Direct Windows SDK SQL, Azure Artifact Signing & MPL-2.0 Prism/Capsule',
         detail:
-          'Calls MsiOpenDatabaseW, MsiDatabaseOpenViewW, FCICreate, and bcrypt.dll ECDSA P-256 directly from static /MT C++20 to build x64/ARM64 .msi/.msm/.mst/.msp packages, RsscMsiCa.dll custom actions, 100% offline .rswlic licenses, and MSI Prism (a 64-bit read/write SQL DDL/DML editor).'
+          'Calls MsiOpenDatabaseW, MsiDatabaseOpenViewW, FCICreate, and bcrypt.dll ECDSA P-256 directly from static /MT C++20 to build signed x64/ARM64 .msi/.msm/.mst/.msp packages, offline .rswlic licenses, RaggieSoft Prism (msiprism.exe), and RaggieSoft Capsule (rswsfx.exe).'
       },
       {
-        title: '3. Pure C++20 .CHM / .HLP Decompilers, Reference Portal SSG & Named-Pipe F1 Help',
+        title: '3. 20-Chapter Offline F1 Help Bundle (RaggieSoftHelp.exe) & Dogfooded Architecture',
         detail:
-          'Implemented clean-room C++20 ITSF v3 + LZX Huffman (.chm) and WinHelp LZ77 (.hlp/.cnt) decompilers in Help Studio, compiling both <650 KB Named-Pipe F1 help packs and standalone 3-column static web Reference Portals (dogfooded on raggiescript.raggiesoft.dev and finsharp.raggiesoft.dev).'
+          'Wired context-sensitive F1 documentation across InstallerStudio.exe, msiprism.exe, rswsfx.exe, and DialogSampler.exe with zero outbound network requests—dogfooding our offline Help viewer engine ahead of standalone Help Studio release.'
       },
       {
-        title: '4. RaggieScript v1.3 (.rssc) Multi-Target SDK, Accessible SetupWizard & VPAT 2.5 Reports',
+        title: '4. RaggieScript (.rssc) Multi-Target SDK, Accessible SetupWizard & VPAT 2.5 Reports',
         detail:
-          'Built a gradually typed scripting & declarative Per-Monitor V2 DPI Wizard UI language featuring 31 standard-library namespaces, RSWBC2 linear stack bytecode, JSON-RPC 2.0 LSP, built-in test CLI, .NET Host SDK, zero-eval() ES2022 transpiler, and HTML5 VPAT 2.5 report generation (--emit-vpat).'
+          'Built a gradually typed scripting & declarative Per-Monitor V2 DPI Wizard UI language compiling to RSWBC2 stack bytecode, paired with accessible Aero/Fluent/Classic SetupWizard.exe dialogs and compile-time HTML5 VPAT 2.5 report generation (--emit-vpat).'
       }
     ],
     verificationAndTradeoffs: [
       'Calling stock System32 APIs (msi.dll, cabinet.dll, Msftedit.dll, gdiplus.dll) from static /MT C++20 eliminates multi-hundred-megabyte runtime prerequisites on customer machines while guaranteeing instant cold start across x64 and ARM64.',
-      'Keeping Community Edition permanently at 100% technical parity with Architect Edition—and never paywalling WCAG 2.2 AA runtime accessibility or Authenticode signing—makes inclusive Windows packaging accessible to solo developers, universities, and enterprise teams alike.'
+      'Pairing Common Paper SLA v1.1 commercial governance (including a $0 Community tier at v1.0 GA for solo devs, OSS, schools, non-profits, and small teams < 5 devs & < $1M revenue) with MPL-2.0 Prism/Capsule utilities and never paywalling WCAG 2.2 AA runtime accessibility keeps enterprise procurement clean and open standards accessible.'
     ]
   }
 ] as const;
