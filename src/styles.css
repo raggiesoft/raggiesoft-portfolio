@@ -805,9 +805,104 @@
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
   }
 
+  /* Recruiter-Tailored Live Systems Strip (Desktop >= 48rem) & Mobile Drawer Grid (< 48rem):
+     Replaces the consumer RaggieSoft Network Bar (and its seasonal snow) with a clean,
+     static, zero-JS engineering strip linking directly to Michael's flagship systems. */
+  .mpr-ecosystem-bar {
+    display: none;
+  }
+
+  .mpr-mobile-ecosystem {
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .mpr-mobile-ecosystem-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .mpr-mobile-ecosystem-grid a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface-elevated);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .mpr-mobile-ecosystem-grid a:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
   /* Desktop / Tablet Navigation & Theme Controls (>= 48rem / 768px):
      Hides the hamburger toggle and restores the horizontal inline bar. */
   @media (min-width: 48rem) {
+    .mpr-ecosystem-bar {
+      display: block;
+      background-color: var(--bg-surface-subtle);
+      border-block-end: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+    }
+
+    .mpr-ecosystem-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.85rem;
+      padding-block: 0.38rem;
+    }
+
+    .mpr-ecosystem-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.72rem;
+    }
+
+    .mpr-ecosystem-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.2rem 0.7rem;
+      list-style: none;
+      padding: 0;
+    }
+
+    .mpr-ecosystem-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.15rem 0.3rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .mpr-ecosystem-links a:hover {
+      color: var(--accent-primary);
+      background-color: var(--bg-surface);
+    }
+
+    .mpr-mobile-ecosystem {
+      display: none;
+    }
+
     .mobile-menu-toggle {
       display: none;
     }

@@ -599,14 +599,6 @@ export class AppComponent implements OnInit {
       this.document.title =
         'Michael P. Ragsdale | Full-Stack & Web Accessibility Engineer';
     }
-
-    // Re-sync the shared cross-property top-bar dropdown if present on `window`
-    const win = this.document.defaultView as
-      | (Window & { initRaggieSoftNetworkMenu?: () => void })
-      | null;
-    if (win && typeof win.initRaggieSoftNetworkMenu === 'function') {
-      win.setTimeout(() => win.initRaggieSoftNetworkMenu?.(), 30);
-    }
   }
 
   /*
