@@ -49,9 +49,9 @@ export type RoleLens =
  * Union of all 11 Single-Page Application (SPA) view states rendered inside
  * `<main id="main-content">` in `src/app/app.component.html`:
  * - `'dossier'`               -> `/` (Complete scannable `Cmd+F` home dossier)
- * - `'web-apps-overview'`     -> `/web-apps` (17 Web Properties landing hub)
+ * - `'web-apps-overview'`     -> `/web-apps` (21 Web Properties landing hub)
  * - `'web-app-detail'`        -> `/web-apps/:slug` (Individual web property deep dive)
- * - `'case-studies-overview'` -> `/case-studies` (6 Case Studies landing hub)
+ * - `'case-studies-overview'` -> `/case-studies` (7 Case Studies landing hub)
  * - `'case-study-detail'`     -> `/case-studies/:slug` (Individual case study deep dive)
  * - `'build-team-overview'`   -> `/build-team` (7 CI/CD & Server modules landing hub)
  * - `'build-team-member'`     -> `/build-team/:slug` (Individual CI/CD module deep dive)
@@ -181,7 +181,7 @@ export interface DevOpsConstruct {
 }
 
 /**
- * Blueprint for the 6 Engineering, Desktop & Section 508 Web Case Studies.
+ * Blueprint for the 7 Engineering, Desktop & Section 508 Web Case Studies.
  * Powers both the summary cards on `/` & `/case-studies` AND the full deep-dive
  * specification page at `/case-studies/:id`.
  */

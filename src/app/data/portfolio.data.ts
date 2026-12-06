@@ -14,13 +14,13 @@
  *      - `portfolio.types.ts`        -> TypeScript `type` & `interface` blueprints
  *      - `career-and-education.data.ts` -> Profile, Role Lenses, Experience & Education
  *      - `ecosystem.data.ts`         -> All 21 Live Web Applications (`/web-apps/:id`)
- *      - `case-studies.data.ts`      -> All 6 Case Studies (`/case-studies/:id`)
+ *      - `case-studies.data.ts`      -> All 7 Case Studies (`/case-studies/:id`)
  *      - `build-team.data.ts`        -> All 7 CI/CD & Server Modules (`/build-team/:slug`)
  *
  *    This file (`portfolio.data.ts`) re-exports all of them from one clean import
  *    path AND derives `PORTFOLIO_STATIC_ROUTES`—consumed directly by Node.js in
- *    `scripts/postbuild-routes.mjs` to pre-render all **46 sub-route HTML files**
- *    (5 section landing pages + 41 individual card deep-dive pages) plus `/`!
+ *    `scripts/postbuild-routes.mjs` to pre-render all **48 sub-route HTML files**
+ *    (1 Studio hub + 5 section landing pages + 42 individual card deep-dive pages) plus `/`!
  *
  * 2. Why share `PORTFOLIO_STATIC_ROUTES` between Angular and `postbuild-routes.mjs`?
  *    **DRY ("Don't Repeat Yourself") Guarantee**: Adding a new web app, case
@@ -87,10 +87,11 @@ const PORTFOLIO_OG_ALT =
   'Michael P. Ragsdale — Full-Stack Web Developer & Web Accessibility Engineer (michaelpragsdale.com)';
 
 /**
- * Complete array of all **46 pre-rendered sub-routes** (`/` is the 47th root route):
+ * Complete array of all **48 pre-rendered sub-routes** (`/` is the 49th root route):
+ * - 1 Dedicated RaggieSoft Studio Explainer (`/raggiesoft-studio`)
  * - 5 Section Landing Hubs (`/web-apps`, `/case-studies`, `/build-team`, `/experience`, `/education`)
  * - 21 Web Application Deep Dives (`/web-apps/:id`)
- * - 6 Case Study Deep Dives (`/case-studies/:id`)
+ * - 7 Case Study Deep Dives (`/case-studies/:id`)
  * - 7 CI/CD & Server Deep Dives (`/build-team/:slug`)
  * - 4 Professional Experience Deep Dives (`/experience/:slug`)
  * - 3 Education & Credential Deep Dives (`/education/:slug`)
@@ -152,7 +153,7 @@ export const PORTFOLIO_STATIC_ROUTES: readonly StaticRouteMeta[] = [
     imageAlt: PORTFOLIO_OG_ALT
   })),
 
-  // 3. Six Individual Case Study Deep-Dive Pages (`/case-studies/:id`)
+  // 3. Seven Individual Case Study Deep-Dive Pages (`/case-studies/:id`)
   ...ARCHITECTURAL_CASE_STUDIES.map((study) => ({
     routePath: `case-studies/${study.id}`,
     title: study.ogTitle,

@@ -41,7 +41,7 @@ export const EXECUTIVE_PROFILE = {
   location: 'Norfolk / Virginia Beach, VA (Hampton Roads)',
   statusBadge: 'Available for W-2 Full-Stack Web, Software & Web Accessibility Roles',
   executiveSummary:
-    'Full-Stack Web Developer and Web Accessibility Engineer combining source-level PLE and Canvas LMS web accessibility engineering at Old Dominion University, public-facing municipal operations with the City of Virginia Beach, and continuous hands-on software development. Author of the RaggieSoft Studio software delivery and accessibility platform (raggiesoftstudio.com — Installer Studio Open Technical Preview, MPL-2.0 Prism & Capsule, Accessibility Studio, Help Studio, Showcase Studio, and MIT Publishing Studio) and open-source Stardust Engine CMS & RaggieScript (.rssc) on raggiesoft.dev—alongside 21 decoupled zero-database web applications and companion Win32 C++20, C#/.NET 11, and SwiftUI client apps.',
+    'Full-Stack Web Developer and Web Accessibility Engineer combining source-level PLE and Canvas LMS web accessibility engineering at Old Dominion University, public-facing municipal operations with the City of Virginia Beach, and continuous hands-on software development. Author of the RaggieSoft Studio software delivery and accessibility platform (raggiesoftstudio.com — Installer Studio Open Technical Preview, MPL-2.0 Prism & Capsule, Accessibility Studio, Help Studio, Showcase Studio, and MIT Publishing Studio), open-source Stardust Engine CMS & RaggieScript (.rssc) on raggiesoft.dev, and Runebreaker (end-to-end multi-runtime Studio dogfooding & msi.dll Install-on-Demand testbed)—alongside 21 decoupled zero-database web applications and companion Win32 C++20, C#/.NET 11, and SwiftUI client apps.',
   valueProposition:
     'I focus on three practical engineering standards across every project: code-level WCAG 2.1/2.2 AA and Section 508 web accessibility in semantic HTML5 and WAI-ARIA, fast static-first performance, and clear, well-documented code that teams can maintain.',
   assets: {
@@ -79,15 +79,15 @@ export const SECTION_LANDINGS: Readonly<Record<'webApps' | 'caseStudies' | 'expe
   },
   caseStudies: {
     routePath: 'case-studies',
-    eyebrow: '6 Applied Engineering, Accessibility, Desktop & Compiler Deep Dives',
+    eyebrow: '7 Applied Engineering, Accessibility, Desktop, Compiler & Dogfooding Deep Dives',
     title: 'Engineering & Web Accessibility Case Studies',
     subtitle:
-      'Problem-to-solution architectural breakdowns across municipal ActiveNet data workflows, ODU Online PLE & Canvas LMS accessibility, C++20 / .NET 11 / SwiftUI apps, accessible HTML5 Canvas, CI/CD, and native Win32 C++20 MSI compiler tooling.',
+      'Problem-to-solution architectural breakdowns across municipal ActiveNet data workflows, ODU Online PLE & Canvas LMS accessibility, C++20 / .NET 11 / SwiftUI apps, accessible HTML5 Canvas, CI/CD, Win32 C++20 MSI compiler tooling, and Runebreaker end-to-end Studio dogfooding.',
     quote:
       'Real engineering lives in the constraints: legacy LMS markup, zero-port desktop IPC, 60fps screen-reader parity, and zero-dependency OS installer APIs.',
     ogTitle: 'Engineering & Accessibility Case Studies | M. Ragsdale',
     ogDescription:
-      'Six production case studies covering ODU Section 508 web engineering, ActiveNet data workflows, .NET 11 & SwiftUI apps, Canvas ARIA, and C++20 MSI.'
+      'Seven production case studies covering ODU Section 508 web, ActiveNet data, .NET 11 & SwiftUI, Canvas ARIA, C++20 MSI, and Runebreaker dogfooding.'
   },
   experience: {
     routePath: 'experience',
@@ -123,7 +123,7 @@ export const ROLE_LENSES: readonly RoleLensOption[] = [
     id: 'all',
     label: 'All Projects & Case Studies',
     shortDescription:
-      'Showing all 21 live production web applications, 6 engineering & accessibility case studies, and full work history.'
+      'Showing all 21 live production web applications, 7 engineering & accessibility case studies, and full work history.'
   },
   {
     id: 'architecture',
@@ -211,7 +211,7 @@ export const EXPERIENCE_TIMELINE: readonly ExperienceEntry[] = [
     achievements: [
       'Built and open-sourced Stardust Engine CMS (MIT License, PHP 8.5 MVC + JSON routing) alongside 21 decoupled production web applications—combining buyer-focused procurement & SHA-256 Trust Center UX on raggiesoftstudio.com (Astro + Tailwind CSS v4), Angular 19, SvelteKit 2 + Svelte 5, React 19 + Next.js 16, Nuxt 4, Alpine.js 3, SolidJS, Preact 10, Mithril.js, Lit 3, Fluent UI, Bootstrap 5.3.8, Web Awesome, Node.js ESM SSG, and Help Studio Reference Portals.',
       'Authored RaggieSoft Studio (raggiesoftstudio.com, Common Paper SLA v1.1 + MPL-2.0 utilities + MIT compilers) across Windows 11 x64 & ARM64: led by shipped flagship Installer Studio (Open Technical Preview — Win32 C++20 IDE, C ABI [CustomUI] plugin SDK with High-Contrast fallback, SDDL-hardened Package Cache & .MSP servicing, MPL-2.0 Prism SQL editor & Capsule archiver, offline P-256 ECDSA licensing, 20-chapter F1 Help & HTML5 VPAT 2.5 report generation), alongside dogfooded & active-dev modules (Accessibility Studio .NET 11 + Monaco & SARIF 2.1.0 CLI, Help, Showcase & MIT Publishing Studio) and MIT RaggieScript (.rssc) on raggiesoft.dev.',
-      'Engineered offline-capable companion apps in Win32 C++20 (static WebView2), C# / .NET 11 WPF (Named Pipes IPC, UIAutomation), and multiplatform SwiftUI (VoiceOver), and automated multi-repo build verification, FFmpeg audio normalization, WebVTT caption checks, S3 CDN sync, and non-root Ubuntu/Nginx deployments.'
+      'Built Runebreaker (C# / .NET 11 60 FPS game + P/Invoke to /MD C++20 .MSM audio .dll) to dogfood Installer, Showcase, and Help Studio end-to-end—validating multi-runtime prerequisite chaining, DVD-ROM Collector autorun.exe menus, offline F1 docs, ISO/UDF & Red Book CD-DA mastering, and live msi.dll (MsiConfigureFeatureW) Install-on-Demand during level transitions—alongside Win32 C++20, C# / .NET 11 WPF (Named Pipes IPC, UIAutomation), and SwiftUI (VoiceOver) apps, plus automated build verification, FFmpeg audio normalization, WebVTT caption checks, S3 CDN sync, and non-root Ubuntu/Nginx deployments.'
     ],
     technologies: ['TypeScript', 'PHP 8.5', 'CSS (Container Queries, Subgrid)', 'Angular 19', 'React 19 / Next.js', 'Svelte 5 / Astro / Alpine.js', 'REST/JSON APIs', 'C# / .NET 11 (WinForms & WPF)', 'Win32 C++20 / SwiftUI', 'RaggieSoft Studio (MSI, VPAT 2.5, SARIF, Prism, RaggieScript)', 'Linux / Nginx', 'WCAG / Section 508 Web'],
     ogTitle: 'RaggieSoft Media — Full-Stack & Open-Source Role',
@@ -235,9 +235,9 @@ export const EXPERIENCE_TIMELINE: readonly ExperienceEntry[] = [
           'Engineered dual-layer HTML5 <canvas> ARIA synchronization (lore.raggiesoft.com), automated BCP 47 multilingual lang parsing (books.raggiesoft.com), Hold-Spacebar WebVTT caption tooling (music.raggiesoft.com), and RaggieSoft Accessibility Studio (.NET 11 WinForms + Monaco Guided Fix IDE & SARIF 2.1.0 CLI).'
       },
       {
-        title: 'RaggieSoft Studio (raggiesoftstudio.com) & Cross-Platform Client Suites',
+        title: 'RaggieSoft Studio (raggiesoftstudio.com), Runebreaker Dogfooding & Native Suites',
         detail:
-          'Built Installer Studio (Open Technical Preview — Win32 C++20 MSI/MSM/MST/MSP & Setup.exe compiler, 12-view IDE, C ABI [CustomUI] plugin SDK with High-Contrast fallback, SDDL-hardened Package Cache & .MSP servicing, MPL-2.0 RaggieSoft Prism & Capsule, offline P-256 ECDSA licensing & VPAT 2.5 emitter), alongside Help Studio, Showcase Studio, MIT Publishing Studio, MIT RaggieScript (.rssc), and companion Win32 C++20, .NET 11 WPF + SwiftUI apps.'
+          'Built Installer Studio (Open Technical Preview — Win32 C++20 MSI/MSM/MST/MSP & Setup.exe compiler, 12-view IDE, C ABI [CustomUI] plugin SDK with High-Contrast fallback, SDDL-hardened Package Cache & .MSP servicing, MPL-2.0 RaggieSoft Prism & Capsule, offline P-256 ECDSA licensing & VPAT 2.5 emitter), alongside Help Studio, Showcase Studio, MIT Publishing Studio, MIT RaggieScript (.rssc), flagship consumer game Runebreaker (.NET 11 + /MD C++20 .MSM + msi.dll Install-on-Demand + DVD-ROM/Red Book mastering), and companion Win32 C++20, .NET 11 WPF & SwiftUI apps.'
       },
       {
         title: 'Hardened Linux Hosting & Deterministic CI/CD Automation',
@@ -254,7 +254,8 @@ export const EXPERIENCE_TIMELINE: readonly ExperienceEntry[] = [
       { label: 'Visit RaggieSoft Studio (raggiesoftstudio.com)', url: 'https://raggiesoftstudio.com' },
       { label: 'Visit Developer Hub (raggiesoft.dev)', url: 'https://raggiesoft.dev' },
       { label: 'Browse All 21 Web Apps (/web-apps)', url: '/web-apps' },
-      { label: 'Inspect RaggieSoft Studio Case Study (/case-studies/raggiesoft-installer-studio)', url: '/case-studies/raggiesoft-installer-studio' }
+      { label: 'Inspect CASE-06: RaggieSoft Studio (/case-studies/raggiesoft-installer-studio)', url: '/case-studies/raggiesoft-installer-studio' },
+      { label: 'Inspect CASE-07: Runebreaker Dogfooding (/case-studies/runebreaker-collector-delivery)', url: '/case-studies/runebreaker-collector-delivery' }
     ]
   },
   {

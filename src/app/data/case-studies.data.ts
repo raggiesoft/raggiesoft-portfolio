@@ -9,14 +9,15 @@
  *
  * 1. What is this file, and what views does it power?
  *    `case-studies.data.ts` holds `ARCHITECTURAL_CASE_STUDIES` (`CASE-01`
- *    through `CASE-06`)—concrete problem-to-solution engineering studies across
+ *    through `CASE-07`)—concrete problem-to-solution engineering studies across
  *    municipal operations, public higher-education LMS migration, native desktop
  *    suites, accessible HTML5 `<canvas>` interfaces, zero-database infrastructure,
- *    and binary AST compiler tooling.
+ *    Win32 C++20 compiler tooling, and end-to-end Collector DVD-ROM / `msi.dll`
+ *    Install-on-Demand dogfooding.
  *
  *    This dataset drives:
  *      - **Home Dossier (`/`)**: Summary cards for quick recruiter scanning.
- *      - **Section Landing Page (`/case-studies`)**: Dedicated 6-study overview
+ *      - **Section Landing Page (`/case-studies`)**: Dedicated 7-study overview
  *        with Role-Lens filtering.
  *      - **Individual Deep-Dive Pages (`/case-studies/:id`)**: Full step-by-step
  *        implementation breakdowns, verification strategies, and architectural
@@ -27,7 +28,7 @@
 import type { ArchitecturalCaseStudy } from './portfolio.types.ts';
 
 /**
- * Six deep-dive Engineering, Desktop & Section 508 Web Case Studies.
+ * Seven deep-dive Engineering, Desktop & Section 508 Web Case Studies.
  */
 export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
   {
@@ -376,6 +377,66 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     verificationAndTradeoffs: [
       'Calling stock System32 APIs (msi.dll, cabinet.dll, Msftedit.dll, gdiplus.dll) from static /MT C++20 eliminates multi-hundred-megabyte runtime prerequisites on customer machines while guaranteeing instant cold start across x64 and ARM64.',
       'Pairing Common Paper SLA v1.1 commercial governance (including a $0 Community tier at v1.0 GA for solo devs, OSS, schools, non-profits, and small teams < 5 devs & < $1M revenue) with MPL-2.0 Prism/Capsule utilities and never paywalling WCAG 2.2 AA runtime accessibility keeps enterprise procurement clean and open standards accessible.'
+    ]
+  },
+  {
+    id: 'runebreaker-collector-delivery',
+    shortName: 'CASE-07 • Runebreaker Dogfood',
+    code: 'CASE-07',
+    title: 'Runebreaker — Multi-Runtime Studio Dogfooding, msi.dll Install-on-Demand & Collector DVD-ROM Mastering',
+    organization: 'RaggieSoft Home Flagship Title (Dogfooding Installer, Showcase & Help Studio)',
+    timeframe: '2026 – Present',
+    lenses: ['architecture', 'accessibility', 'devops'],
+    problemStatement:
+      'Because RaggieSoft Studio’s own compilers are zero-dependency static /MT Win32 C++20 binaries, packaging Studio alone would never stress-test external runtime prerequisite detection (.NET Desktop Runtime + Visual C++ Redistributable), .MSM Merge Module linking, progressive on-demand MSI feature streaming, or multi-disc Collector’s Edition media authoring.',
+    architecturalSolution:
+      'Engineered Runebreaker: The Grand Decree—our flagship 60 FPS 2D action-platformer in framework-dependent C# / .NET 11 bridged via P/Invoke to a dynamic /MD C++20 audio engine DLL (.MSM Merge Module)—specifically to battle-test RaggieSoft Installer Studio, Showcase Studio, and Help Studio end-to-end. Installs only the title hub and Act I upfront, invokes msi.dll (MsiConfigureFeatureW) during stage transitions to unpack Act II/III seamlessly on demand, drives all 5 setup/DLC/.MSP patch workflows from one C++20 [CustomUI] plugin, launches from a CPU-aware Showcase Studio DVD-ROM autorun.exe menu with offline Help Studio F1 docs, and masters ISO-9660/UDF DVD-ROM + Sony/Philips Red Book CD-DA images.',
+    quantifiedImpact: [
+      { label: 'Dogfooded Toolchain', value: 'Installer • Showcase • Help Studio' },
+      { label: 'Progressive Delivery', value: 'msi.dll Live Install-on-Demand' },
+      { label: 'Collector Mastering', value: 'UDF DVD-ROM + Red Book CD-DA' }
+    ],
+    technologies: ['C# / .NET 11 (60 FPS + XInput)', 'Win32 C++20 (/MD .MSM & /MT CustomUI)', 'Windows Installer (MsiConfigureFeatureW & .MSP)', 'Showcase Studio (autorun.exe)', 'Help Studio (Offline F1)', 'IMAPI2FS UDF ISO & Red Book CD-DA', 'WCAG High-Contrast Parity'],
+    referenceLinks: [
+      { label: 'Inspect RaggieSoft Studio Architecture (/raggiesoft-studio)', url: '/raggiesoft-studio' },
+      { label: 'Inspect CASE-06: Installer Studio (/case-studies/raggiesoft-installer-studio)', url: '/case-studies/raggiesoft-installer-studio' },
+      { label: 'Listen to 1992 Soundtrack (music.raggiesoft.com)', url: 'https://music.raggiesoft.com/mana-canvas/1992-runebreaker-ost' },
+      { label: 'Read Companion Novel (books.raggiesoft.com)', url: 'https://books.raggiesoft.com/runebreaker' }
+    ],
+    ogTitle: 'CASE-07: Runebreaker Dogfooding & On-Demand MSI',
+    ogDescription:
+      'How Runebreaker (.NET 11 + C++20 .MSM) battle-tests Installer, Showcase & Help Studio via msi.dll Install-on-Demand, DVD-ROM autorun & Red Book CD-DA.',
+    vitalStats: [
+      { label: 'Case Identifier', value: 'CASE-07 • End-to-End Studio Dogfooding' },
+      { label: 'Runtime Testbed', value: '.NET 11 + /MD VcRedist2022 C++20 .MSM' },
+      { label: 'Streaming Engine', value: 'msi.dll MsiConfigureFeatureW + Disc Source', isBadge: true },
+      { label: 'Optical Outputs', value: 'Dual-Arch UDF DVD-ROM + 72:20 Red Book CD', isBadge: true }
+    ],
+    implementationSteps: [
+      {
+        title: '1. Deliberate Multi-Runtime Prerequisite & .MSM Merge Module Stress Test',
+        detail:
+          'Paired a framework-dependent C# / .NET 11 game executable (Runebreaker.exe across win-x64 and win-arm64 with XInput controller + keyboard/High-Contrast support) with a dynamic /MD C++20 native sound DLL (RunebreakerAudio.dll packaged inside a .MSM Merge Module) so Installer Studio verifies and chains both .NET and Visual C++ runtime prerequisites on clean machines.'
+      },
+      {
+        title: '2. "PlayGo"-Style Progressive Install-on-Demand via msi.dll (MsiConfigureFeatureW)',
+        detail:
+          'Lands the Sanctuary title hub and Act I immediately on disk while marking Acts II and III for on-demand installation. When the player completes Act I (or double-clicks an Act II/III .rbsave Save Crystal in Explorer), the transition screen invokes MsiConfigureFeatureW(..., INSTALLSTATE_LOCAL) against the SDDL-hardened Package Cache or mounted DVD-ROM to unpack the next act onto disk—while streaming bonus live concert audio directly off optical media (INSTALLSTATE_SOURCE) with zero hard-drive copy.'
+      },
+      {
+        title: '3. Unified Full-Screen C++20 [CustomUI] Cockpit Across 5 Lifecycle Deliverables',
+        detail:
+          'Built RunebreakerSetupUi.dll against RaggieSoftSetupUiSdk.h (ABI v2) in static /MT C++20 to power Base Setup, Dual-Arch DVD-ROM Setup.exe, the Echoes of Sanctuary expansion add-on (locked to the host install path), Collector Suite, and universal wrapped .MSP binary delta patches—using borderless monitor-native fullscreen (zero ChangeDisplaySettings flicker on UAC prompts) with verified >= 5.2:1 WCAG 2.2 AA contrast and High-Contrast host fallback.'
+      },
+      {
+        title: '4. Showcase Studio Collector DVD-ROM Launcher, Help Studio Docs & Two-Disc Mastering',
+        detail:
+          'Compiled a universal CPU-aware DVD-ROM autorun.exe front-door with Showcase Studio (switching live from Install to Play + Repair/Modify/Remove alongside a 23-track synced-lyric Jukebox), wired Help Studio player documentation, and automated Disc 1 ISO-9660/Joliet/UDF DVD-ROM creation (Windows IMAPI2FS) plus Disc 2 Sony/Philips Red Book Audio CD (2,352-byte PCM sectors + CUE/CD-TEXT/ISRC).'
+      }
+    ],
+    verificationAndTradeoffs: [
+      'Dogfooding our commercial packaging, showcase, and help compilers with a real multi-runtime game caught subtle real-world edge cases—such as UAC-disabled standard-user detection, locked host directories for expansion add-ons, and zero-UAC on-demand feature transitions via %ProgramData%\\Package Cache—before external B2B customers ever encounter them.',
+      'Using monitor-native borderless windows instead of legacy ChangeDisplaySettings display-mode switches preserves crisp nearest-neighbor 16-bit pixel scaling while keeping Windows 11 Secure Desktop UAC dialogs, Alt+Tab, and screen-reader focus completely flicker-free.'
     ]
   }
 ] as const;

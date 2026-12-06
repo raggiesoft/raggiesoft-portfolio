@@ -185,7 +185,7 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
           statusBadge: 'In Active Development',
           cliAndSchema: 'rssbuild.exe • .rssp',
           summary:
-            'Zero-dependency Win32 C++20 kiosk menu, suite front-door, and bespoke _support\\ media launcher compiler.',
+            'Zero-dependency Win32 C++20 universal x64/ARM64 Collector DVD-ROM autorun.exe launcher, suite front-door, kiosk menu, and bespoke _support\\ media compiler (dogfooded by Runebreaker).',
           studioUrl: 'https://raggiesoftstudio.com/showcase-studio'
         }
       ]
@@ -264,9 +264,9 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
         'Unmodified compiled runtime stubs (SetupWizard.exe, RsscMsiCa.dll, RsUpdate.exe, RaggieSoftHelp.exe, ShowcaseStub.exe) are redistributable royalty-free with zero watermarks, zero telemetry, and strict OS/ISO/OSS-only clean-room importers.'
     },
     {
-      title: 'Three-Domain Ecosystem Separation & Production Dogfooding',
+      title: 'Three-Domain Ecosystem Separation & Runebreaker End-to-End Dogfooding',
       detail:
-        'raggiesoftstudio.com serves enterprise procurement and signed B2B binaries; raggiesoft.dev hosts open-source MIT compilers (RaggieScript, Fin#) and UI labs; and raggiesoft.com ships consumer desktop apps packaged and stress-tested with RaggieSoft Installer Studio.'
+        'raggiesoftstudio.com serves enterprise procurement and signed B2B binaries; raggiesoft.dev hosts open-source MIT compilers (RaggieScript, Fin#) and UI labs; and raggiesoft.com ships consumer apps led by Runebreaker (.NET 11 + /MD C++20 .MSM game)—deliberately architected to stress-test Installer Studio runtime prerequisites, msi.dll Install-on-Demand level transitions, Showcase Studio DVD-ROM autorun.exe menus, and Help Studio player docs.'
     }
   ],
   ecosystemLinks: [
@@ -275,6 +275,7 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
     { label: '8-Tool Platform Roadmap (/platform)', url: 'https://raggiesoftstudio.com/platform' },
     { label: 'Trust, SHA-256 & VPAT 2.5 Center (/trust)', url: 'https://raggiesoftstudio.com/trust' },
     { label: 'Open-Source Compilers (raggiesoft.dev)', url: 'https://raggiesoft.dev' },
-    { label: 'CASE-06 Deep Dive (/case-studies/raggiesoft-installer-studio)', url: '/case-studies/raggiesoft-installer-studio' }
+    { label: 'CASE-06: Studio Architecture (/case-studies/raggiesoft-installer-studio)', url: '/case-studies/raggiesoft-installer-studio' },
+    { label: 'CASE-07: Runebreaker Dogfooding (/case-studies/runebreaker-collector-delivery)', url: '/case-studies/runebreaker-collector-delivery' }
   ]
 };

@@ -17,7 +17,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
        (`/web-apps`, `/case-studies`, `/build-team`, `/experience`, `/education`)
        with semantic breadcrumbs, quick-jump pills, and Role-Lens filtering.
      - **Tier 3 (`/<section>/<slug>`)**: 41 Individual Card Deep-Dive Pages
-       (`21` web apps, `6` case studies, `7` CI/CD modules, `4` career roles,
+       (`21` web apps, `7` case studies, `7` CI/CD modules, `4` career roles,
        and `3` credentials) with deeper architecture, accessibility, coursework,
        and circular Previous/Next navigation!
 
@@ -177,7 +177,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
               [attr.aria-current]="isCaseStudiesSection() ? 'page' : null"
               (click)="navigateInternal('/case-studies', $event)"
             >
-              Case Studies (6)
+              Case Studies ({{ caseStudiesList.length }})
             </a>
           </li>
           <li>
@@ -583,7 +583,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </ol>
   </section>
 
-  <!-- SECTION 2 ON HOME: ENGINEERING & WEB ACCESSIBILITY CASE STUDIES (6 CARDS) -->
+  <!-- SECTION 2 ON HOME: ENGINEERING & WEB ACCESSIBILITY CASE STUDIES -->
   <section id="case-studies" class="dossier-section">
     <div class="section-header">
       <div>
@@ -965,7 +965,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
             <span>← Return to All-in-One Dossier (/)</span>
           </a>
           <a class="btn btn-secondary" href="/case-studies" (click)="navigateInternal('/case-studies', $event)">
-            <span>Explore Case Studies (6) →</span>
+            <span>Explore Case Studies ({{ caseStudiesList.length }}) →</span>
           </a>
         </div>
       </article>
@@ -1253,7 +1253,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     <nav class="breadcrumb" aria-label="Breadcrumbs">
       <ol>
         <li><a href="/" (click)="navigateInternal('/', $event)">Portfolio</a></li>
-        <li><a href="/case-studies" aria-current="page" (click)="navigateInternal('/case-studies', $event)">Case Studies (6)</a></li>
+        <li><a href="/case-studies" aria-current="page" (click)="navigateInternal('/case-studies', $event)">Case Studies ({{ caseStudiesList.length }})</a></li>
       </ol>
     </nav>
 
@@ -1384,7 +1384,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     <nav class="breadcrumb" aria-label="Breadcrumbs">
       <ol>
         <li><a href="/" (click)="navigateInternal('/', $event)">Portfolio</a></li>
-        <li><a href="/case-studies" (click)="navigateInternal('/case-studies', $event)">Case Studies (6)</a></li>
+        <li><a href="/case-studies" (click)="navigateInternal('/case-studies', $event)">Case Studies ({{ caseStudiesList.length }})</a></li>
         <li>
           <a
             [href]="'/case-studies/' + study.id"
@@ -1492,7 +1492,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
         </div>
         <div class="cta-row">
           <a class="btn btn-secondary" href="/case-studies" (click)="navigateInternal('/case-studies', $event)">
-            <span>← All 6 Case Studies</span>
+            <span>← All {{ caseStudiesList.length }} Case Studies</span>
           </a>
           <a class="btn btn-secondary" href="/" (click)="navigateInternal('/', $event)">
             <span>All-in-One Dossier (/)</span>
@@ -1546,7 +1546,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
           <span>← Previous: {{ adj.prev.shortName }}</span>
         </a>
         <a class="btn btn-secondary" href="/case-studies" (click)="navigateInternal('/case-studies', $event)">
-          <span>📐 All 6 Case Studies (/case-studies)</span>
+          <span>📐 All {{ caseStudiesList.length }} Case Studies (/case-studies)</span>
         </a>
         <a
           class="btn btn-primary"
