@@ -163,11 +163,11 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
           <li>
             <a
               class="nav-link"
-              href="/web-apps"
-              [attr.aria-current]="isWebAppsSection() ? 'page' : null"
-              (click)="navigateInternal('/web-apps', $event)"
+              href="/experience"
+              [attr.aria-current]="isExperienceSection() ? 'page' : null"
+              (click)="navigateInternal('/experience', $event)"
             >
-              Web Apps ({{ ecosystemList.length }})
+              Experience (4)
             </a>
           </li>
           <li>
@@ -183,21 +183,21 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
           <li>
             <a
               class="nav-link"
-              href="/build-team"
-              [attr.aria-current]="isBuildTeamSection() ? 'page' : null"
-              (click)="navigateInternal('/build-team', $event)"
+              href="/web-apps"
+              [attr.aria-current]="isWebAppsSection() ? 'page' : null"
+              (click)="navigateInternal('/web-apps', $event)"
             >
-              CI/CD (7)
+              Web Apps ({{ ecosystemList.length }})
             </a>
           </li>
           <li>
             <a
               class="nav-link"
-              href="/experience"
-              [attr.aria-current]="isExperienceSection() ? 'page' : null"
-              (click)="navigateInternal('/experience', $event)"
+              href="/build-team"
+              [attr.aria-current]="isBuildTeamSection() ? 'page' : null"
+              (click)="navigateInternal('/build-team', $event)"
             >
-              Experience (4)
+              CI/CD (7)
             </a>
           </li>
           <li>
@@ -429,7 +429,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     >
       <div class="card-header-top">
         <span class="eyebrow-label">{{ studioExplainer.eyebrow }}</span>
-        <span class="domain-badge">Open Technical Preview 1 • x64 &amp; ARM64</span>
+        <span class="domain-badge">Open Technical Preview • x64 &amp; ARM64</span>
       </div>
 
       <h2 id="studio-spotlight-heading" style="font-size: 1.35rem; margin-block-start: 0.25rem;">
@@ -474,7 +474,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
           target="_blank"
           rel="noopener"
         >
-          <span>Download Open Preview 1</span>
+          <span>Download Open Preview</span>
         </a>
       </div>
     </article>
@@ -507,117 +507,80 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <!-- SECTION 1 ON HOME: LIVE WEB APPLICATION ECOSYSTEM (19 CARDS) -->
-  <section id="polyglot-ecosystem" class="dossier-section">
+  <!-- SECTION 1 ON HOME: PROFESSIONAL EXPERIENCE (4 ROLES — TOP HIRING PROOF FIRST) -->
+  <section id="experience" class="dossier-section">
     <div class="section-header">
       <div>
-        <p class="eyebrow-label">{{ ecosystemList.length }} Live Web Applications • Multi-Framework &amp; Web Components • Zero SQL Databases</p>
-        <h2>Live Web Application Ecosystem</h2>
+        <p class="eyebrow-label">Work History &amp; Official HR Classifications</p>
+        <h2>Professional Experience</h2>
         <p class="section-lead">
-          Each web property in the RaggieSoft network is built with a purposeful stack—spanning <strong>TypeScript &amp; Angular 19</strong>, <strong>PHP 8.5 MVC</strong>, <strong>React 19 &amp; Next.js 16</strong>, <strong>SvelteKit 2 &amp; Svelte 5</strong>, <strong>Astro 6</strong>, <strong>Nuxt 4 &amp; Vue 3</strong>, <strong>Alpine.js 3</strong>, <strong>SolidJS</strong>, <strong>Preact 10 + Signals</strong>, <strong>Mithril.js</strong>, <strong>Eleventy v3 + Lit 3</strong>, <strong>IBM Carbon, Microsoft Fluent UI &amp; Web Awesome</strong>, and <strong>Bootstrap 5.3.8</strong>—all enforcing Section 508 / WCAG 2.1–2.2 AA accessibility in production.
+          Chronological employment history across municipal public service, public higher education, software engineering internships, and independent full-stack development, with official HR classifications included for straightforward background verification.
         </p>
       </div>
       <div>
         <a
           class="btn btn-primary"
-          href="/web-apps"
-          (click)="navigateInternal('/web-apps', $event)"
+          href="/experience"
+          (click)="navigateInternal('/experience', $event)"
         >
-          <span>Open Web Apps Hub (/web-apps) →</span>
+          <span>Open Experience Hub (/experience) →</span>
         </a>
       </div>
     </div>
 
-    <aside
-      class="timeline-card"
-      aria-label="Subdomain Architecture and Maintainability Note"
-      style="margin-block-end: 1.5rem; border-inline-start: 4px solid var(--accent-primary);"
-    >
-      <div class="card-header-top" style="margin-block-end: 0.4rem;">
-        <span class="eyebrow-label">DRY Information Architecture &amp; Subdomain Topology</span>
-        <span class="domain-badge">*.raggiesoft.com + raggiesoftstudio.com + raggiesoft.dev + michaelpragsdale.com</span>
-      </div>
-      <h3 style="font-size: 1.08rem; margin-block-end: 0.5rem;">
-        How {{ ecosystemList.length }} Web Applications Stay DRY, Fast &amp; Maintainable
-      </h3>
-      <ul class="bullet-list" style="font-size: 0.92rem;">
-        <li>
-          <strong>DRY Role Separation Across Hubs:</strong> Rather than duplicating directories across sites, <code>raggiesoftstudio.com</code> (including <code>/accessibility-studio</code>) and <code>raggiesoft.dev</code> serve developer/B2B engineering suites and open-source compilers, <code>raggiesoft.com</code> acts as the everyday consumer front door, <code>waystation.raggiesoft.com</code> serves as both the Global Directory and wildcard <code>*.raggiesoft.com</code> HTTP 404 safety net, <code>jessica.raggiesoft.com</code> documents project backstories, and <code>launcher.raggiesoft.com</code> unites the consumer desktop apps.
-        </li>
-        <li>
-          <strong>Right-Sized Consolidation vs. Decoupling:</strong> Multi-artist catalogs share a single <strong>Astro 6</strong> codebase (<code>engineroom.raggiesoft.com/artists/&#123;slug&#125;</code>), while stateful audio playback &amp; WebVTT captioning run in <strong>Svelte 5</strong> (<code>music.raggiesoft.com</code>) and cross-origin static JSON APIs are served from <code>backstage.raggiesoft.com</code> to both web and native <strong>C#/.NET WinForms/WPF</strong>, <strong>Win32 C++20</strong>, and <strong>SwiftUI</strong> apps.
-        </li>
-        <li>
-          <strong>Audience-Tailored Navigation &amp; Zero Distractions:</strong> Professional engineering portals (<code>michaelpragsdale.com</code> and <code>raggiesoftstudio.com</code>) omit seasonal overlays and consumer media menus so hiring managers and procurement teams get distraction-free specs, while consumer properties share a lightweight keyboard-accessible cross-site navigation bar (<code>raggiesoft-network.js</code>).
-        </li>
-      </ul>
-    </aside>
-
-    <div class="subgrid-card-matrix">
-      @for (prop of filteredEcosystem(); track prop.id) {
-        <article class="subgrid-card">
-          <div>
-            <div class="card-header-top">
-              <span class="eyebrow-label">{{ prop.categoryLabel }}</span>
-              <span class="domain-badge">{{ prop.domain }}</span>
+    <ol class="timeline-list" role="list">
+      @for (job of filteredExperience(); track job.slug) {
+        <li class="timeline-card">
+          <div class="timeline-header">
+            <div>
+              <h3>
+                <a
+                  class="card-title-link"
+                  [href]="'/experience/' + job.slug"
+                  (click)="navigateInternal('/experience/' + job.slug, $event)"
+                >
+                  {{ job.functionalTitle }}
+                </a>
+              </h3>
+              <p style="font-weight: 600; color: var(--accent-primary);">
+                {{ job.organization }} • {{ job.location }}
+              </p>
             </div>
-            <h3 style="margin-block-start: 0.4rem;">
-              <a
-                class="card-title-link"
-                [href]="'/web-apps/' + prop.id"
-                (click)="navigateInternal('/web-apps/' + prop.id, $event)"
-              >
-                {{ prop.name }}
-              </a>
-            </h3>
-            <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-primary); font-weight: 600; margin-block-start: 0.25rem;">
-              {{ prop.primaryStack }}
-            </p>
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem;">
+              <span class="mono" style="font-weight: 700; font-size: 0.88rem;">{{ job.timeframe }}</span>
+              <span class="hr-classification">{{ job.hrClassification }}</span>
+            </div>
           </div>
 
-          <div class="card-body-text">
-            <p style="margin-block-end: 0.65rem;">
-              <strong>Pattern:</strong> {{ prop.architecturalPattern }}. {{ prop.summary }}
-            </p>
-            <ul class="bullet-list">
-              @for (point of prop.highlights; track point) {
-                <li>{{ point }}</li>
-              }
-            </ul>
-          </div>
+          <p style="color: var(--text-secondary); margin-block-end: 0.75rem; font-size: 0.95rem;">
+            {{ job.summary }}
+          </p>
 
-          <div>
-            <ul class="tag-list" role="list" [attr.aria-label]="'Technologies used in ' + prop.name">
-              @for (tag of prop.tags; track tag) {
-                <li class="tech-tag" [class.tech-tag-highlight]="prop.isCurrentSite">{{ tag }}</li>
-              }
-            </ul>
-          </div>
+          <ul class="bullet-list" style="margin-block-end: 0.9rem;">
+            @for (item of job.achievements; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+
+          <ul class="tag-list" role="list" [attr.aria-label]="'Technologies applied at ' + job.organization" style="margin-block-end: 0.85rem;">
+            @for (tech of job.technologies; track tech) {
+              <li class="tech-tag">{{ tech }}</li>
+            }
+          </ul>
 
           <div class="card-footer-actions">
             <a
               class="btn btn-primary"
-              [href]="'/web-apps/' + prop.id"
-              (click)="navigateInternal('/web-apps/' + prop.id, $event)"
+              [href]="'/experience/' + job.slug"
+              (click)="navigateInternal('/experience/' + job.slug, $event)"
             >
-              <span>Deep Dive<span class="sr-only">: {{ prop.name }}</span> →</span>
+              <span>Deep Dive<span class="sr-only">: {{ job.functionalTitle }} at {{ job.organization }}</span> →</span>
             </a>
-            @if (prop.isCurrentSite) {
-              <span class="status-pill">Current Site</span>
-            } @else {
-              <a
-                class="btn btn-secondary"
-                [href]="prop.url"
-                target="_blank"
-                rel="noopener"
-              >
-                <span>{{ prop.ctaLabel ?? ('Visit ' + prop.domain) }}</span>
-              </a>
-            }
+            <span class="domain-badge">{{ job.timeframe }}</span>
           </div>
-        </article>
+        </li>
       }
-    </div>
+    </ol>
   </section>
 
   <!-- SECTION 2 ON HOME: ENGINEERING & WEB ACCESSIBILITY CASE STUDIES (6 CARDS) -->
@@ -627,7 +590,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
         <p class="eyebrow-label">Applied Problem Solving Across Municipal, University, Desktop, Compiler &amp; Web Systems</p>
         <h2>Engineering &amp; Web Accessibility Case Studies</h2>
         <p class="section-lead">
-          Concrete examples of operational data workflows in municipal service, source-level PLE &amp; Canvas LMS web accessibility engineering at ODU, native C#/.NET &amp; SwiftUI apps, accessible HTML5 Canvas, and RaggieSoft Studio C++20/LSP compiler tooling.
+          Concrete examples of operational data workflows in municipal service, source-level PLE &amp; Canvas LMS web accessibility engineering at ODU, native C++20 / C# .NET 11 / SwiftUI apps, accessible HTML5 Canvas, and RaggieSoft Studio C++20/LSP compiler tooling.
         </p>
       </div>
       <div>
@@ -713,7 +676,120 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <!-- SECTION 3 ON HOME: CI/CD, MEDIA MASTERING & LINUX INFRASTRUCTURE (7 CARDS) -->
+  <!-- SECTION 3 ON HOME: LIVE WEB APPLICATION ECOSYSTEM (21 CARDS) -->
+  <section id="polyglot-ecosystem" class="dossier-section">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow-label">{{ ecosystemList.length }} Live Web Applications • Multi-Framework &amp; Web Components • Zero SQL Databases</p>
+        <h2>Live Web Application Ecosystem</h2>
+        <p class="section-lead">
+          Each web property in the RaggieSoft network is built with a purposeful stack—spanning <strong>TypeScript &amp; Angular 19</strong>, <strong>PHP 8.5 MVC</strong>, <strong>React 19 &amp; Next.js 16</strong>, <strong>SvelteKit 2 &amp; Svelte 5</strong>, <strong>Astro + Tailwind CSS v4</strong>, <strong>Nuxt 4 &amp; Vue 3</strong>, <strong>Alpine.js 3</strong>, <strong>SolidJS</strong>, <strong>Preact 10 + Signals</strong>, <strong>Mithril.js</strong>, <strong>Eleventy v3 + Lit 3</strong>, <strong>Node.js ESM SSG</strong>, <strong>Microsoft Fluent UI &amp; Web Awesome</strong>, and <strong>Bootstrap 5.3.8</strong>—all enforcing Section 508 / WCAG 2.1–2.2 AA accessibility in production.
+        </p>
+      </div>
+      <div>
+        <a
+          class="btn btn-primary"
+          href="/web-apps"
+          (click)="navigateInternal('/web-apps', $event)"
+        >
+          <span>Open Web Apps Hub (/web-apps) →</span>
+        </a>
+      </div>
+    </div>
+
+    <aside
+      class="timeline-card"
+      aria-label="Subdomain Architecture and Maintainability Note"
+      style="margin-block-end: 1.5rem; border-inline-start: 4px solid var(--accent-primary);"
+    >
+      <div class="card-header-top" style="margin-block-end: 0.4rem;">
+        <span class="eyebrow-label">DRY Information Architecture &amp; Subdomain Topology</span>
+        <span class="domain-badge">*.raggiesoft.com + raggiesoftstudio.com + raggiesoft.dev + michaelpragsdale.com</span>
+      </div>
+      <h3 style="font-size: 1.08rem; margin-block-end: 0.5rem;">
+        How {{ ecosystemList.length }} Web Applications Stay DRY, Fast &amp; Maintainable
+      </h3>
+      <ul class="bullet-list" style="font-size: 0.92rem;">
+        <li>
+          <strong>DRY Role Separation Across Hubs:</strong> Rather than duplicating directories across sites, <code>raggiesoftstudio.com</code> serves enterprise software buyers and procurement teams, <code>raggiesoft.dev</code> indexes open-source compilers and schemas, <code>raggiesoft.com</code> acts as the everyday consumer front door, <code>waystation.raggiesoft.com</code> serves as both the Global Directory and wildcard <code>*.raggiesoft.com</code> HTTP 404 safety net, <code>updates.raggiesoft.com</code> syndicates studio dispatches, and <code>launcher.raggiesoft.com</code> unites the consumer desktop apps.
+        </li>
+        <li>
+          <strong>Right-Sized Consolidation vs. Decoupling:</strong> Multi-artist catalogs share a single <strong>Astro 6</strong> codebase (<code>engineroom.raggiesoft.com/artists/&#123;slug&#125;</code>), while stateful audio playback &amp; WebVTT captioning run in <strong>Svelte 5</strong> (<code>music.raggiesoft.com</code>) and cross-origin static JSON APIs are served from <code>backstage.raggiesoft.com</code> to both web and native <strong>C#/.NET WinForms/WPF</strong>, <strong>Win32 C++20</strong>, and <strong>SwiftUI</strong> apps.
+        </li>
+        <li>
+          <strong>Audience-Tailored Navigation &amp; Zero Distractions:</strong> Professional engineering portals (<code>michaelpragsdale.com</code> and <code>raggiesoftstudio.com</code>) omit seasonal overlays and consumer media menus so hiring managers and procurement teams get distraction-free specs, while consumer properties share a lightweight keyboard-accessible cross-site navigation bar (<code>raggiesoft-network.js</code>).
+        </li>
+      </ul>
+    </aside>
+
+    <div class="subgrid-card-matrix">
+      @for (prop of filteredEcosystem(); track prop.id) {
+        <article class="subgrid-card">
+          <div>
+            <div class="card-header-top">
+              <span class="eyebrow-label">{{ prop.categoryLabel }}</span>
+              <span class="domain-badge">{{ prop.domain }}</span>
+            </div>
+            <h3 style="margin-block-start: 0.4rem;">
+              <a
+                class="card-title-link"
+                [href]="'/web-apps/' + prop.id"
+                (click)="navigateInternal('/web-apps/' + prop.id, $event)"
+              >
+                {{ prop.name }}
+              </a>
+            </h3>
+            <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-primary); font-weight: 600; margin-block-start: 0.25rem;">
+              {{ prop.primaryStack }}
+            </p>
+          </div>
+
+          <div class="card-body-text">
+            <p style="margin-block-end: 0.65rem;">
+              <strong>Pattern:</strong> {{ prop.architecturalPattern }}. {{ prop.summary }}
+            </p>
+            <ul class="bullet-list">
+              @for (point of prop.highlights; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+          </div>
+
+          <div>
+            <ul class="tag-list" role="list" [attr.aria-label]="'Technologies used in ' + prop.name">
+              @for (tag of prop.tags; track tag) {
+                <li class="tech-tag" [class.tech-tag-highlight]="prop.isCurrentSite">{{ tag }}</li>
+              }
+            </ul>
+          </div>
+
+          <div class="card-footer-actions">
+            <a
+              class="btn btn-primary"
+              [href]="'/web-apps/' + prop.id"
+              (click)="navigateInternal('/web-apps/' + prop.id, $event)"
+            >
+              <span>Deep Dive<span class="sr-only">: {{ prop.name }}</span> →</span>
+            </a>
+            @if (prop.isCurrentSite) {
+              <span class="status-pill">Current Site</span>
+            } @else {
+              <a
+                class="btn btn-secondary"
+                [href]="prop.url"
+                target="_blank"
+                rel="noopener"
+              >
+                <span>{{ prop.ctaLabel ?? ('Visit ' + prop.domain) }}</span>
+              </a>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- SECTION 4 ON HOME: CI/CD, MEDIA MASTERING & LINUX INFRASTRUCTURE (7 CARDS) -->
   <section id="devops-fleet" class="dossier-section">
     <div class="section-header">
       <div>
@@ -783,138 +859,63 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <!-- SECTION 4 & 5 ON HOME: PROFESSIONAL EXPERIENCE (4) & EDUCATION (3) -->
-  <section id="experience" class="dossier-section">
+  <!-- SECTION 5 ON HOME: EDUCATION & CERTIFICATION (3 CREDENTIALS + VIRGINIA AHP) -->
+  <section id="education" class="dossier-section">
     <div class="section-header">
       <div>
-        <p class="eyebrow-label">Work History &amp; Official HR Classifications</p>
-        <h2>Professional Experience</h2>
-        <p class="section-lead">
-          Chronological employment history across municipal public service, public higher education, software engineering internships, and independent full-stack development, with official HR classifications included for straightforward background verification.
-        </p>
+        <p class="eyebrow-label">Higher Education, Technical Credentials &amp; Virginia AHP Eligibility</p>
+        <h2>Education &amp; Certification</h2>
       </div>
       <div>
         <a
           class="btn btn-primary"
-          href="/experience"
-          (click)="navigateInternal('/experience', $event)"
+          href="/education"
+          (click)="navigateInternal('/education', $event)"
         >
-          <span>Open Experience Hub (/experience) →</span>
+          <span>Open Education Hub (/education) →</span>
         </a>
       </div>
     </div>
 
-    <ol class="timeline-list" role="list">
-      @for (job of filteredExperience(); track job.slug) {
-        <li class="timeline-card">
-          <div class="timeline-header">
-            <div>
-              <h3>
-                <a
-                  class="card-title-link"
-                  [href]="'/experience/' + job.slug"
-                  (click)="navigateInternal('/experience/' + job.slug, $event)"
-                >
-                  {{ job.functionalTitle }}
-                </a>
-              </h3>
-              <p style="font-weight: 600; color: var(--accent-primary);">
-                {{ job.organization }} • {{ job.location }}
-              </p>
-            </div>
-            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem;">
-              <span class="mono" style="font-weight: 700; font-size: 0.88rem;">{{ job.timeframe }}</span>
-              <span class="hr-classification">{{ job.hrClassification }}</span>
-            </div>
+    <div class="dual-column-grid">
+      @for (edu of educationList; track edu.slug) {
+        <article class="timeline-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
+          <div>
+            <span class="eyebrow-label">{{ edu.timeframe }}</span>
+            <h3 style="font-size: 1.1rem; margin-block-start: 0.25rem;">
+              <a
+                class="card-title-link"
+                [href]="'/education/' + edu.slug"
+                (click)="navigateInternal('/education/' + edu.slug, $event)"
+              >
+                {{ edu.degree }}
+              </a>
+            </h3>
+            <p style="font-weight: 600; color: var(--text-secondary); margin-block: 0.25rem 0.5rem;">
+              {{ edu.institution }}
+            </p>
+            <p class="hr-classification" style="display: inline-block; margin-block-end: 0.75rem;">
+              {{ edu.statusNote }}
+            </p>
+            <ul class="bullet-list">
+              @for (focus of edu.focusAreas; track focus) {
+                <li>{{ focus }}</li>
+              }
+            </ul>
           </div>
-
-          <p style="color: var(--text-secondary); margin-block-end: 0.75rem; font-size: 0.95rem;">
-            {{ job.summary }}
-          </p>
-
-          <ul class="bullet-list" style="margin-block-end: 0.9rem;">
-            @for (item of job.achievements; track item) {
-              <li>{{ item }}</li>
-            }
-          </ul>
-
-          <ul class="tag-list" role="list" [attr.aria-label]="'Technologies applied at ' + job.organization" style="margin-block-end: 0.85rem;">
-            @for (tech of job.technologies; track tech) {
-              <li class="tech-tag">{{ tech }}</li>
-            }
-          </ul>
 
           <div class="card-footer-actions">
             <a
               class="btn btn-primary"
-              [href]="'/experience/' + job.slug"
-              (click)="navigateInternal('/experience/' + job.slug, $event)"
+              [href]="'/education/' + edu.slug"
+              (click)="navigateInternal('/education/' + edu.slug, $event)"
             >
-              <span>Deep Dive<span class="sr-only">: {{ job.functionalTitle }} at {{ job.organization }}</span> →</span>
+              <span>Deep Dive<span class="sr-only">: {{ edu.shortName }}</span> →</span>
             </a>
-            <span class="domain-badge">{{ job.timeframe }}</span>
+            <span class="tech-tag">{{ edu.shortName }}</span>
           </div>
-        </li>
+        </article>
       }
-    </ol>
-
-    <div id="education" style="margin-block-start: 2.5rem;">
-      <div class="section-header">
-        <div>
-          <p class="eyebrow-label">Higher Education, Technical Credentials &amp; Virginia AHP Eligibility</p>
-          <h3 style="font-size: 1.45rem;">Education &amp; Certification</h3>
-        </div>
-        <div>
-          <a
-            class="btn btn-primary"
-            href="/education"
-            (click)="navigateInternal('/education', $event)"
-          >
-            <span>Open Education Hub (/education) →</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="dual-column-grid">
-        @for (edu of educationList; track edu.slug) {
-          <article class="timeline-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
-            <div>
-              <span class="eyebrow-label">{{ edu.timeframe }}</span>
-              <h4 style="font-size: 1.1rem; margin-block-start: 0.25rem;">
-                <a
-                  class="card-title-link"
-                  [href]="'/education/' + edu.slug"
-                  (click)="navigateInternal('/education/' + edu.slug, $event)"
-                >
-                  {{ edu.degree }}
-                </a>
-              </h4>
-              <p style="font-weight: 600; color: var(--text-secondary); margin-block: 0.25rem 0.5rem;">
-                {{ edu.institution }}
-              </p>
-              <p class="hr-classification" style="display: inline-block; margin-block-end: 0.75rem;">
-                {{ edu.statusNote }}
-              </p>
-              <ul class="bullet-list">
-                @for (focus of edu.focusAreas; track focus) {
-                  <li>{{ focus }}</li>
-                }
-              </ul>
-            </div>
-
-            <div class="card-footer-actions">
-              <a
-                class="btn btn-primary"
-                [href]="'/education/' + edu.slug"
-                (click)="navigateInternal('/education/' + edu.slug, $event)"
-              >
-                <span>Deep Dive<span class="sr-only">: {{ edu.shortName }}</span> →</span>
-              </a>
-              <span class="tech-tag">{{ edu.shortName }}</span>
-            </div>
-          </article>
-        }
-      </div>
     </div>
   </section>
 
@@ -2732,7 +2733,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
       <article class="case-study-card">
         <div class="card-header-top">
           <span class="eyebrow-label">Shipped Flagship Today</span>
-          <span class="domain-badge">Open Technical Preview 1</span>
+          <span class="domain-badge">Open Technical Preview</span>
         </div>
         <h2 id="studio-flagship-heading">RaggieSoft Installer Studio (x64 &amp; ARM64)</h2>
         <ul class="bullet-list">

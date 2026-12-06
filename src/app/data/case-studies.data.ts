@@ -99,17 +99,17 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     problemStatement:
       'Across ODU Online’s custom Personal Learning Environment (PLE) and transition to the Canvas Learning Management System (LMS), hundreds of university course modules contained legacy visual-only markup (such as <td style="font-weight: bold;"> cells and unlabeled interactive widgets) requiring source-code WCAG 2.1 AA and Revised Section 508 web compliance.',
     architecturalSolution:
-      'Audited and refactored course source HTML and CSS using Deque axe, WAVE, manual keyboard focus testing, and JAWS/NVDA screen readers—converting visual layouts into semantic HTML5 (scoped table headers, landmarks, explicit labels) and authoring zero-dependency HTML/CSS Canvas templates adopted across university courses. Independently took initiative to build a Windows desktop batch utility (C# / .NET 5 and VB.NET, packaged via Inno Setup) that throttled CSV-queued PLE accessibility scans after browser SSO login and exported semantic HTML5 (<th scope="row">, aria-hidden) status logs—an architecture later expanded into the open-source RaggieSoft Accessibility Studio (.NET 10 WinForms + Monaco WebView2 IDE & SARIF 2.1.0 CLI).',
+      'Audited and refactored course source HTML and CSS using Deque axe, WAVE, manual keyboard focus testing, and JAWS/NVDA screen readers—converting visual layouts into semantic HTML5 (scoped table headers, landmarks, explicit labels) and authoring zero-dependency HTML/CSS Canvas templates adopted across university courses. Independently took initiative to build a Windows desktop batch utility (C# / .NET 5 and VB.NET, packaged via Inno Setup) that throttled CSV-queued PLE accessibility scans after browser SSO login and exported semantic HTML5 (<th scope="row">, aria-hidden) status logs—an architecture later expanded into RaggieSoft Accessibility Studio (.NET 11 WinForms + Monaco WebView2 IDE & SARIF 2.1.0 CLI).',
     quantifiedImpact: [
       { label: 'Web Standards', value: 'WCAG 2.1/2.2 AA & Section 508 Web' },
       { label: 'Testing & Tooling', value: 'Deque axe + JAWS/NVDA + C#/.NET' },
       { label: 'Reusable Output', value: 'HTML5 Templates & Studio IDE' }
     ],
-    technologies: ['WCAG 2.1/2.2 AA', 'Section 508 Web', 'Semantic HTML5 & CSS', 'WAI-ARIA', 'Deque axe', 'JAWS / NVDA', 'Canvas LMS', 'C# / .NET 5 & .NET 10 WinForms', 'Inno Setup / MSI'],
+    technologies: ['WCAG 2.1/2.2 AA', 'Section 508 Web', 'Semantic HTML5 & CSS', 'WAI-ARIA', 'Deque axe', 'JAWS / NVDA', 'Canvas LMS', 'C# / .NET 5 & .NET 11 WinForms', 'Inno Setup / MSI'],
     referenceLinks: [
       { label: 'Inspect ODU Online Experience Role (/experience/old-dominion-university)', url: '/experience/old-dominion-university' },
-      { label: 'Inspect RaggieSoft Accessibility Studio (raggiesoftstudio.com/accessibility-studio)', url: 'https://raggiesoftstudio.com/accessibility-studio' },
-      { label: 'View IDE Source on GitHub (MIT)', url: 'https://github.com/raggiesoft/accessibility-studio' }
+      { label: 'Inspect RaggieSoft Studio Architecture (/raggiesoft-studio)', url: '/raggiesoft-studio' },
+      { label: 'Visit Accessibility Studio (raggiesoftstudio.com/accessibility-studio)', url: 'https://raggiesoftstudio.com/accessibility-studio' }
     ],
     ogTitle: 'CASE-02: ODU Online PLE & Canvas Section 508 Web',
     ogDescription:
@@ -118,7 +118,7 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
       { label: 'Case Identifier', value: 'CASE-02 • Higher-Ed LMS Accessibility' },
       { label: 'Institution', value: 'Old Dominion University (ODU Online)' },
       { label: 'Compliance Scope', value: 'Code-Level WCAG 2.1 AA & Section 508 Web', isBadge: true },
-      { label: 'Automation Lineage', value: '.NET 5 PLE Scanner -> .NET 10 Studio IDE', isBadge: true }
+      { label: 'Automation Lineage', value: '.NET 5 PLE Scanner -> .NET 11 Studio IDE', isBadge: true }
     ],
     implementationSteps: [
       {
@@ -139,7 +139,7 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
       {
         title: '4. Self-Initiated C# / .NET Batch QA Utility (Evolved into Accessibility Studio)',
         detail:
-          'Built a Windows desktop utility (VB.NET v1.0 -> C# / .NET 5 WinForms v2.0 with Inno Setup) that queued CSV course URLs after university SSO authentication with polite rate-limiting and exported accessible semantic HTML5 status reports—laying the direct foundation for RaggieSoft Accessibility Studio (.NET 10 + Monaco WebView2).'
+          'Built a Windows desktop utility (VB.NET v1.0 -> C# / .NET 5 WinForms v2.0 with Inno Setup) that queued CSV course URLs after university SSO authentication with polite rate-limiting and exported accessible semantic HTML5 status reports—laying the direct foundation for RaggieSoft Accessibility Studio (.NET 11 + Monaco WebView2).'
       }
     ],
     verificationAndTradeoffs: [
@@ -271,13 +271,13 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     problemStatement:
       'Hosting corporate licensing, 40+ music albums, serialized books, interactive visualizations, developer/accessibility Studio suites, and an engineering portfolio inside one monolithic repository created tight coupling—while adding SQL databases would increase patching overhead and attack surface.',
     architecturalSolution:
-      'Decoupled the platform into 21 focused web applications (`michaelpragsdale.com`, `raggiesoftstudio.com` + `/accessibility-studio`, `raggiesoft.dev` + `raggiescript.raggiesoft.dev` & `finsharp.raggiesoft.dev`, `raggiesoft.com`, and fourteen `*.raggiesoft.com` subdomains) with strict DRY role separation (`waystation` as global directory & 404 router, `jessica` as project backstories, `launcher` as consumer desktop hub, `raggiesoftstudio.com` & `raggiesoft.dev` as B2B/engineering portals) backed by flat-file JSON/Markdown repositories plus DigitalOcean Spaces CDN (`assets.raggiesoft.com`). Automated builds, validation, and non-root server deployments via `jenna-sync.sh` and `sarah-deploy.sh`.',
+      'Decoupled the platform into 21 focused web applications (`michaelpragsdale.com`, `raggiesoftstudio.com`, `raggiesoft.dev` + `raggiescript.raggiesoft.dev` & `finsharp.raggiesoft.dev`, `raggiesoft.com`, and fifteen `*.raggiesoft.com` subdomains including `updates.raggiesoft.com`) with strict DRY role separation (`waystation` as global directory & 404 router, `jessica` as project backstories, `launcher` as consumer desktop hub, `raggiesoftstudio.com` & `raggiesoft.dev` as B2B/engineering portals) backed by flat-file JSON/Markdown repositories plus DigitalOcean Spaces CDN (`assets.raggiesoft.com`). Automated builds, validation, and non-root server deployments via `jenna-sync.sh` and `sarah-deploy.sh`.',
     quantifiedImpact: [
       { label: 'SQL Attack Surface', value: '0 Relational Databases' },
       { label: 'Live Web Applications', value: '21 Decoupled Production Apps' },
       { label: 'Release Workflow', value: 'Automated Pre-Push Build Gates' }
     ],
-    technologies: ['Angular 19', 'PHP 8.5 MVC', 'Svelte 5', 'Astro 6', 'Nuxt 4', 'Alpine.js 3', 'Next.js 16', 'IBM Carbon / Web Awesome', 'Nginx', 'DigitalOcean Spaces'],
+    technologies: ['Angular 19', 'PHP 8.5 MVC', 'Svelte 5', 'Astro 6', 'Nuxt 4', 'Alpine.js 3', 'Next.js 16', 'Node.js ESM / Web Awesome', 'Nginx', 'DigitalOcean Spaces'],
     referenceLinks: [
       { label: 'Inspect CI/CD Tooling Suite (/build-team)', url: '/build-team' },
       { label: 'Browse All 21 Web Apps (/web-apps)', url: '/web-apps' },
@@ -330,13 +330,13 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     problemStatement:
       'Authoring enterprise Windows Installer packages and offline F1 documentation traditionally forces teams to choose between multi-thousand-dollar legacy desktop suites, runtime-heavy bootstrapper stubs, or retired 1990s compilers—while binary project formats resist Git diffs, screen-reader accessibility, and automated Section 508 VPAT verification.',
     architecturalSolution:
-      'Engineered RaggieSoft Studio (raggiesoftstudio.com & raggiesoft.dev), led by our shipped flagship RaggieSoft Installer Studio (Open Technical Preview 1) in zero-dependency static /MT Win32 C++20 across x64 and ARM64: 12-view InstallerStudio.exe IDE, instbuild.exe .rsip/.rsis compiler, RsscMsiCa.dll custom actions, open-source MPL-2.0 RaggieSoft Prism (msiprism.exe 64-bit SQL/ICE editor) and RaggieSoft Capsule (rswsfx.exe LZMS archiver), 20-chapter offline RaggieSoftHelp.exe F1 viewer, offline NIST P-256 ECDSA licensing via bcrypt.dll, automated HTML5 VPAT 2.5 emission (--emit-vpat), and MIT-licensed RaggieScript (.rssc) on raggiesoft.dev—anchoring an 8-tool B2B roadmap.',
+      'Engineered RaggieSoft Studio (raggiesoftstudio.com & raggiesoft.dev), led by our shipped flagship RaggieSoft Installer Studio (Open Technical Preview) in zero-dependency static /MT Win32 C++20 across x64 and ARM64: 12-view InstallerStudio.exe IDE, instbuild.exe .rsip/.rsis compiler, C ABI [CustomUI] plugin SDK (RaggieSoftSetupUiSdk.h) with High-Contrast fallback, SDDL-hardened Package Cache & advertised-safe .MSP servicing, RsscMsiCa.dll custom actions, open-source MPL-2.0 RaggieSoft Prism (msiprism.exe) & RaggieSoft Capsule (rswsfx.exe), 20-chapter offline RaggieSoftHelp.exe F1 viewer, offline NIST P-256 ECDSA licensing via bcrypt.dll, automated HTML5 VPAT 2.5 emission (--emit-vpat), and MIT-licensed RaggieScript (.rssc) on raggiesoft.dev—anchoring a 10-product ecosystem.',
     quantifiedImpact: [
-      { label: 'Shipped Flagship', value: 'Installer Studio (Open Preview 1)' },
+      { label: 'Shipped Flagship', value: 'Installer Studio (Open Preview)' },
       { label: 'Native Outputs', value: 'x64/ARM64 MSI • Setup.exe • F1 Help' },
       { label: 'Compliance & OSS', value: 'HTML5 VPAT 2.5 • MPL-2.0 Prism/Capsule' }
     ],
-    technologies: ['Native Win32 C++20 (/MT)', 'Windows Installer SQL (msiquery.h)', 'Microsoft Azure Artifact Signing', 'MPL-2.0 Prism & Capsule', 'RaggieScript (.rssc Bytecode VM & LSP)', 'NIST P-256 ECDSA (bcrypt.dll)', 'HTML5 VPAT 2.5 (--emit-vpat)'],
+    technologies: ['Native Win32 C++20 (/MT)', 'Windows Installer SQL (msiquery.h)', 'C ABI Plugin SDK & SDDL DACLs', 'MPL-2.0 Prism & Capsule', 'RaggieScript (.rssc Bytecode VM & LSP)', 'NIST P-256 ECDSA (bcrypt.dll)', 'HTML5 VPAT 2.5 (--emit-vpat)'],
     referenceLinks: [
       { label: 'RaggieSoft Studio Explainer (/raggiesoft-studio)', url: '/raggiesoft-studio' },
       { label: 'Visit RaggieSoft Studio (raggiesoftstudio.com)', url: 'https://raggiesoftstudio.com' },
@@ -348,7 +348,7 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     vitalStats: [
       { label: 'Case Identifier', value: 'CASE-06 • RaggieSoft Studio Platform' },
       { label: 'Suite Portals', value: 'raggiesoftstudio.com • raggiesoft.dev' },
-      { label: 'Shipped Flagship', value: 'Installer Studio (Open Technical Preview 1)', isBadge: true },
+      { label: 'Shipped Flagship', value: 'Installer Studio (Open Technical Preview)', isBadge: true },
       { label: 'Governance', value: 'Common Paper SLA v1.1 + MPL-2.0 + MIT', isBadge: true }
     ],
     implementationSteps: [

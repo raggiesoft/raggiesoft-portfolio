@@ -105,7 +105,7 @@ export const DEVOPS_CONSTRUCTS: readonly DevOpsConstruct[] = [
     summary:
       'Single-command release script executing polyglot production builds, SEO/link verification gates, multi-repository Git commits, and differential DigitalOcean Spaces S3 CDN synchronization.',
     capabilities: [
-      'Runs production builds and validation suites across Angular 19, SvelteKit 2, Astro 6, Nuxt 4, Next.js 16, SolidJS, Lit 3, Fluent UI, IBM Carbon, and PHP 8.5 prior to Git push.',
+      'Runs production builds and validation suites across Angular 19, SvelteKit 2, Astro 6, Nuxt 4, Next.js 16, SolidJS, Lit 3, Fluent UI, Node.js ESM SSG, and PHP 8.5 prior to Git push.',
       'Synchronizes public static media (/raggiesoft-assets) to DigitalOcean Spaces CDN (assets.raggiesoft.com) via rclone while excluding private local vaults.',
       'Prevents partial or out-of-order releases across interconnected Git repositories and broadcasts IndexNow pings.'
     ],
@@ -202,7 +202,7 @@ export const BUILD_TEAM_PROFILES: readonly BuildTeamMember[] = [
     stackBadge: 'Bash • PowerShell 7 • Homebrew / Winget / APT • rsync / rclone',
     quote: 'Reproducible local tooling ensures macOS, Windows 11, and Linux development environments behave identically.',
     cardSummary:
-      'OS-agnostic workstation provisioning and workspace synchronization scripts supporting macOS, Windows 11 Pro (.NET 10 / VS 2026), and Linux.',
+      'OS-agnostic workstation provisioning and workspace synchronization scripts supporting macOS, Windows 11 Pro (.NET 11 / VS 2026), and Linux.',
     ogTitle: 'Workstation & Bootstrap Tooling | Michael P. Ragsdale',
     ogDescription:
       'Cross-platform developer workstation provisioning and backup tooling (brooke.sh, backup.sh) across macOS, Windows 11, and Linux environments.',
@@ -215,7 +215,7 @@ export const BUILD_TEAM_PROFILES: readonly BuildTeamMember[] = [
     ],
     technicalHeading: 'Cross-Platform Provisioning & Workspace Portability',
     technicalIntro:
-      'Because RaggieSoft includes web applications alongside native Windows (.NET 10 WinForms/WPF, Win32 C++20, RaggieSoft Installer Studio MSI/EXE) and Apple (SwiftUI) desktop projects, local workstation scripts keep CLI dependencies and repositories aligned across operating systems:',
+      'Because RaggieSoft includes web applications alongside native Windows (.NET 11 WinForms/WPF, Win32 C++20, RaggieSoft Installer Studio MSI/EXE) and Apple (SwiftUI) desktop projects, local workstation scripts keep CLI dependencies and repositories aligned across operating systems:',
     technicalCapabilities: [
       {
         title: 'Automated Toolchain Provisioning (brooke.sh)',
@@ -240,7 +240,7 @@ export const BUILD_TEAM_PROFILES: readonly BuildTeamMember[] = [
     operationsHeading: 'Operational Design & Maintainability',
     operationsLead: 'Eliminating "works on my machine" configuration drift across desktop and web builds.',
     operationsParagraphs: [
-      'Switching between macOS for SwiftUI and web builds, Windows 11 Pro for .NET 10 WinForms/WPF and Windows Installer builds, and Ubuntu Linux for production parity requires consistent versions of PHP, Node.js, Python, FFmpeg, and Pandoc.',
+      'Switching between macOS for SwiftUI and web builds, Windows 11 Pro for .NET 11 WinForms/WPF and Windows Installer builds, and Ubuntu Linux for production parity requires consistent versions of PHP, Node.js, Python, FFmpeg, and Pandoc.',
       'By codifying workstation setup and workspace backups in plain Bash and PowerShell scripts with explicit exclusion lists, a fresh machine or VM can be hydrated and ready to build all repositories in minutes.'
     ],
     terminalBlock: {
@@ -479,7 +479,7 @@ export const BUILD_TEAM_PROFILES: readonly BuildTeamMember[] = [
       {
         title: 'Sequential & Parallel Framework Builds',
         detail:
-          'Invokes paige.php for narrative routes, then executes production builds and validation scripts across Angular 19, SvelteKit 2, Astro 6, Nuxt 4, Next.js 16, SolidJS, Preact, Mithril, Eleventy + Lit 3, Fluent UI, IBM Carbon, Web Awesome, and Bootstrap SSG.'
+          'Invokes paige.php for narrative routes, then executes production builds and validation scripts across Angular 19, SvelteKit 2, Astro 6, Nuxt 4, Next.js 16, SolidJS, Preact, Mithril, Eleventy + Lit 3, Fluent UI, Web Awesome, Node.js ESM, and Bootstrap SSG.'
       },
       {
         title: 'Atomic Multi-Repository Git Workflow',

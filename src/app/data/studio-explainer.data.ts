@@ -13,7 +13,7 @@
  *    architectural explainer answering:
  *      - What is **RaggieSoft Studio** (`https://raggiesoftstudio.com`)?
  *      - Which flagship product ships today (**RaggieSoft Installer Studio —
- *        Open Technical Preview 1**), and how is it built (`cl.exe /MT` Win32
+ *        Open Technical Preview**), and how is it built (`cl.exe /MT` Win32
  *        C++20 across `x64` & `ARM64`, zero external runtime dependencies)?
  *      - How do compile-time WCAG 2.2 AA / Revised Section 508 VPAT 2.5 emission
  *        (`--emit-vpat`), **RaggieSoft Prism** (`msiprism.exe`, MPL-2.0), and
@@ -97,16 +97,16 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
     '“Release engineering and Section 508 accessibility should never be disconnected afterthoughts. RaggieSoft Studio compiles human-readable, Git-diffable manifests directly into native x64/ARM64 Windows deliverables—and verifies keyboard, screen-reader, High-Contrast, and VPAT 2.5 conformance at build time.”',
   overviewParagraphs: [
     'RaggieSoft Studio (https://raggiesoftstudio.com) is an independent enterprise software delivery and digital accessibility platform founded and architected in Norfolk, Virginia by Michael P. Ragsdale. Rather than forcing release teams to maintain opaque binary project files, gigabyte-scale runtime prerequisites, or cloud-tethered build agents, every Studio compiler is engineered from first principles in static /MT Win32 C++20 and modern .NET—operating 100% offline inside air-gapped corporate, university, and public-sector networks.',
-    'Today, our flagship product—RaggieSoft Installer Studio (Open Technical Preview 1)—ships as Microsoft Azure Artifact Signed Windows 11 x64 and ARM64 binaries, accompanied by a 20-chapter offline F1 Help bundle, two open-source MPL-2.0 companion utilities (RaggieSoft Prism and RaggieSoft Capsule), and automated HTML5 ITI VPAT 2.5 report generation (--emit-vpat). Seven sibling enterprise Studio modules and two free MIT creator IDEs share the same plain-text AST, Per-Monitor V2 DPI UI engine, and zero-telemetry design.'
+    'Today, our flagship product—RaggieSoft Installer Studio (Open Technical Preview)—ships as Microsoft Azure Artifact Signed Windows 11 x64 and ARM64 binaries, accompanied by a 20-chapter offline F1 Help bundle, two open-source MPL-2.0 companion utilities (RaggieSoft Prism and RaggieSoft Capsule), and automated HTML5 ITI VPAT 2.5 report generation (--emit-vpat). Seven sibling enterprise Studio modules and two free MIT creator IDEs share the same plain-text AST, Per-Monitor V2 DPI UI engine, and zero-telemetry design.'
   ],
   homeSpotlightBullets: [
-    'Shipped Flagship Today — RaggieSoft Installer Studio (Open Technical Preview 1): Native static /MT Win32 C++20 IDE (InstallerStudio.exe) and headless CI compiler (instbuild.exe) building x64 & ARM64 .msi, .msm, .mst, .msp, and Universal Web/Offline Setup.exe packages.',
-    'Compile-Time WCAG 2.2 AA & Section 508 VPAT 2.5 (--emit-vpat): Audits wizard keyboard focus order, Per-Monitor V2 100%–300% DPI scaling, OS Dark/Light & High-Contrast System Colors, and emits procurement-ready HTML5 VPAT 2.5 reports.',
-    'Open-Source MPL-2.0 Utilities & MIT Compilers: Ships RaggieSoft Prism (msiprism.exe 64-bit MSI SQL & ICE inspector) and RaggieSoft Capsule (rswsfx.exe LZMS self-extractor) under MPL-2.0, paired with MIT-licensed RaggieScript (.rssc) on raggiesoft.dev.'
+    'Shipped Flagship Today — RaggieSoft Installer Studio (Open Technical Preview): Native static /MT Win32 C++20 IDE (InstallerStudio.exe) and headless CI compiler (instbuild.exe) building x64 & ARM64 .msi, .msm, .mst, .msp, and Universal Web/Offline Setup.exe packages.',
+    'C ABI [CustomUI] Plugin Host & SDDL-Hardened Servicing: Exposes a zero-dependency C99/C++20 setup UI plugin ABI (RaggieSoftSetupUiSdk.h) with automatic High-Contrast WCAG fallback and /qn silent bypass, plus SDDL-hardened %ProgramData%\\Package Cache staging and advertised-safe .MSP delta patching.',
+    'Compile-Time VPAT 2.5 & Open-Source Companions: Emits procurement-ready HTML5 ITI VPAT 2.5 reports (--emit-vpat) alongside MPL-2.0 RaggieSoft Prism (msiprism.exe) & Capsule (rswsfx.exe) and MIT-licensed RaggieScript (.rssc) on raggiesoft.dev.'
   ],
   vitalStats: [
     { label: 'Enterprise Portal', value: 'raggiesoftstudio.com' },
-    { label: 'Shipped Flagship', value: 'Installer Studio (Open Technical Preview 1)', isBadge: true },
+    { label: 'Shipped Flagship', value: 'Installer Studio (Open Technical Preview)', isBadge: true },
     { label: 'Native Runtime Engine', value: 'Static /MT Win32 C++20 (x64 & ARM64)' },
     { label: 'Code Signing', value: 'Microsoft Azure Artifact Signing' },
     { label: 'Compliance Output', value: 'HTML5 ITI VPAT 2.5 (WCAG 2.2 AA / 508)', isBadge: true },
@@ -120,14 +120,14 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
         'Replaces fragile binary installer databases with clean, comment-preserving INI-style project manifests designed for Git pull-request code review, CI/CD automation, and AI coding agents (/schemas/v1/*, /llms-full.txt).'
     },
     {
-      title: 'Direct System32 MSI SQL, Cabinet & Dual-Arch Universal Setup.exe',
+      title: 'Direct System32 MSI SQL, SDDL-Hardened Package Cache & Advertised-Safe .MSP Servicing',
       detail:
-        'Invokes native Windows SDK APIs (msi.dll, cabinet.dll, bcrypt.dll, wintrust.dll) directly from static /MT C++20 to emit x64, ARM64, and Universal Setup.exe bootstrappers with sub-megabyte runtime overhead and zero external redistributables.'
+        'Invokes native Windows SDK APIs (msi.dll, cabinet.dll, bcrypt.dll, SDDL DACLs) from static /MT C++20 to emit x64, ARM64, and Universal Setup.exe packages—staging %ProgramData%\\Package Cache with non-inheriting Admin/SYSTEM write ACLs (preventing LPE/TOCTOU tampering while enabling zero-UAC on-demand features) and local-only .MSP delta updates.'
     },
     {
-      title: 'Switchable Native Wizard Shell & Automated VPAT 2.5 (--emit-vpat)',
+      title: 'C ABI [CustomUI] Plugin Host SDK (RaggieSoftSetupUiSdk.h) & Automated VPAT 2.5',
       detail:
-        'SetupWizard.exe renders accessible Aero Wizard, Modern Fluent, and Classic wizard surfaces over MsiSetExternalUIRecord—honoring OS Light/Dark themes, forced-colors High Contrast, NVDA/Narrator UIA announcements, and generating HTML5 VPAT 2.5 conformance reports at compile time.'
+        'Provides a forward-compatible C ABI (RswCustomUiMain) so C++20, .NET 11 NativeAOT, or Rust DLLs can drive 60 FPS custom setup UIs at 0.0s launch while SetupWizard.exe brokers background UAC/MSI telemetry, bypasses plugins under /s & /qn, falls back to the WCAG 2.2 AA host wizard in High Contrast, and emits HTML5 VPAT 2.5 reports (--emit-vpat).'
     },
     {
       title: '20-Chapter Offline F1 Documentation Viewer (RaggieSoftHelp.exe)',
@@ -166,7 +166,7 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
       tools: [
         {
           name: 'RaggieSoft Installer Studio',
-          statusBadge: 'Available Now • Open Technical Preview 1',
+          statusBadge: 'Available Now • Open Technical Preview',
           cliAndSchema: 'instbuild.exe • .rsip / .rsis',
           summary:
             'Flagship Windows 11 x64 & ARM64 MSI, MSM, MST, MSP, and Universal Web/Offline Setup.exe IDE and headless CI compiler with --emit-vpat.',
@@ -251,7 +251,7 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
     {
       title: 'Common Paper Software License Agreement v1.1 (8 B2B Studio Products)',
       detail:
-        'Standardizes enterprise procurement on the industry-trusted Common Paper SLA v1.1 (Virginia law). Open Technical Preview 1 (0.x) is free for non-production workstation, InfoSec sandbox, and test CI branch evaluation across organizations of any size.'
+        'Standardizes enterprise procurement on the industry-trusted Common Paper SLA v1.1 (Virginia law). Open Technical Preview (0.x) is free for non-production workstation, InfoSec sandbox, and test CI branch evaluation across organizations of any size.'
     },
     {
       title: 'Planned v1.0 GA Organization-Scaled Editions & Perpetual Fallback',
@@ -271,7 +271,7 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
   ],
   ecosystemLinks: [
     { label: 'Visit RaggieSoft Studio (raggiesoftstudio.com)', url: 'https://raggiesoftstudio.com' },
-    { label: 'Download Open Technical Preview 1', url: 'https://raggiesoftstudio.com/download' },
+    { label: 'Download Open Technical Preview', url: 'https://raggiesoftstudio.com/download' },
     { label: '8-Tool Platform Roadmap (/platform)', url: 'https://raggiesoftstudio.com/platform' },
     { label: 'Trust, SHA-256 & VPAT 2.5 Center (/trust)', url: 'https://raggiesoftstudio.com/trust' },
     { label: 'Open-Source Compilers (raggiesoft.dev)', url: 'https://raggiesoft.dev' },

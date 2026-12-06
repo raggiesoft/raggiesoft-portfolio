@@ -29,7 +29,8 @@
  *    PHP 8.5 MVC for SSR hubs, Svelte 5 Runes for live audio & WebVTT captioning,
  *    Next.js 16 + React 19 for accessible `<canvas>` graphs, Astro 6 & Nuxt 4 for
  *    content catalogs, SolidJS/Preact/Mithril/Lit 3 for fine-grained reactive &
- *    Web Component islands, and Fluent UI / IBM Carbon for desktop companion
+ *    Web Component islands, zero-dependency Node.js ESM SSG for syndicated
+ *    release dispatches, and Fluent UI / Web Awesome for desktop companion
  *    portals—all with **zero SQL database attack surface**.
  * =============================================================================
  */
@@ -117,7 +118,7 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
     primaryStack: 'Astro Static Config + Tailwind CSS v4 + TypeScript + Phosphor Icons + JSON-LD',
     architecturalPattern: '19-Route Static B2B Portal with Sticky Sidebars, VPAT 2.5 Center, Schema.org @graph & /llms.txt Specs',
     summary:
-      'Dedicated B2B enterprise software portal (301 target of installwithoutlimits.com and a11y.raggiesoft.com) presenting RaggieSoft Installer Studio (Open Technical Preview 1), the 8-tool Studio roadmap, SHA-256 Trust Center, and Common Paper SLA v1.1 licensing.',
+      'Dedicated B2B enterprise software portal (301 target of installwithoutlimits.com and a11y.raggiesoft.com) presenting RaggieSoft Installer Studio (Open Technical Preview), the 10-product Studio ecosystem, SHA-256 Trust Center, and Common Paper SLA v1.1 licensing.',
     highlights: [
       'Pre-renders 19 canonical TypeScript routes (/, /platform, /download, /why-switch, /trust, /licensing, /docs, /about, and 10 product hubs) with build-time SEO, OpenGraph, and JSON-LD QA gates.',
       'Implements sticky desktop sidebars on internal pages, self-hosted Phosphor iconography, and a single >= 44x44px mobile disclosure drawer (< 768px) with 100% B2B brand isolation.',
@@ -132,7 +133,7 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
     vitalStats: [
       { label: 'Live Domain', value: 'raggiesoftstudio.com' },
       { label: 'Frontend Engine', value: 'Astro Static Config + Tailwind CSS v4 + TS' },
-      { label: 'Shipped Flagship', value: 'Installer Studio (Open Technical Preview 1)', isBadge: true },
+      { label: 'Shipped Flagship', value: 'Installer Studio (Open Technical Preview)', isBadge: true },
       { label: '301 Consolidation', value: 'installwithoutlimits.com & a11y -> 301', isBadge: true }
     ],
     deepDiveArchitecture: [
@@ -1185,66 +1186,65 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
     ]
   },
   {
-    id: 'raggiesoft-a11y-studio',
-    shortName: '19 • A11y Studio',
-    name: 'RaggieSoft Accessibility Studio (Enterprise WCAG IDE & IBM Carbon Portal)',
-    domain: 'raggiesoftstudio.com/accessibility-studio',
-    url: 'https://raggiesoftstudio.com/accessibility-studio',
-    repoUrl: 'https://github.com/raggiesoft/accessibility-studio',
-    categoryLabel: '19 • Enterprise B2B Accessibility IDE Portal & IBM Carbon Design System',
-    primaryStack: 'IBM Carbon Design System (@carbon/web-components + @carbon/styles) + TypeScript + Vite SSG',
-    architecturalPattern: 'Commercial Enterprise Product Sub-Portal Documenting Our C# / .NET WinForms + Monaco IDE & SARIF CLI',
+    id: 'raggiesoft-updates',
+    shortName: '19 • Updates SSG',
+    name: 'RaggieSoft Updates (Zero-Dependency Node.js ESM & Atom/JSON SSG)',
+    domain: 'updates.raggiesoft.com',
+    url: 'https://updates.raggiesoft.com',
+    categoryLabel: '19 • Zero-Dependency Node.js ESM Static Generator & Syndication Feed Hub',
+    primaryStack: 'Zero-Dependency Node.js ESM Static SSG + Atom 1.0 / JSON Feed 1.1 + Nginx HTTP 405 Hardening',
+    architecturalPattern: 'Supply-Chain-Free Static Broadcast Ledger with Automated Pillow OpenGraph Cards & Syndication APIs',
     summary:
-      'Enterprise software portal (mounted under raggiesoftstudio.com and 301 target of a11y.raggiesoft.com) for RaggieSoft Accessibility Studio—an open-source C# / .NET WinForms + Monaco WebView2 IDE and headless CLI evolving my ODU Online PLE batch accessibility utility into a full source-level WCAG 2.2 AA & Section 508 web workstation.',
+      'Read-only chronological release journal compiled entirely with Node.js built-in standard-library modules (node:fs, node:crypto, node:path)—zero third-party npm packages, zero runtime server processes, and strict Nginx read-only HTTP method enforcement.',
     highlights: [
-      'Built on IBM Carbon Design System (@carbon/web-components Lit custom elements + @carbon/styles White/Gray-100 Sass themes) pre-rendered to zero-database static HTML.',
-      'Documents the multi-pane C# / .NET WinForms workstation IDE: Monaco Guided Fix side-by-side diffs, Live Chromium DOM emulation (Forced-Colors, 400% Reflow, Tab Badges), and authenticated SSO batch scanning.',
-      'Details silent Windows Installer (.MSI) Group Policy properties, OASIS SARIF 2.1.0 CI/CD gates, and SHA-256 tamper-evident remediation logs.'
+      'Built with zero external npm dependencies to eliminate supply-chain churn while pre-rendering /, /about, /archive, /entry/<slug>, Atom (/feed.xml), JSON Feed (/feed.json), and /api/latest.json.',
+      'Runs an automated Python Pillow (PIL) pipeline stamping custom 1200x630 OpenGraph preview cards per dispatch alongside build-time prose and metadata length assertions.',
+      'Hardened at Nginx to reject POST/PUT/DELETE/PATCH requests with HTTP 405 Method Not Allowed and return genuine HTTP 404s on unknown routes.'
     ],
-    tags: ['IBM Carbon Design System', '@carbon/web-components', 'C# / .NET WinForms', 'Monaco Editor (WebView2)', 'SARIF 2.1.0', 'WCAG 2.2 AA / Section 508 Web'],
-    lenses: ['accessibility', 'architecture', 'devops'],
-    ctaLabel: 'Visit Accessibility Studio',
-    ogTitle: 'Accessibility Studio — IBM Carbon & WCAG 2.2 IDE Portal',
+    tags: ['Node.js ESM (0 npm deps)', 'Atom 1.0 & JSON Feed', 'Python Pillow OG Cards', 'Nginx HTTP 405 Hardening', 'Static REST API', 'WCAG 2.1 AA / Section 508 Web'],
+    lenses: ['architecture', 'accessibility', 'devops', 'data-etl'],
+    ctaLabel: 'Visit Updates Portal (updates.raggiesoft.com)',
+    ogTitle: 'updates.raggiesoft.com — Zero-Dep Node ESM & Atom SSG',
     ogDescription:
-      'Architecture of raggiesoftstudio.com/accessibility-studio: IBM Carbon Web Components SSG + C#/.NET WinForms, Monaco IDE, and SARIF 2.1.0 CLI.',
+      'Architecture of updates.raggiesoft.com: zero-dependency Node.js ESM SSG, Atom/JSON feeds, Pillow OpenGraph generation, and HTTP 405 hardening.',
     vitalStats: [
-      { label: 'Canonical URL', value: 'raggiesoftstudio.com/accessibility-studio' },
-      { label: 'Portal Stack', value: 'IBM Carbon (@carbon/web-components + Sass)' },
-      { label: 'Workstation IDE', value: 'C# / .NET WinForms + Monaco WebView2', isBadge: true },
-      { label: 'Legacy 301 Alias', value: 'a11y.raggiesoft.com -> 1-Hop 301', isBadge: true }
+      { label: 'Live Domain', value: 'updates.raggiesoft.com' },
+      { label: 'Build Compiler', value: 'Node.js ESM Standard Library (0 npm Packages)' },
+      { label: 'Syndication Outputs', value: 'Atom 1.0 + JSON Feed 1.1 + /api/latest.json', isBadge: true },
+      { label: 'Edge Posture', value: 'Read-Only Broadcast (HTTP 405 Non-GET)', isBadge: true }
     ],
     deepDiveArchitecture: [
       {
-        title: 'IBM Carbon White & Gray-100 Enterprise Design System',
+        title: 'Zero Supply-Chain Static Compiler (scripts/build.mjs)',
         detail:
-          'Pre-renders five static product routes (/, /ide, /cli, /deployment, /404.html) in Vite + TypeScript and hydrates @carbon/web-components Lit elements with synchronized Carbon White (Light) and Gray-100 (Dark) theme tokens.'
+          'Uses exclusively built-in Node.js modules (node:fs, node:crypto, node:path) to parse timestamped Markdown dispatches, compute content hashes, and emit deterministic static HTML, sitemap.xml, and syndication feeds in milliseconds.'
       },
       {
-        title: 'Evolution from ODU Online Batch Utility to Full Workstation IDE',
+        title: 'Conflict-Free Timestamped Dispatch Architecture (log-update.mjs)',
         detail:
-          'Showcases how my self-initiated C#/.NET 5 PLE batch scanner at Old Dominion University evolved into a modular 5-project .NET 10 solution hosting VS Code’s Monaco diff editor, Live Chromium DOM inspection, and SSO-authenticated crawl queues.'
+          'Writes each update as an isolated America/New_York ISO-8601 Markdown file under entries/YYYY/MM/ rather than mutating a monolithic index—preventing Git merge conflicts across concurrent development sessions.'
       },
       {
-        title: 'Enterprise GPO/MSI Deployment & SARIF 2.1.0 CI/CD Integration',
+        title: 'Read-Only Nginx Method Guard & Automated Social Cards',
         detail:
-          'Packaged via RaggieSoft Installer Studio (zero-dependency Win32 C++20 instbuild.exe .rsip/.rsis compiler) with silent Enterprise MSI/MST Group Policy properties, Prism-piercing x64/ARM64 detection, and headless CLI SARIF 2.1.0 exit-code gates.'
+          'Pairs automated 1200x630 JPEG OpenGraph generation (generate-og-cards.py) with an Nginx guard returning 405 Method Not Allowed on any non-GET/HEAD/OPTIONS request.'
       }
     ],
     accessibilityDeepDive: [
       {
-        title: '100% Source-Code WCAG 2.2 AA & Section 508 Web Focus',
+        title: 'Consumer-Plain Language & Anti-Jargon Build Gate',
         detail:
-          'Demonstrates source-level HTML5/CSS/ARIA refactoring (converting legacy visual markup into <th scope>, explicit <label> bindings, and semantic landmarks) rather than after-the-fact overlays.'
+          'Enforces a build-time readability lint gate ensuring public release notes remain warm, clear, and free of cryptic internal compiler flags or decorative unicode noise.'
       },
       {
-        title: 'IBM Carbon 2x Grid & Accessible Data Tables',
+        title: 'Semantic <article>, <time datetime> & Feed Landmarks',
         detail:
-          'Presents WCAG rule matrices, CLI exit codes, and MSI property references inside semantic, keyboard-navigable Carbon tables with high-contrast focus states.'
+          'Marks every entry with machine-readable ISO-8601 <time datetime> elements, sequential headings, and accessible category filter landmarks.'
       },
       {
-        title: 'Live Vision, Reflow & Tab-Order Emulation Documentation',
+        title: 'Adaptive Light/Dark Contrast & Single-Button Mobile Header',
         detail:
-          'Details how the workstation IDE tests 400% zoom reflow (WCAG 1.4.10), Windows Forced-Colors (High Contrast), and sequential Tab-stop numbering directly against live DOM trees.'
+          'Maintains >= 4.5:1 AA contrast across warm parchment Light and slate Dark themes while collapsing < 768px navigation into a single >= 44x44px disclosure button.'
       }
     ]
   },
