@@ -116,11 +116,11 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
     url: 'https://raggiesoftstudio.com',
     categoryLabel: '02 • B2B Enterprise Packaging, Accessibility & VPAT 2.5 Portal',
     primaryStack: 'Astro Static Config + Tailwind CSS v4 + TypeScript + Phosphor Icons + JSON-LD',
-    architecturalPattern: '19-Route Static B2B Portal with Sticky Sidebars, VPAT 2.5 Center, Schema.org @graph & /llms.txt Specs',
+    architecturalPattern: '18-Route Static B2B Portal with Sticky Sidebars, VPAT 2.5 Center, Schema.org @graph & /llms.txt Specs',
     summary:
-      'Dedicated B2B enterprise software portal (301 target of installwithoutlimits.com and a11y.raggiesoft.com) presenting RaggieSoft Installer Studio (Open Technical Preview), the 10-product Studio ecosystem, SHA-256 Trust Center, and Common Paper SLA v1.1 licensing.',
+      'Dedicated B2B enterprise software portal (301 target of installwithoutlimits.com and a11y.raggiesoft.com) presenting flagship RaggieSoft Delivery Studio, the 8-product (4 × 2) Studio ecosystem, SHA-256 Trust Center, and Common Paper SLA v1.1 licensing.',
     highlights: [
-      'Pre-renders 19 canonical TypeScript routes (/, /platform, /download, /why-switch, /trust, /licensing, /docs, /about, and 10 product hubs) with build-time SEO, OpenGraph, and JSON-LD QA gates.',
+      'Pre-renders 18 canonical TypeScript routes (/, /products, /platform, /download, /why-switch, /trust, /licensing, /docs, /about, and 8 product hubs) with build-time SEO, OpenGraph, and JSON-LD QA gates.',
       'Implements sticky desktop sidebars on internal pages, self-hosted Phosphor iconography, and a single >= 44x44px mobile disclosure drawer (< 768px) with 100% B2B brand isolation.',
       'Publishes Microsoft Azure Artifact Signed x64/ARM64 evaluation binaries, compiler-emitted HTML5 VPAT 2.5 reports, Common Paper SLA v1.1 governance, and CC BY 4.0 /llms.txt + /schemas/v1/* specs.'
     ],
@@ -133,14 +133,14 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
     vitalStats: [
       { label: 'Live Domain', value: 'raggiesoftstudio.com' },
       { label: 'Frontend Engine', value: 'Astro Static Config + Tailwind CSS v4 + TS' },
-      { label: 'Shipped Flagship', value: 'Installer Studio (Open Technical Preview)', isBadge: true },
+      { label: 'Flagship Workstation', value: 'Delivery Studio (Open Technical Preview)', isBadge: true },
       { label: '301 Consolidation', value: 'installwithoutlimits.com & a11y -> 301', isBadge: true }
     ],
     deepDiveArchitecture: [
       {
-        title: '19 Canonical Static Routes with Build-Time SEO, Competitor & JSON-LD Gates',
+        title: '18 Canonical Static Routes with Build-Time SEO, Competitor & JSON-LD Gates',
         detail:
-          'Compiles /, /platform, /download, /why-switch, /trust, /licensing, /docs, /about, and all 10 Studio product routes via Tailwind CSS v4 (@tailwindcss/oxide) while verifying <= 60-char titles, <= 155-char descriptions, OpenGraph tags, and 4+ node Schema.org @graph blocks.'
+          'Compiles /, /products, /platform, /download, /why-switch, /trust, /licensing, /docs, /about, and all 8 Studio product routes via Tailwind CSS v4 (@tailwindcss/oxide) while verifying <= 60-char titles, <= 155-char descriptions, OpenGraph tags, and 4+ node Schema.org @graph blocks.'
       },
       {
         title: 'Sticky Internal Sidebars & Single-Drawer Mobile Header',

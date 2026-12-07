@@ -321,57 +321,57 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     ]
   },
   {
-    id: 'raggiesoft-installer-studio',
+    id: 'raggiesoft-delivery-studio',
     shortName: 'CASE-06 • RaggieSoft Studio',
     code: 'CASE-06',
-    title: 'RaggieSoft Studio — Native Win32 C++20 Packaging, MPL-2.0 Prism/Capsule & Automated VPAT 2.5',
-    organization: 'Enterprise Software Packaging & Accessibility Platform (raggiesoftstudio.com)',
+    title: 'RaggieSoft Studio — Unified Win32 C++20 Delivery Studio, MPL-2.0 Prism/Capsule & Automated VPAT 2.5',
+    organization: 'Enterprise Software Delivery & Accessibility Platform (raggiesoftstudio.com)',
     timeframe: '2026 – Present',
     lenses: ['architecture', 'accessibility', 'devops'],
     problemStatement:
-      'Authoring enterprise Windows Installer packages and offline F1 documentation traditionally forces teams to choose between multi-thousand-dollar legacy desktop suites, runtime-heavy bootstrapper stubs, or retired 1990s compilers—while binary project formats resist Git diffs, screen-reader accessibility, and automated Section 508 VPAT verification.',
+      'Historically, legacy vendors split application installers (setup.exe), optical/USB launchpads (autorun.exe), and desktop update shelves into separate commercial SKUs—forcing teams to maintain binary project blobs, gigabyte-scale runtimes, and inaccessible fixed-pixel dialogs without Section 508 VPAT verification.',
     architecturalSolution:
-      'Engineered RaggieSoft Studio (raggiesoftstudio.com & raggiesoft.dev), led by our shipped flagship RaggieSoft Installer Studio (Open Technical Preview) in zero-dependency static /MT Win32 C++20 across x64 and ARM64: 12-view InstallerStudio.exe IDE, instbuild.exe .rsip/.rsis compiler, C ABI [CustomUI] plugin SDK (RaggieSoftSetupUiSdk.h) with High-Contrast fallback, SDDL-hardened Package Cache & advertised-safe .MSP servicing, RsscMsiCa.dll custom actions, open-source MPL-2.0 RaggieSoft Prism (msiprism.exe) & RaggieSoft Capsule (rswsfx.exe), 20-chapter offline RaggieSoftHelp.exe F1 viewer, offline NIST P-256 ECDSA licensing via bcrypt.dll, automated HTML5 VPAT 2.5 emission (--emit-vpat), and MIT-licensed RaggieScript (.rssc) on raggiesoft.dev—anchoring a 10-product ecosystem.',
+      'Engineered RaggieSoft Studio (raggiesoftstudio.com & raggiesoft.dev), led by flagship RaggieSoft Delivery Studio in zero-dependency static /MT Win32 C++20 across x64 and ARM64: 12-view DeliveryStudio.exe IDE, rsdeliver.exe .rsdp/.rsds compiler, ~320 KB .ico-only Stage 1 Web EXE (RsWebStub.exe) handing off to context-aware Stage 2 SetupWizard.exe (release-manifest.json vs. offline disc-manifest.json), SDDL-hardened Package Cache & .MSP servicing, RsscMsiCa.dll custom actions, open-source MPL-2.0 RaggieSoft Prism (msiprism.exe) & Capsule (rswsfx.exe), 20-chapter offline RaggieSoftHelp.exe, offline NIST P-256 ECDSA licensing, automated HTML5 VPAT 2.5 emission (--emit-vpat), and MIT-licensed RaggieScript (.rssc)—anchoring an 8-product (4 × 2) ecosystem.',
     quantifiedImpact: [
-      { label: 'Shipped Flagship', value: 'Installer Studio (Open Preview)' },
-      { label: 'Native Outputs', value: 'x64/ARM64 MSI • Setup.exe • F1 Help' },
+      { label: 'Flagship Workstation', value: 'Delivery Studio (Unified 3-in-1)' },
+      { label: 'Native Outputs', value: 'Stage 1/2 EXEs • x64/ARM64 MSI • F1 Help' },
       { label: 'Compliance & OSS', value: 'HTML5 VPAT 2.5 • MPL-2.0 Prism/Capsule' }
     ],
-    technologies: ['Native Win32 C++20 (/MT)', 'Windows Installer SQL (msiquery.h)', 'C ABI Plugin SDK & SDDL DACLs', 'MPL-2.0 Prism & Capsule', 'RaggieScript (.rssc Bytecode VM & LSP)', 'NIST P-256 ECDSA (bcrypt.dll)', 'HTML5 VPAT 2.5 (--emit-vpat)'],
+    technologies: ['Native Win32 C++20 (/MT)', 'Two-Stage RsWebStub + SetupWizard', 'Windows Installer SQL (msiquery.h)', 'MPL-2.0 Prism & Capsule', 'RaggieScript (.rssc Bytecode VM & LSP)', 'NIST P-256 ECDSA (bcrypt.dll)', 'HTML5 VPAT 2.5 (--emit-vpat)'],
     referenceLinks: [
       { label: 'RaggieSoft Studio Explainer (/raggiesoft-studio)', url: '/raggiesoft-studio' },
-      { label: 'Visit RaggieSoft Studio (raggiesoftstudio.com)', url: 'https://raggiesoftstudio.com' },
+      { label: 'Explore Delivery Studio (raggiesoftstudio.com/delivery-studio)', url: 'https://raggiesoftstudio.com/delivery-studio' },
       { label: 'Visit Open-Source Hub (raggiesoft.dev)', url: 'https://raggiesoft.dev' }
     ],
-    ogTitle: 'CASE-06: RaggieSoft Studio — C++20, VPAT 2.5 & RaggieScript',
+    ogTitle: 'CASE-06: RaggieSoft Studio — C++20 Delivery & VPAT 2.5',
     ogDescription:
-      'Native Win32 C++20 Installer Studio (Open Technical Preview), MPL-2.0 Prism & Capsule, RaggieScript, and automated HTML5 VPAT 2.5 conformance.',
+      'Native Win32 C++20 RaggieSoft Delivery Studio, Two-Stage Web/DVD Setup, MPL-2.0 Prism & Capsule, RaggieScript, and automated HTML5 VPAT 2.5.',
     vitalStats: [
       { label: 'Case Identifier', value: 'CASE-06 • RaggieSoft Studio Platform' },
       { label: 'Suite Portals', value: 'raggiesoftstudio.com • raggiesoft.dev' },
-      { label: 'Shipped Flagship', value: 'Installer Studio (Open Technical Preview)', isBadge: true },
+      { label: 'Flagship Workstation', value: 'Delivery Studio (Coming Soon)', isBadge: true },
       { label: 'Governance', value: 'Common Paper SLA v1.1 + MPL-2.0 + MIT', isBadge: true }
     ],
     implementationSteps: [
       {
-        title: '1. Comment-Preserving Plain-Text ASTs (.rsip, .rsis, .rsii) & CC BY 4.0 Schemas',
+        title: '1. Unified Plain-Text ASTs (.rsdp, .rsds, .rsdi) & Two-Stage Web/DVD Manifests',
         detail:
-          'Designed Git-diffable project grammars backed by lossless line-token ASTs and a shared header-only C++20 2D WYSIWYG canvas designer (RaggieSoftVisualCanvas.hpp), while constexpr schema tables emit CC BY 4.0 EBNF/JSON schemas, llms.txt, and SKILL.md agent specs.'
+          'Consolidated installer, collector launchpad, kiosk, and app-shelf schemas into Git-diffable .rsdp/.rsds manifests paired with release-manifest.json and offline disc-manifest.json—emitting CC BY 4.0 EBNF/JSON schemas, llms.txt, and SKILL.md specs directly from constexpr tables.'
       },
       {
-        title: '2. Direct Windows SDK SQL, Azure Artifact Signing & MPL-2.0 Prism/Capsule',
+        title: '2. Stage 1 .ico-Only Web EXE (RsWebStub.exe) & Wine/Whisky-Safe ZIP Unpacking',
         detail:
-          'Calls MsiOpenDatabaseW, MsiDatabaseOpenViewW, FCICreate, and bcrypt.dll ECDSA P-256 directly from static /MT C++20 to build signed x64/ARM64 .msi/.msm/.mst/.msp packages, offline .rswlic licenses, RaggieSoft Prism (msiprism.exe), and RaggieSoft Capsule (rswsfx.exe).'
+          'Compiled a ~320 KB static /MT x64 bootstrapper embedding only the author’s multi-DPI .ico + custom caption, OS Light/Dark/High-Contrast styling, pause-on-Cancel confirmation, streaming bcrypt.dll SHA-256 verification, and in-process RFC 1951 ZIP extraction (never shelling out to tar.exe).'
       },
       {
-        title: '3. 20-Chapter Offline F1 Help Bundle (RaggieSoftHelp.exe) & Dogfooded Architecture',
+        title: '3. Direct Windows SDK SQL, BYO Authenticode Signing & MPL-2.0 Prism/Capsule',
         detail:
-          'Wired context-sensitive F1 documentation across InstallerStudio.exe, msiprism.exe, rswsfx.exe, and DialogSampler.exe with zero outbound network requests—dogfooding our offline Help viewer engine ahead of standalone Help Studio release.'
+          'Calls MsiOpenDatabaseW, FCICreate, and bcrypt.dll ECDSA P-256 directly from static /MT C++20 to build signed x64/ARM64 .msi/.msm/.mst/.msp packages (Cert Store, .PFX, or Azure Artifact Signing), offline .rswlic licenses, RaggieSoft Prism (msiprism.exe), and RaggieSoft Capsule (rswsfx.exe).'
       },
       {
-        title: '4. RaggieScript (.rssc) Multi-Target SDK, Accessible SetupWizard & VPAT 2.5 Reports',
+        title: '4. Stage 2 Immersive SetupWizard, RaggieScript (.rssc) & Automated VPAT 2.5',
         detail:
-          'Built a gradually typed scripting & declarative Per-Monitor V2 DPI Wizard UI language compiling to RSWBC2 stack bytecode, paired with accessible Aero/Fluent/Classic SetupWizard.exe dialogs and compile-time HTML5 VPAT 2.5 report generation (--emit-vpat).'
+          'Pairs borderless MonitorFromWindow world/launchpad immersion (dual-palette Light/Dark themes, Reduced Motion, SPI_GETSCREENREADER startup mute, themed in-canvas modals) with RaggieScript RSWBC2 bytecode, 20-chapter RaggieSoftHelp.exe, and --emit-vpat.'
       }
     ],
     verificationAndTradeoffs: [
@@ -383,29 +383,29 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     id: 'runebreaker-collector-delivery',
     shortName: 'CASE-07 • Runebreaker Dogfood',
     code: 'CASE-07',
-    title: 'Runebreaker — Multi-Runtime Studio Dogfooding, msi.dll Install-on-Demand & Collector DVD-ROM Mastering',
-    organization: 'RaggieSoft Home Flagship Title (Dogfooding Installer, Showcase & Help Studio)',
+    title: 'Runebreaker — Multi-Runtime Delivery Studio Dogfooding, msi.dll Install-on-Demand & Collector DVD-ROM Mastering',
+    organization: 'RaggieSoft Home Flagship Title (Dogfooding Delivery & Help Studio)',
     timeframe: '2026 – Present',
     lenses: ['architecture', 'accessibility', 'devops'],
     problemStatement:
-      'Because RaggieSoft Studio’s own compilers are zero-dependency static /MT Win32 C++20 binaries, packaging Studio alone would never stress-test external runtime prerequisite detection (.NET Desktop Runtime + Visual C++ Redistributable), .MSM Merge Module linking, progressive on-demand MSI feature streaming, or multi-disc Collector’s Edition media authoring.',
+      'Because RaggieSoft Studio’s own compilers are zero-dependency static /MT Win32 C++20 binaries, packaging Studio alone would never stress-test external runtime prerequisite detection (.NET Desktop Runtime + Visual C++ Redistributable), .MSM Merge Module linking, progressive on-demand MSI feature streaming, or two-stage Web + multi-disc Collector’s Edition media authoring.',
     architecturalSolution:
-      'Engineered Runebreaker: The Grand Decree—our flagship 60 FPS 2D action-platformer in framework-dependent C# / .NET 11 bridged via P/Invoke to a dynamic /MD C++20 audio engine DLL (.MSM Merge Module)—specifically to battle-test RaggieSoft Installer Studio, Showcase Studio, and Help Studio end-to-end. Installs only the title hub and Act I upfront, invokes msi.dll (MsiConfigureFeatureW) during stage transitions to unpack Act II/III seamlessly on demand, drives all 5 setup/DLC/.MSP patch workflows from one C++20 [CustomUI] plugin, launches from a CPU-aware Showcase Studio DVD-ROM autorun.exe menu with offline Help Studio F1 docs, and masters ISO-9660/UDF DVD-ROM + Sony/Philips Red Book CD-DA images.',
+      'Engineered Runebreaker: The Grand Decree—our flagship 60 FPS 2D action-platformer in framework-dependent C# / .NET 11 bridged via P/Invoke to a dynamic /MD C++20 audio engine DLL (.MSM Merge Module)—specifically to battle-test RaggieSoft Delivery Studio and Help Studio end-to-end. Pairs a tiny .ico-only Stage 1 web bootstrapper with a unified full-screen immersive setup.exe (release-manifest.json online vs. disc-manifest.json on DVD-ROM), invokes msi.dll (MsiConfigureFeatureW) during stage transitions to unpack Act II/III on demand, wires offline Help Studio F1 docs, and masters ISO-9660/UDF DVD-ROM + Sony/Philips Red Book CD-DA images.',
     quantifiedImpact: [
-      { label: 'Dogfooded Toolchain', value: 'Installer • Showcase • Help Studio' },
-      { label: 'Progressive Delivery', value: 'msi.dll Live Install-on-Demand' },
+      { label: 'Dogfooded Toolchain', value: 'Delivery Studio • Help Studio' },
+      { label: 'Progressive Delivery', value: 'Two-Stage EXE + msi.dll On-Demand' },
       { label: 'Collector Mastering', value: 'UDF DVD-ROM + Red Book CD-DA' }
     ],
-    technologies: ['C# / .NET 11 (60 FPS + XInput)', 'Win32 C++20 (/MD .MSM & /MT CustomUI)', 'Windows Installer (MsiConfigureFeatureW & .MSP)', 'Showcase Studio (autorun.exe)', 'Help Studio (Offline F1)', 'IMAPI2FS UDF ISO & Red Book CD-DA', 'WCAG High-Contrast Parity'],
+    technologies: ['C# / .NET 11 (60 FPS + XInput)', 'Win32 C++20 (/MD .MSM & /MT Setup)', 'Windows Installer (MsiConfigureFeatureW & .MSP)', 'Delivery Studio (Two-Stage + DVD Hub)', 'Help Studio (Offline F1)', 'IMAPI2FS UDF ISO & Red Book CD-DA', 'WCAG High-Contrast Parity'],
     referenceLinks: [
       { label: 'Inspect RaggieSoft Studio Architecture (/raggiesoft-studio)', url: '/raggiesoft-studio' },
-      { label: 'Inspect CASE-06: Installer Studio (/case-studies/raggiesoft-installer-studio)', url: '/case-studies/raggiesoft-installer-studio' },
+      { label: 'Inspect CASE-06: Delivery Studio (/case-studies/raggiesoft-delivery-studio)', url: '/case-studies/raggiesoft-delivery-studio' },
       { label: 'Listen to 1992 Soundtrack (music.raggiesoft.com)', url: 'https://music.raggiesoft.com/mana-canvas/1992-runebreaker-ost' },
       { label: 'Read Companion Novel (books.raggiesoft.com)', url: 'https://books.raggiesoft.com/runebreaker' }
     ],
     ogTitle: 'CASE-07: Runebreaker Dogfooding & On-Demand MSI',
     ogDescription:
-      'How Runebreaker (.NET 11 + C++20 .MSM) battle-tests Installer, Showcase & Help Studio via msi.dll Install-on-Demand, DVD-ROM autorun & Red Book CD-DA.',
+      'How Runebreaker (.NET 11 + C++20 .MSM) battle-tests Delivery & Help Studio via Two-Stage Web/DVD setup, msi.dll Install-on-Demand & Red Book CD-DA.',
     vitalStats: [
       { label: 'Case Identifier', value: 'CASE-07 • End-to-End Studio Dogfooding' },
       { label: 'Runtime Testbed', value: '.NET 11 + /MD VcRedist2022 C++20 .MSM' },
@@ -416,7 +416,7 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
       {
         title: '1. Deliberate Multi-Runtime Prerequisite & .MSM Merge Module Stress Test',
         detail:
-          'Paired a framework-dependent C# / .NET 11 game executable (Runebreaker.exe across win-x64 and win-arm64 with XInput controller + keyboard/High-Contrast support) with a dynamic /MD C++20 native sound DLL (RunebreakerAudio.dll packaged inside a .MSM Merge Module) so Installer Studio verifies and chains both .NET and Visual C++ runtime prerequisites on clean machines.'
+          'Paired a framework-dependent C# / .NET 11 game executable (Runebreaker.exe across win-x64 and win-arm64 with XInput controller + keyboard/High-Contrast support) with a dynamic /MD C++20 native sound DLL (RunebreakerAudio.dll packaged inside a .MSM Merge Module) so Delivery Studio verifies and chains both .NET and Visual C++ runtime prerequisites on clean machines.'
       },
       {
         title: '2. "PlayGo"-Style Progressive Install-on-Demand via msi.dll (MsiConfigureFeatureW)',
@@ -429,9 +429,9 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
           'Built RunebreakerSetupUi.dll against RaggieSoftSetupUiSdk.h (ABI v2) in static /MT C++20 to power Base Setup, Dual-Arch DVD-ROM Setup.exe, the Echoes of Sanctuary expansion add-on (locked to the host install path), Collector Suite, and universal wrapped .MSP binary delta patches—using borderless monitor-native fullscreen (zero ChangeDisplaySettings flicker on UAC prompts) with verified >= 5.2:1 WCAG 2.2 AA contrast and High-Contrast host fallback.'
       },
       {
-        title: '4. Showcase Studio Collector DVD-ROM Launcher, Help Studio Docs & Two-Disc Mastering',
+        title: '4. Unified Delivery Studio DVD-ROM Hub, Help Studio Docs & Two-Disc Mastering',
         detail:
-          'Compiled a universal CPU-aware DVD-ROM autorun.exe front-door with Showcase Studio (switching live from Install to Play + Repair/Modify/Remove alongside a 23-track synced-lyric Jukebox), wired Help Studio player documentation, and automated Disc 1 ISO-9660/Joliet/UDF DVD-ROM creation (Windows IMAPI2FS) plus Disc 2 Sony/Philips Red Book Audio CD (2,352-byte PCM sectors + CUE/CD-TEXT/ISRC).'
+          'Compiled a unified context-aware setup.exe with Delivery Studio (running online via release-manifest.json or 100% offline via disc-manifest.json at the DVD root, switching live from Install to Play + Bonus Vault + Repair/Modify/Remove), wired Help Studio player documentation, and automated Disc 1 ISO-9660/Joliet/UDF DVD-ROM creation plus Disc 2 Sony/Philips Red Book Audio CD.'
       }
     ],
     verificationAndTradeoffs: [

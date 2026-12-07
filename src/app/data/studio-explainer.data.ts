@@ -12,23 +12,14 @@
  *    `https://michaelpragsdale.com`, they want a clear, authoritative single-page
  *    architectural explainer answering:
  *      - What is **RaggieSoft Studio** (`https://raggiesoftstudio.com`)?
- *      - Which flagship product ships today (**RaggieSoft Installer Studio —
- *        Open Technical Preview**), and how is it built (`cl.exe /MT` Win32
+ *      - Which flagship product anchors the suite (**RaggieSoft Delivery Studio —
+ *        Coming Soon**, folding Installer, Launcher & Showcase Studio), and how is it built (`cl.exe /MT` Win32
  *        C++20 across `x64` & `ARM64`, zero external runtime dependencies)?
  *      - How do compile-time WCAG 2.2 AA / Revised Section 508 VPAT 2.5 emission
  *        (`--emit-vpat`), **RaggieSoft Prism** (`msiprism.exe`, MPL-2.0), and
  *        **RaggieSoft Capsule** (`rswsfx.exe`, MPL-2.0) work together?
- *      - How does the 3-Pillar 8-Tool B2B roadmap connect with `raggiesoft.dev`
- *        (open-source compilers & specs) and `raggiesoft.com` (consumer apps
- *        dogfooding the toolchain in production)?
- *
- * 2. How is this dataset consumed?
- *    - `portfolio.data.ts` re-exports `STUDIO_EXPLAINER` and registers
- *      `routePath: 'raggiesoft-studio'` in `PORTFOLIO_STATIC_ROUTES` so
- *      `scripts/postbuild-routes.mjs` pre-renders `dist/.../raggiesoft-studio/index.html`
- *      with dedicated OpenGraph, Twitter Card, canonical URL, and `sitemap.xml` tags.
- *    - `app.component.ts` & `app.component.html` render both the compact
- *      spotlight card on `/` AND the full `/raggiesoft-studio` architectural hub!
+ *      - How does the 4 × 2 Pillar 8-Tool Studio catalog (6 Enterprise B2B + 2
+ *        Free MIT Creator IDEs) connect with `raggiesoft.dev` and `raggiesoft.com`?
  * =============================================================================
  */
 
@@ -39,7 +30,7 @@ import type {
 } from './portfolio.types.ts';
 
 /**
- * TypeScript blueprint for each of the 3 Operational Pillars in RaggieSoft Studio.
+ * TypeScript blueprint for each Pillar in RaggieSoft Studio.
  */
 export interface StudioExplainerPillar {
   readonly pillarCode: string;
@@ -84,62 +75,62 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
   routePath: 'raggiesoft-studio',
   ogTitle: 'RaggieSoft Studio Architecture | Michael P. Ragsdale',
   ogDescription:
-    'Inside RaggieSoft Studio: native Win32 C++20 packaging, WCAG 2.2 AA VPAT 2.5 compilers, MPL-2.0 Prism & Capsule, and the 8-tool enterprise roadmap.',
+    'Inside RaggieSoft Studio: native Win32 C++20 Delivery Studio, WCAG 2.2 AA VPAT 2.5 compilers, MPL-2.0 Prism & Capsule, and the 8-tool ecosystem.',
   ogImageUrl:
     'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-raggiesoft-studio-suite.jpg',
   ogImageAlt:
-    'RaggieSoft Studio Enterprise Software Packaging & Accessibility Platform — Architected by Michael P. Ragsdale',
+    'RaggieSoft Studio 8-Tool Enterprise Software Delivery & Accessibility Platform — Architected by Michael P. Ragsdale',
   eyebrow: 'Flagship Systems & Section 508 Engineering Platform • raggiesoftstudio.com',
   heading: 'RaggieSoft Studio — Enterprise Software Delivery & Accessibility Platform',
   subtitle:
-    'Zero-Dependency Native Win32 C++20 Packaging, Automated Section 508 / WCAG 2.2 AA VPAT 2.5 Conformance, and Air-Gap-Ready Developer Toolchains',
+    'Zero-Dependency Native Win32 C++20 Software Delivery, Automated Section 508 / WCAG 2.2 AA VPAT 2.5 Conformance, and Air-Gap-Ready Developer Toolchains',
   executiveQuote:
     '“Release engineering and Section 508 accessibility should never be disconnected afterthoughts. RaggieSoft Studio compiles human-readable, Git-diffable manifests directly into native x64/ARM64 Windows deliverables—and verifies keyboard, screen-reader, High-Contrast, and VPAT 2.5 conformance at build time.”',
   overviewParagraphs: [
     'RaggieSoft Studio (https://raggiesoftstudio.com) is an independent enterprise software delivery and digital accessibility platform founded and architected in Norfolk, Virginia by Michael P. Ragsdale. Rather than forcing release teams to maintain opaque binary project files, gigabyte-scale runtime prerequisites, or cloud-tethered build agents, every Studio compiler is engineered from first principles in static /MT Win32 C++20 and modern .NET—operating 100% offline inside air-gapped corporate, university, and public-sector networks.',
-    'Today, our flagship product—RaggieSoft Installer Studio (Open Technical Preview)—ships as Microsoft Azure Artifact Signed Windows 11 x64 and ARM64 binaries, accompanied by a 20-chapter offline F1 Help bundle, two open-source MPL-2.0 companion utilities (RaggieSoft Prism and RaggieSoft Capsule), and automated HTML5 ITI VPAT 2.5 report generation (--emit-vpat). Seven sibling enterprise Studio modules and two free MIT creator IDEs share the same plain-text AST, Per-Monitor V2 DPI UI engine, and zero-telemetry design.'
+    'Organized across a balanced 4 × 2 pillar architecture (6 commercial enterprise B2B workstations + 2 free MIT creator IDEs), RaggieSoft Studio is led by flagship RaggieSoft Delivery Studio—unifying MSI/MSM/MST/MSP packaging, ~320 KB .ico-only Stage 1 web bootstrappers (RsWebStub.exe), Stage 2 full-screen immersive Collector/DVD launchpads (SetupWizard.exe), facility kiosks, and static-CDN app shelves—alongside open-source MPL-2.0 utilities (RaggieSoft Prism & Capsule) and automated HTML5 ITI VPAT 2.5 report generation (--emit-vpat).'
   ],
   homeSpotlightBullets: [
-    'Shipped Flagship Today — RaggieSoft Installer Studio (Open Technical Preview): Native static /MT Win32 C++20 IDE (InstallerStudio.exe) and headless CI compiler (instbuild.exe) building x64 & ARM64 .msi, .msm, .mst, .msp, and Universal Web/Offline Setup.exe packages.',
-    'C ABI [CustomUI] Plugin Host & SDDL-Hardened Servicing: Exposes a zero-dependency C99/C++20 setup UI plugin ABI (RaggieSoftSetupUiSdk.h) with automatic High-Contrast WCAG fallback and /qn silent bypass, plus SDDL-hardened %ProgramData%\\Package Cache staging and advertised-safe .MSP delta patching.',
+    'Flagship Workstation — RaggieSoft Delivery Studio ("Install Without Limits" • 301 target of installwithoutlimits.com): Native static /MT Win32 C++20 IDE (DeliveryStudio.exe) and headless CI compiler (rsdeliver.exe) uniting x64 & ARM64 .msi/.msm/.mst/.msp packaging, Two-Stage .ico-only Web EXEs, Collector DVD Hubs, Kiosks, and App Shelves.',
+    'Two-Stage Web Bootstrapper -> Immersive Stage 2 Setup & SDDL Servicing: Pairs a tiny .ico-only RsWebStub.exe (Light/Dark/High-Contrast, pause-on-Cancel confirmation, bcrypt SHA-256, Wine/Whisky-safe RFC 1951 ZIP unpack) with context-aware SetupWizard.exe (release-manifest.json vs. offline disc-manifest.json).',
     'Compile-Time VPAT 2.5 & Open-Source Companions: Emits procurement-ready HTML5 ITI VPAT 2.5 reports (--emit-vpat) alongside MPL-2.0 RaggieSoft Prism (msiprism.exe) & Capsule (rswsfx.exe) and MIT-licensed RaggieScript (.rssc) on raggiesoft.dev.'
   ],
   vitalStats: [
     { label: 'Enterprise Portal', value: 'raggiesoftstudio.com' },
-    { label: 'Shipped Flagship', value: 'Installer Studio (Open Technical Preview)', isBadge: true },
+    { label: 'Flagship Workstation', value: 'Delivery Studio (Coming Soon)', isBadge: true },
     { label: 'Native Runtime Engine', value: 'Static /MT Win32 C++20 (x64 & ARM64)' },
-    { label: 'Code Signing', value: 'Microsoft Azure Artifact Signing' },
+    { label: 'Code Signing', value: 'Azure Artifact Signing + BYO .PFX / Cert Store' },
     { label: 'Compliance Output', value: 'HTML5 ITI VPAT 2.5 (WCAG 2.2 AA / 508)', isBadge: true },
-    { label: 'B2B Software License', value: 'Common Paper SLA v1.1 (+ REDIST)' },
-    { label: 'OSS Companions', value: 'MPL-2.0 (Prism/Capsule) • MIT (RaggieScript)' }
+    { label: 'B2B Software License', value: 'Common Paper SLA v1.1 (6 Tools + REDIST)' },
+    { label: 'OSS Companions', value: 'MPL-2.0 (Prism/Capsule) • MIT (2 Creator IDEs)' }
   ],
   flagshipCapabilities: [
     {
-      title: 'Deterministic Plain-Text Manifests (.rsip, .rsis, .rsii) & Lossless AST',
+      title: 'Deterministic Plain-Text Manifests (.rsdp, .rsds, .rsdi) & Lossless AST',
       detail:
-        'Replaces fragile binary installer databases with clean, comment-preserving INI-style project manifests designed for Git pull-request code review, CI/CD automation, and AI coding agents (/schemas/v1/*, /llms-full.txt).'
+        'Unifies legacy installer, launchpad, and app-shelf projects into clean, comment-preserving INI-style manifests designed for Git pull-request review, CI/CD automation, and AI coding agents (/schemas/v1/*, /llms-full.txt).'
     },
     {
-      title: 'Direct System32 MSI SQL, SDDL-Hardened Package Cache & Advertised-Safe .MSP Servicing',
+      title: 'Two-Stage .ico-Only Web Bootstrapper (RsWebStub.exe) -> Unified Stage 2 SetupWizard.exe',
       detail:
-        'Invokes native Windows SDK APIs (msi.dll, cabinet.dll, bcrypt.dll, SDDL DACLs) from static /MT C++20 to emit x64, ARM64, and Universal Setup.exe packages—staging %ProgramData%\\Package Cache with non-inheriting Admin/SYSTEM write ACLs (preventing LPE/TOCTOU tampering while enabling zero-UAC on-demand features) and local-only .MSP delta updates.'
+        'Compiles a ~320 KB static /MT x64 web dialog (embedding only the author’s multi-DPI .ico + custom caption) that verifies streaming SHA-256 via bcrypt.dll, unpacks .zip assets in-process for Windows 11 and Wine/Whisky parity, and hands off to context-aware SetupWizard.exe.'
     },
     {
-      title: 'C ABI [CustomUI] Plugin Host SDK (RaggieSoftSetupUiSdk.h) & Automated VPAT 2.5',
+      title: 'Direct System32 MSI SQL, SDDL-Hardened Package Cache & 4-Preference Accessibility',
       detail:
-        'Provides a forward-compatible C ABI (RswCustomUiMain) so C++20, .NET 11 NativeAOT, or Rust DLLs can drive 60 FPS custom setup UIs at 0.0s launch while SetupWizard.exe brokers background UAC/MSI telemetry, bypasses plugins under /s & /qn, falls back to the WCAG 2.2 AA host wizard in High Contrast, and emits HTML5 VPAT 2.5 reports (--emit-vpat).'
+        'Invokes native Windows SDK APIs (msi.dll, cabinet.dll, SDDL DACLs) for x64/ARM64 .msi/.msp servicing while honoring WCAG 2.2 AA (>= 4.5:1, >= 44px), dual-palette Light/Dark themes, Reduced Motion, High Contrast, SPI_GETSCREENREADER startup mute, and --emit-vpat.'
     },
     {
       title: '20-Chapter Offline F1 Documentation Viewer (RaggieSoftHelp.exe)',
       detail:
-        'Bundles a zero-network offline HTML5 documentation pack wired directly to F1 context keys across InstallerStudio.exe, msiprism.exe, rswsfx.exe, and DialogSampler.exe.'
+        'Bundles a zero-network offline HTML5 documentation pack wired directly to F1 context keys across DeliveryStudio.exe, msiprism.exe, rswsfx.exe, and DialogSampler.exe.'
     }
   ],
   openSourceCompanions: [
     {
       title: 'RaggieSoft Prism (msiprism.exe — MPL-2.0 Open Source)',
       detail:
-        'Standalone 64-bit Windows Installer table inspector, live SQL DDL/DML query console, Summary Information editor, binary stream extractor, and ICE03/ICE21/ICE61/ICE80 validator.'
+        'Standalone 64-bit Windows Installer table inspector, live SQL DDL/DML query console, Summary Information editor, binary stream extractor, and Two-MSI -> .MSP Patch Builder.'
     },
     {
       title: 'RaggieSoft Capsule (rswsfx.exe — MPL-2.0 Open Source)',
@@ -149,109 +140,117 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
     {
       title: 'RaggieScript (.rssc — MIT Open Source on raggiesoft.dev)',
       detail:
-        'Gradually typed, sandboxed domain-specific language compiling to RSWBC2 stack bytecode for custom installer wizard pages, MsiProcessMessage custom actions (RsscMsiCa.dll), and unit-tested setup logic.'
+        'Gradually typed, sandboxed domain-specific language (use delivery;, use help;, use training;, use crossroads;) compiling to RSWBC2 stack bytecode and zero-eval() ES2022.'
     },
     {
       title: 'CC BY 4.0 Open Grammars, JSON Schemas & AI Agent Specs',
       detail:
-        'Publishes formal EBNF grammars, JSON AST/diagnostic schemas (/schemas/v1/*), /llms.txt, /llms-full.txt, and /SKILL.md openly under CC BY 4.0 so teams are never locked into opaque formats.'
+        'Publishes formal EBNF grammars, JSON schemas (/schemas/v1/* including rsdp.ebnf, release-manifest.schema.json, and disc-manifest.schema.json), /llms.txt, and /SKILL.md openly under CC BY 4.0.'
     }
   ],
   pillars: [
     {
-      pillarCode: 'PILLAR 01 • SOFTWARE DELIVERY & DESKTOP PACKAGING',
-      title: 'Deterministic Native Packaging, Suite Bootstrappers & Branded Launchers',
+      pillarCode: 'PILLAR 01 • UNIFIED SOFTWARE DELIVERY & OFFLINE DOCUMENTATION',
+      title: 'Native MSI Packaging, Two-Stage Web/DVD Hubs, App Shelves & F1 Manuals',
       executiveOutcome:
-        'Ship signed x64 and ARM64 Windows software from Git-diffable manifests with zero runtime bloat.',
+        'Ship signed x64 and ARM64 Windows software, Collector/USB launchpads, and sub-5ms offline F1 manuals from plain-text Git manifests.',
       tools: [
         {
-          name: 'RaggieSoft Installer Studio',
-          statusBadge: 'Available Now • Open Technical Preview',
-          cliAndSchema: 'instbuild.exe • .rsip / .rsis',
+          name: 'RaggieSoft Delivery Studio',
+          statusBadge: 'Flagship Workstation • Coming Soon',
+          cliAndSchema: 'rsdeliver.exe • .rsdp / .rsds / .rssc',
           summary:
-            'Flagship Windows 11 x64 & ARM64 MSI, MSM, MST, MSP, and Universal Web/Offline Setup.exe IDE and headless CI compiler with --emit-vpat.',
-          studioUrl: 'https://raggiesoftstudio.com/installer-studio'
+            'Consolidates Windows 11 x64 & ARM64 MSI/MSM/MST/MSP packaging, .ico-only Stage 1 Web EXEs, Collector DVD Hubs, Kiosks, and Static-CDN App Shelves with --emit-vpat (301 target of installwithoutlimits.com).',
+          studioUrl: 'https://raggiesoftstudio.com/delivery-studio'
         },
         {
-          name: 'RaggieSoft Launcher Studio',
+          name: 'RaggieSoft Help Studio',
           statusBadge: 'In Active Development',
-          cliAndSchema: 'rslbuild.exe • .rslp',
+          cliAndSchema: 'rshbuild.exe • .rshp / .rshm.json',
           summary:
-            'Enterprise application suite updater, Ed25519/ECDSA manifest verifier, and accessible desktop hub builder.',
-          studioUrl: 'https://raggiesoftstudio.com/launcher-studio'
-        },
-        {
-          name: 'RaggieSoft Showcase Studio',
-          statusBadge: 'In Active Development',
-          cliAndSchema: 'rssbuild.exe • .rssp',
-          summary:
-            'Zero-dependency Win32 C++20 universal x64/ARM64 Collector DVD-ROM autorun.exe launcher, suite front-door, kiosk menu, and bespoke _support\\ media compiler (dogfooded by Runebreaker).',
-          studioUrl: 'https://raggiesoftstudio.com/showcase-studio'
+            'Legacy .CHM/.HLP clean-room importer, Named-Pipe offline F1 viewer compiler (dogfooded inside Delivery Studio today), and static 3-column Reference Portal generator.',
+          studioUrl: 'https://raggiesoftstudio.com/help-studio'
         }
       ]
     },
     {
-      pillarCode: 'PILLAR 02 • ACCESSIBILITY & SPECIFICATION CONFORMANCE',
-      title: 'Shift-Left Source-Code WCAG 2.2 AA & Section 508 Engineering',
+      pillarCode: 'PILLAR 02 • COMPILE-TIME ACCESSIBILITY & DOCUMENT COMPLIANCE',
+      title: 'Shift-Left Source-Code WCAG 2.2 AA, Section 508 & ISO 14289-1 PDF/UA-1',
       executiveOutcome:
-        'Catch accessibility defects in source code and compile audit-ready Section 508 deliverables.',
+        'Catch accessibility defects in source code and compile tagged PDF/UA-1 manuals and forms without manual post-processing.',
       tools: [
         {
           name: 'RaggieSoft Accessibility Studio',
           statusBadge: 'In Active Development',
-          cliAndSchema: 'rsa11y.exe • SARIF 2.1.0',
+          cliAndSchema: 'a11y-studio-cli.exe • .a11yproj / SARIF 2.1.0',
           summary:
-            'Offline source-level HTML/JSX/Angular/Svelte/Razor WCAG 2.2 AA & Section 508 workstation IDE and CI gate (301 target of a11y.raggiesoft.com).',
+            'Offline source-level HTML/JSX/Angular/Svelte/WebVTT WCAG 2.2 AA & Section 508 workstation IDE and CI gate (301 target of a11y.raggiesoft.com).',
           studioUrl: 'https://raggiesoftstudio.com/accessibility-studio'
         },
         {
           name: 'RaggieSoft Document Studio',
           statusBadge: 'In Active Development',
-          cliAndSchema: 'rsdoc.exe • .rsdp',
+          cliAndSchema: 'rsdoc.exe • .rsdoc / .rsdf',
           summary:
-            'Deterministic Markdown-to-structured print and accessible HTML5 specification compiler with automated heading and table verification.',
+            'Deterministic plain-text-to-ISO 14289-1 (PDF/UA-1) manual and accessible AcroForm compiler with built-in Matterhorn Protocol byte verification.',
           studioUrl: 'https://raggiesoftstudio.com/document-studio'
         }
       ]
     },
     {
-      pillarCode: 'PILLAR 03 • ENTERPRISE ENABLEMENT, HELP & LOCALIZATION',
-      title: 'Accessible Workforce Enablement, Offline F1 Help & String Localization',
+      pillarCode: 'PILLAR 03 • WORKFORCE TRAINING & LOCAL-FIRST LOCALIZATION',
+      title: 'Bandwidth-Resilient SCORM Courseware & Local String/Caption Governance',
       executiveOutcome:
-        'Deliver air-gapped F1 help packs, WebVTT-captioned training modules, and localized UI catalogs from plain text.',
+        'Deliver WebVTT-captioned compliance training and localized UI catalogs 100% locally inside corporate perimeters.',
       tools: [
-        {
-          name: 'RaggieSoft Help Studio',
-          statusBadge: 'In Active Development',
-          cliAndSchema: 'rshbuild.exe • .rshp',
-          summary:
-            'Legacy .CHM/.HLP importer, Named-Pipe offline F1 viewer compiler (dogfooded inside Installer Studio today), and static Reference Portal generator.',
-          studioUrl: 'https://raggiesoftstudio.com/help-studio'
-        },
         {
           name: 'RaggieSoft Training Studio',
           statusBadge: 'In Active Development',
           cliAndSchema: 'rstbuild.exe • .rstp',
           summary:
-            'Plain-text Markdown + WebVTT compiler producing WCAG 2.2 AA interactive HTML5 training packages for enterprise LMS deployments.',
+            'Plain-text Markdown + WebVTT compiler producing < 50 KB WCAG 2.2 AA SCORM 1.2, SCORM 2004, xAPI, and cmi5 packages for enterprise LMS deployments.',
           studioUrl: 'https://raggiesoftstudio.com/training-studio'
         },
         {
           name: 'RaggieSoft Localization Studio',
           statusBadge: 'In Active Development',
-          cliAndSchema: 'rsloc.exe • .rslc / XLIFF 2.1',
+          cliAndSchema: 'rsloc.exe • .rsloc / XLIFF 2.1',
           summary:
-            ' Deterministic string table, XLIFF 2.1, and MSI .mst language-transform localization workbench with pseudo-locale layout overflow checks.',
+            'Local-first string table, XLIFF 2.1, Delivery Studio .rslang, and WebVTT localization workbench enforcing format-token and Win32 &Key accelerator safety.',
           studioUrl: 'https://raggiesoftstudio.com/localization-studio'
+        }
+      ]
+    },
+    {
+      pillarCode: 'CREATOR ECOSYSTEM • 100% FREE & OPEN SOURCE (MIT LICENSE)',
+      title: 'Accessible Digital Book Publishing & Synchronized WebVTT Audio Mastering',
+      executiveOutcome:
+        'Empower independent presses, educators, and musicians with free MIT workstations built on the same native C++20 compliance engine.',
+      tools: [
+        {
+          name: 'RaggieSoft Publishing Studio',
+          statusBadge: 'Free MIT License',
+          cliAndSchema: 'rspub.exe • .rspub / .rssc',
+          summary:
+            'Free MIT digital book, Story Crossroads branching-narrative graph auditor, WCAG theme validator, and author-signed reader add-on compiler.',
+          studioUrl: 'https://raggiesoftstudio.com/publishing-studio'
+        },
+        {
+          name: 'RaggieSoft Audio Studio',
+          statusBadge: 'Free MIT License',
+          cliAndSchema: 'rsaudio.exe • .rsap / .vtt',
+          summary:
+            'Free MIT real-time WASAPI waveform tap-to-sync WebVTT caption/lyric studio, <= 22 CPS reading-speed gate, and ISO 3901 ISRC validator.',
+          studioUrl: 'https://raggiesoftstudio.com/audio-studio'
         }
       ]
     }
   ],
   licensingAndGovernance: [
     {
-      title: 'Common Paper Software License Agreement v1.1 (8 B2B Studio Products)',
+      title: 'Common Paper Software License Agreement v1.1 (6 B2B Studio Products)',
       detail:
-        'Standardizes enterprise procurement on the industry-trusted Common Paper SLA v1.1 (Virginia law). Open Technical Preview (0.x) is free for non-production workstation, InfoSec sandbox, and test CI branch evaluation across organizations of any size.'
+        'Standardizes enterprise procurement across our 6 B2B workstations on the industry-trusted Common Paper SLA v1.1 (Virginia law), paired with 2 100% free MIT creator workstations (Publishing & Audio Studio).'
     },
     {
       title: 'Planned v1.0 GA Organization-Scaled Editions & Perpetual Fallback',
@@ -261,21 +260,21 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
     {
       title: 'Royalty-Free Runtime Redistribution (REDIST) & Clean-Room Guarantee',
       detail:
-        'Unmodified compiled runtime stubs (SetupWizard.exe, RsscMsiCa.dll, RsUpdate.exe, RaggieSoftHelp.exe, ShowcaseStub.exe) are redistributable royalty-free with zero watermarks, zero telemetry, and strict OS/ISO/OSS-only clean-room importers.'
+        'Unmodified compiled runtime stubs (RsWebStub.exe, SetupWizard.exe, RsscMsiCa.dll, RsUpdate.exe, RaggieSoftHelp.exe) are redistributable royalty-free with zero watermarks, zero telemetry, and strict OS/ISO/OSS-only clean-room importers.'
     },
     {
       title: 'Three-Domain Ecosystem Separation & Runebreaker End-to-End Dogfooding',
       detail:
-        'raggiesoftstudio.com serves enterprise procurement and signed B2B binaries; raggiesoft.dev hosts open-source MIT compilers (RaggieScript, Fin#) and UI labs; and raggiesoft.com ships consumer apps led by Runebreaker (.NET 11 + /MD C++20 .MSM game)—deliberately architected to stress-test Installer Studio runtime prerequisites, msi.dll Install-on-Demand level transitions, Showcase Studio DVD-ROM autorun.exe menus, and Help Studio player docs.'
+        'raggiesoftstudio.com serves enterprise procurement; raggiesoft.dev hosts open-source MIT compilers (RaggieScript, Fin#) and UI labs; and raggiesoft.com ships consumer apps led by Runebreaker (.NET 11 + /MD C++20 .MSM game)—architected to stress-test Delivery Studio two-stage web/DVD setups, msi.dll Install-on-Demand, and Help Studio player docs.'
     }
   ],
   ecosystemLinks: [
     { label: 'Visit RaggieSoft Studio (raggiesoftstudio.com)', url: 'https://raggiesoftstudio.com' },
-    { label: 'Download Open Technical Preview', url: 'https://raggiesoftstudio.com/download' },
-    { label: '8-Tool Platform Roadmap (/platform)', url: 'https://raggiesoftstudio.com/platform' },
+    { label: 'Explore Delivery Studio (/delivery-studio)', url: 'https://raggiesoftstudio.com/delivery-studio' },
+    { label: '8-Tool Platform Architecture (/platform)', url: 'https://raggiesoftstudio.com/platform' },
     { label: 'Trust, SHA-256 & VPAT 2.5 Center (/trust)', url: 'https://raggiesoftstudio.com/trust' },
     { label: 'Open-Source Compilers (raggiesoft.dev)', url: 'https://raggiesoft.dev' },
-    { label: 'CASE-06: Studio Architecture (/case-studies/raggiesoft-installer-studio)', url: '/case-studies/raggiesoft-installer-studio' },
+    { label: 'CASE-06: Studio Architecture (/case-studies/raggiesoft-delivery-studio)', url: '/case-studies/raggiesoft-delivery-studio' },
     { label: 'CASE-07: Runebreaker Dogfooding (/case-studies/runebreaker-collector-delivery)', url: '/case-studies/runebreaker-collector-delivery' }
   ]
 };
