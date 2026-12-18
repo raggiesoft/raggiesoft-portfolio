@@ -16,8 +16,8 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
      - **Tier 2 (`/<section>`)**: Five dedicated Section Landing Pages
        (`/web-apps`, `/case-studies`, `/build-team`, `/experience`, `/education`)
        with semantic breadcrumbs, quick-jump pills, and Role-Lens filtering.
-     - **Tier 3 (`/<section>/<slug>`)**: 41 Individual Card Deep-Dive Pages
-       (`21` web apps, `7` case studies, `7` CI/CD modules, `4` career roles,
+     - **Tier 3 (`/<section>/<slug>`)**: 43 Individual Card Deep-Dive Pages
+       (`21` web apps, `8` case studies, `7` CI/CD modules, `4` career roles,
        and `3` credentials) with deeper architecture, accessibility, coursework,
        and circular Previous/Next navigation!
 
@@ -590,10 +590,10 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
   <section id="case-studies" class="dossier-section">
     <div class="section-header">
       <div>
-        <p class="eyebrow-label">Applied Problem Solving Across Municipal, University, Desktop, Compiler &amp; Web Systems</p>
-        <h2>Engineering &amp; Web Accessibility Case Studies</h2>
+        <p class="eyebrow-label">Applied Problem Solving Across Applied GenAI, Municipal, University, Desktop, Compiler &amp; Web Systems</p>
+        <h2>Engineering, Applied GenAI &amp; Web Accessibility Case Studies</h2>
         <p class="section-lead">
-          Concrete examples of operational data workflows in municipal service, source-level PLE &amp; Canvas LMS web accessibility engineering at ODU, native C++20 / C# .NET 11 / SwiftUI apps, accessible HTML5 Canvas, and RaggieSoft Studio C++20/LSP compiler tooling.
+          Concrete examples of Story Cinema™ hybrid Generative AI &amp; zero-token Python media pipelines, operational data workflows in municipal service, source-level PLE &amp; Canvas LMS web accessibility engineering at ODU, native C++20 / C# .NET 11 / SwiftUI apps, accessible HTML5 Canvas, and RaggieSoft Studio C++20/LSP compiler tooling.
         </p>
       </div>
       <div>
@@ -1403,7 +1403,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     <ul class="build-team-pills" aria-label="Switch Case Study">
       <li>
         <a class="build-team-pill" href="/case-studies" (click)="navigateInternal('/case-studies', $event)">
-          <span>📐 All 6 Studies</span>
+          <span>📐 All {{ caseStudiesList.length }} Studies</span>
         </a>
       </li>
       @for (c of caseStudiesList; track c.id) {
@@ -1537,6 +1537,171 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
       </article>
     </div>
   </section>
+
+  <!-- Optional Interactive Zero Fixed Pixel Fluid Embed Sandbox -->
+  @if (study.liveEmbedDemos && study.liveEmbedDemos.length > 0) {
+    @if (activeEmbedDemo(); as demo) {
+      <section class="dossier-section" aria-labelledby="live-embed-sandbox-heading">
+        <article class="case-study-card case-study-embed-sandbox">
+          <div class="card-header-top">
+            <span class="eyebrow-label">Interactive Fluid Embed Architecture (0 Fixed Pixel Attributes)</span>
+            <span class="domain-badge">{{ demo.badge }}</span>
+          </div>
+
+          <div class="case-study-embed-header">
+            <div>
+              <h2 id="live-embed-sandbox-heading">Live Story Cinema™ Fluid Embed Sandbox</h2>
+              <p class="card-body-text" style="margin-block-start: 0.35rem;">
+                Unlike rigid legacy video embeds (<code>width="560" height="315"</code>) that overflow 320px viewports and clip dynamic aspect ratios, Story Cinema™ embeds fill <code>width: 100%</code> natively and broadcast intrinsic height changes via <code>ResizeObserver</code> + origin-verified <code>postMessage</code>. Select any production cut below to test widescreen multi-chapter auto-height, <code>4:3</code> NTSC VHS telecine, and 1990s 35mm film live:
+              </p>
+            </div>
+          </div>
+
+          <div class="lens-button-group" role="group" aria-label="Select live Story Cinema presentation">
+            @for (item of study.liveEmbedDemos; track item.id) {
+              <button
+                type="button"
+                class="lens-btn"
+                [attr.aria-pressed]="demo.id === item.id"
+                (click)="selectEmbedDemo(item.id)"
+              >
+                <span>{{ item.label }}</span>
+              </button>
+            }
+          </div>
+
+          @if (activeEmbedSafeUrl(); as safeSrc) {
+            <div
+              class="case-study-embed-stage"
+              [style.aspect-ratio]="embedAutoHeightPx() ? 'auto' : demo.aspect"
+              [style.block-size]="embedAutoHeightPx() ? embedAutoHeightPx() + 'px' : null"
+            >
+              <iframe
+                #caseStudyEmbedIframe
+                class="case-study-embed-iframe"
+                [src]="safeSrc"
+                [title]="demo.title"
+                loading="lazy"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          }
+
+          <p class="card-body-text" style="margin: 0;">
+            <strong style="color: var(--text-primary);">Director &amp; Engineering Note:</strong>
+            {{ demo.note }}
+          </p>
+
+          <div class="case-study-embed-code-box">
+            <div class="case-study-embed-code-toolbar">
+              <div class="lens-button-group" role="group" aria-label="Select fluid embed contract mode">
+                <button
+                  type="button"
+                  class="lens-btn"
+                  [attr.aria-pressed]="selectedEmbedSnippetMode() === 'mode1'"
+                  (click)="selectEmbedSnippetMode('mode1')"
+                >
+                  <span>Mode 1: Pure Zero-JS Fluid CSS</span>
+                </button>
+                <button
+                  type="button"
+                  class="lens-btn"
+                  [attr.aria-pressed]="selectedEmbedSnippetMode() === 'mode2'"
+                  (click)="selectEmbedSnippetMode('mode2')"
+                >
+                  <span>Mode 2: Smart Auto-Height (postMessage + embed.js)</span>
+                </button>
+              </div>
+
+              <div class="cta-row" style="margin: 0;">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  (click)="copyActiveEmbedSnippet()"
+                >
+                  <span>{{ embedSnippetCopied() ? 'Copied Fluid Embed HTML ✓' : 'Copy Embed HTML' }}</span>
+                </button>
+                <a
+                  class="btn btn-primary"
+                  [href]="demo.watchUrl"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <span>Open Full Theater on music.raggiesoft.com ↗</span>
+                </a>
+              </div>
+            </div>
+
+            <pre class="case-study-embed-pre"><code>{{ activeEmbedSnippetText() }}</code></pre>
+          </div>
+        </article>
+      </section>
+    }
+  }
+
+  <!-- Optional Extended Engineering & Human in the Loop Deep Dive Cards -->
+  @if (study.deepDiveSections && study.deepDiveSections.length > 0) {
+    <section class="dossier-section" aria-label="Extended Architectural Analysis">
+      <div class="case-study-deep-stack">
+        @for (sec of study.deepDiveSections; track sec.heading) {
+          <article class="case-study-card">
+            <div class="card-header-top">
+              <span class="eyebrow-label">{{ sec.eyebrow }}</span>
+              <span class="domain-badge">{{ sec.badge }}</span>
+            </div>
+            <h2>{{ sec.heading }}</h2>
+            <div class="card-body-text" style="display: flex; flex-direction: column; gap: 0.75rem;">
+              @for (p of sec.paragraphs; track p) {
+                <p>{{ p }}</p>
+              }
+            </div>
+            @if (sec.bullets && sec.bullets.length > 0) {
+              <ul class="bullet-list" style="margin-block-start: 0.85rem;">
+                @for (b of sec.bullets; track b.title) {
+                  <li>
+                    <strong style="color: var(--text-primary);">{{ b.title }}:</strong>
+                    {{ b.detail }}
+                  </li>
+                }
+              </ul>
+            }
+          </article>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- Optional Production Artifact Showcase Grid Using Semantic Figure & Figcaption -->
+  @if (study.visualFigures && study.visualFigures.length > 0) {
+    <section class="dossier-section" aria-label="Production Media Pipeline Artifacts">
+      <div class="section-header" style="margin-block-end: 1.25rem;">
+        <div>
+          <p class="eyebrow-label">Deterministic Zero-Token Python &amp; Anchor-Seeded Production Outputs</p>
+          <h2>Visual Pipeline Artifacts</h2>
+        </div>
+      </div>
+      <div class="case-study-visual-grid">
+        @for (fig of study.visualFigures; track fig.imageUrl) {
+          <figure class="case-study-figure">
+            <div class="card-header-top">
+              <span class="domain-badge">{{ fig.badge }}</span>
+            </div>
+            <h3 class="case-study-figure-title">{{ fig.title }}</h3>
+            <div class="case-study-figure-frame">
+              <img
+                [src]="fig.imageUrl"
+                [alt]="fig.imageAlt"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="case-study-figure-caption">{{ fig.caption }}</figcaption>
+          </figure>
+        }
+      </div>
+    </section>
+  }
 
   @if (adjacentCaseStudies(); as adj) {
     <section class="dossier-section" aria-label="Case Study Pagination">

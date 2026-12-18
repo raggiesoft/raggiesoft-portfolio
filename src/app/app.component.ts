@@ -49,6 +49,7 @@ import {
   inject,
   signal
 } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 import {
   ARCHITECTURAL_CASE_STUDIES,
@@ -56,6 +57,7 @@ import {
   BUILD_TEAM_OVERVIEW,
   BUILD_TEAM_PROFILES,
   BuildTeamMember,
+  CaseStudyLiveEmbedDemo,
   DEVOPS_CONSTRUCTS,
   EDUCATION_CREDENTIALS,
   EXECUTIVE_PROFILE,
@@ -123,8 +125,10 @@ type DocumentWithViewTransition = Document & {
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppComponent implements OnInit {
-  // Inject Angular's safe `DOCUMENT` wrapper around the browser's `document` object.
+  // Inject Angular's safe `DOCUMENT` wrapper around the browser's `document` object,
+  // plus `DomSanitizer` for strictly allowlisted `https://music.raggiesoft.com/embed/...` iframes.
   private readonly document = inject(DOCUMENT);
+  private readonly sanitizer = inject(DomSanitizer);
 
   /**
    * Reference to `<button #mobileMenuToggle>` in `app.component.html` so pressing
@@ -132,6 +136,14 @@ export class AppComponent implements OnInit {
    */
   @ViewChild('mobileMenuToggle')
   private mobileMenuToggleRef?: ElementRef<HTMLButtonElement>;
+
+  /**
+   * Reference to `<iframe #caseStudyEmbedIframe>` on `/case-studies/story-cinema`
+   * so `onEmbedResizeMessage` verifies `event.source === iframe.contentWindow`
+   * before updating the host container's live auto-height!
+   */
+  @ViewChild('caseStudyEmbedIframe')
+  private caseStudyEmbedIframeRef?: ElementRef<HTMLIFrameElement>;
 
   /*
    * ---------------------------------------------------------------------------
@@ -231,6 +243,49 @@ export class AppComponent implements OnInit {
   protected readonly adjacentCaseStudies = computed(() =>
     computeAdjacent(this.caseStudiesList, this.activeCaseStudy(), (c) => c.id)
   );
+
+  /**
+   * Reactive Signals powering the Zero-Fixed-Pixel Fluid `Story Cinema™` Embed
+   * Sandbox on `/case-studies/story-cinema`:
+   *   - `selectedEmbedDemoId`: Which of the 3 live presentations is selected.
+   *   - `embedAutoHeightPx`: Live intrinsic pixel height broadcast from inside
+   *     `StoryCinemaEmbedPlayer.svelte` via `ResizeObserver` + `postMessage`
+   *     (`null` falls back to pure CSS `aspect-ratio: 16 / 9` or `4 / 3`).
+   *   - `selectedEmbedSnippetMode`: Toggles the copyable HTML reference block
+   *     between `'mode1'` (Pure Zero-JS Fluid CSS) and `'mode2'` (Smart Auto-Height).
+   */
+  protected readonly selectedEmbedDemoId = signal<string>('');
+  protected readonly embedAutoHeightPx = signal<number | null>(null);
+  protected readonly selectedEmbedSnippetMode = signal<'mode1' | 'mode2'>('mode1');
+  protected readonly embedSnippetCopied = signal<boolean>(false);
+
+  protected readonly activeEmbedDemo = computed<CaseStudyLiveEmbedDemo | null>(() => {
+    const study = this.activeCaseStudy();
+    const demos = study?.liveEmbedDemos;
+    if (!demos || demos.length === 0) {
+      return null;
+    }
+    const desiredId = this.selectedEmbedDemoId();
+    return demos.find((d) => d.id === desiredId) ?? demos[0];
+  });
+
+  protected readonly activeEmbedSafeUrl = computed<SafeResourceUrl | null>(() => {
+    const demo = this.activeEmbedDemo();
+    if (!demo || !demo.embedUrl.startsWith('https://music.raggiesoft.com/embed/')) {
+      return null;
+    }
+    return this.sanitizer.bypassSecurityTrustResourceUrl(demo.embedUrl);
+  });
+
+  protected readonly activeEmbedSnippetText = computed<string>(() => {
+    const demo = this.activeEmbedDemo();
+    if (!demo) {
+      return '';
+    }
+    return this.selectedEmbedSnippetMode() === 'mode2'
+      ? demo.mode2Snippet
+      : demo.mode1Snippet;
+  });
 
   protected readonly activeMember = computed<BuildTeamMember | null>(() => {
     if (this.activeView() !== 'build-team-member') {
@@ -493,6 +548,9 @@ export class AppComponent implements OnInit {
    */
   private syncRouteFromPathname(rawPathname: string): void {
     const cleanPath = (rawPathname || '/').replace(/\/+$/, '') || '/';
+    // Reset live embed height & copy feedback whenever navigating to a new route
+    this.embedAutoHeightPx.set(null);
+    this.embedSnippetCopied.set(false);
 
     // 0. Dedicated RaggieSoft Studio Architectural Explainer (`/raggiesoft-studio`)
     if (cleanPath === '/raggiesoft-studio') {
@@ -627,6 +685,71 @@ export class AppComponent implements OnInit {
 
   protected selectLens(lens: RoleLens): void {
     this.activeLens.set(lens);
+  }
+
+  /**
+   * Switches the active live `Story Cinema™` presentation inside `/case-studies/story-cinema`
+   * and resets `embedAutoHeightPx` to `null` so the new demo's CSS `aspect-ratio`
+   * (`16 / 9` or `4 / 3`) holds cleanly until the iframe reports its live height.
+   */
+  protected selectEmbedDemo(demoId: string): void {
+    if (this.selectedEmbedDemoId() === demoId) {
+      return;
+    }
+    this.selectedEmbedDemoId.set(demoId);
+    this.embedAutoHeightPx.set(null);
+    this.embedSnippetCopied.set(false);
+  }
+
+  protected selectEmbedSnippetMode(mode: 'mode1' | 'mode2'): void {
+    this.selectedEmbedSnippetMode.set(mode);
+    this.embedSnippetCopied.set(false);
+  }
+
+  protected copyActiveEmbedSnippet(): void {
+    const text = this.activeEmbedSnippetText();
+    const nav = this.document.defaultView?.navigator;
+    if (!text || !nav?.clipboard) {
+      return;
+    }
+    nav.clipboard.writeText(text).then(
+      () => {
+        this.embedSnippetCopied.set(true);
+      },
+      () => {
+        this.embedSnippetCopied.set(false);
+      }
+    );
+  }
+
+  /**
+   * Mode 2 Cross-Window `postMessage` Auto-Height Receiver (`rs-story-cinema:resize`):
+   * Verifies both trusted origin (`https://music.raggiesoft.com` or local Vite dev ports)
+   * AND `event.source === iframe.contentWindow` before resizing the fluid embed stage.
+   */
+  @HostListener('window:message', ['$event'])
+  protected onEmbedResizeMessage(event: MessageEvent): void {
+    if (
+      !event ||
+      (event.origin !== 'https://music.raggiesoft.com' &&
+        event.origin !== 'http://localhost:5173' &&
+        event.origin !== 'http://localhost:4173')
+    ) {
+      return;
+    }
+    const iframeEl = this.caseStudyEmbedIframeRef?.nativeElement;
+    if (!iframeEl || iframeEl.contentWindow !== event.source) {
+      return;
+    }
+    const payload = event.data as { type?: unknown; height?: unknown } | null;
+    if (!payload || typeof payload !== 'object' || payload.type !== 'rs-story-cinema:resize') {
+      return;
+    }
+    const nextHeight = Number(payload.height);
+    if (!Number.isFinite(nextHeight) || nextHeight < 180 || nextHeight > 2400) {
+      return;
+    }
+    this.embedAutoHeightPx.set(Math.ceil(nextHeight));
   }
 
   protected setThemeMode(mode: ThemeMode): void {

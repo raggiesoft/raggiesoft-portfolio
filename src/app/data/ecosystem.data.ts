@@ -428,21 +428,21 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
   {
     id: 'raggiesoft-music',
     shortName: '07 • Listening Room',
-    name: 'The Listening Room & WebVTT Lyric Sync Studio',
+    name: 'The Listening Room, Story Cinema™ Theater & WebVTT Studio',
     domain: 'music.raggiesoft.com',
     url: 'https://music.raggiesoft.com',
     repoUrl: 'https://github.com/raggiesoft/raggiesoft-music',
-    categoryLabel: '07 • Audio Streaming PWA & Captioning Tool',
-    primaryStack: 'SvelteKit 2 + Svelte 5 Runes ($state, $derived, $effect) + Tailwind CSS v4 + Web Audio PWA',
-    architecturalPattern: 'Static-First Progressive Web App (PWA) & Browser-Based WebVTT Caption Synchronizer',
+    categoryLabel: '07 • Audio Streaming PWA, Story Cinema™ & Captioning Tool',
+    primaryStack: 'SvelteKit 2 + Svelte 5 Runes ($state, $derived, $effect) + Tailwind CSS v4 + Story Cinema™ Engine',
+    architecturalPattern: 'Static-First Progressive Web App (PWA), Hybrid GenAI Visual Theater & Browser WebVTT Synchronizer',
     summary:
-      'Centralized streaming web application and lyric-timing studio handling deep-linked track playback, synchronized closed captions, and unified XML sitemaps across 40+ albums and 500+ tracks.',
+      'Centralized streaming web application, Story Cinema™ visual theater (/story-cinema), and lyric-timing studio handling deep-linked track playback, GPU camera vectors, live 4:3 telecine pan-and-scan, and synchronized WebVTT captions across 40+ albums and 500+ tracks.',
     highlights: [
-      'Built on Svelte 5 Runes ($state, $derived, $effect) and Tailwind CSS v4 with persistent audio playback, MediaSession OS controls, and Light/Dark themes.',
-      'Includes an interactive Hold-Spacebar WebVTT Lyric Synchronizer (/studio) producing human-verified (SYNC_TYPE: HUMAN_VERIFIED) time-coded captions.',
-      'Build-time Node.js catalog compiler validates SEO/OpenGraph metadata across 558 static routes and emits a unified sitemap.xml.'
+      'Built on Svelte 5 Runes ($state, $derived, $effect) and Tailwind CSS v4 with Story Cinema™ Theater (/story-cinema), 8 GPU motion presets, live 4:3 telecine pan-and-scan, and Reduced-Motion support.',
+      'Pairs an interactive Hold-Spacebar WebVTT Lyric Synchronizer (/studio) with zero-token Python VHS, 1990s 35mm film, and Layout A poster pipelines (see /case-studies/story-cinema).',
+      'Build-time Node.js catalog compiler enforces Single-ISRC Lockstep, validates SEO/OpenGraph metadata across 560+ static routes, and emits a unified sitemap.xml.'
     ],
-    tags: ['Svelte 5 Runes', 'SvelteKit 2 PWA', 'Tailwind CSS v4', 'WebVTT Captioning', 'MediaSession API', 'Static JSON'],
+    tags: ['Svelte 5 Runes', 'Story Cinema™', 'Python 0-Token Media', 'WebVTT Captioning', 'MediaSession API', 'Static JSON'],
     lenses: ['architecture', 'accessibility', 'data-etl'],
     ctaLabel: 'Visit The Listening Room (music.raggiesoft.com)',
     ogTitle: 'music.raggiesoft.com — Svelte 5 & WebVTT PWA Specs',

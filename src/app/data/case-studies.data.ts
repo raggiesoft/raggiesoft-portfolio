@@ -9,15 +9,16 @@
  *
  * 1. What is this file, and what views does it power?
  *    `case-studies.data.ts` holds `ARCHITECTURAL_CASE_STUDIES` (`CASE-01`
- *    through `CASE-07`)—concrete problem-to-solution engineering studies across
+ *    through `CASE-08`)—concrete problem-to-solution engineering studies across
  *    municipal operations, public higher-education LMS migration, native desktop
  *    suites, accessible HTML5 `<canvas>` interfaces, zero-database infrastructure,
- *    Win32 C++20 compiler tooling, and end-to-end Collector DVD-ROM / `msi.dll`
- *    Install-on-Demand dogfooding.
+ *    Win32 C++20 compiler tooling, Collector DVD-ROM / `msi.dll` Install-on-Demand
+ *    dogfooding, and `Story Cinema™` Applied Generative AI & zero-token Python
+ *    visual media engineering.
  *
  *    This dataset drives:
  *      - **Home Dossier (`/`)**: Summary cards for quick recruiter scanning.
- *      - **Section Landing Page (`/case-studies`)**: Dedicated 7-study overview
+ *      - **Section Landing Page (`/case-studies`)**: Dedicated 8-study overview
  *        with Role-Lens filtering.
  *      - **Individual Deep-Dive Pages (`/case-studies/:id`)**: Full step-by-step
  *        implementation breakdowns, verification strategies, and architectural
@@ -28,7 +29,7 @@
 import type { ArchitecturalCaseStudy } from './portfolio.types.ts';
 
 /**
- * Seven deep-dive Engineering, Desktop & Section 508 Web Case Studies.
+ * Eight deep-dive Engineering, Applied GenAI, Desktop & Section 508 Web Case Studies.
  */
 export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
   {
@@ -437,6 +438,224 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     verificationAndTradeoffs: [
       'Dogfooding our commercial packaging, showcase, and help compilers with a real multi-runtime game caught subtle real-world edge cases—such as UAC-disabled standard-user detection, locked host directories for expansion add-ons, and zero-UAC on-demand feature transitions via %ProgramData%\\Package Cache—before external B2B customers ever encounter them.',
       'Using monitor-native borderless windows instead of legacy ChangeDisplaySettings display-mode switches preserves crisp nearest-neighbor 16-bit pixel scaling while keeping Windows 11 Secure Desktop UAC dialogs, Alt+Tab, and screen-reader focus completely flicker-free.'
+    ]
+  },
+  {
+    id: 'story-cinema',
+    shortName: 'CASE-08 • Story Cinema™',
+    code: 'CASE-08',
+    title: 'Story Cinema™ — Hybrid Generative AI Visual Theater, Zero-Token Python Media Pipelines & Human-in-the-Loop Direction',
+    organization: 'The Listening Room (music.raggiesoft.com/story-cinema)',
+    timeframe: '2026 – Present',
+    lenses: ['architecture', 'accessibility', 'data-etl', 'devops'],
+    problemStatement:
+      'Current frontier diffusion video generators remain limited to 5-to-10-second clips—suffering severe multi-era character drift, assistive-wheelchair/prop warping, garbled on-screen text, rhythm desynchronization, and unsustainable token/rate-limit costs across 4-to-15-minute songs and 42-minute multi-chapter rock-opera features.',
+    architecturalSolution:
+      'Engineered Story Cinema™ (music.raggiesoft.com/story-cinema): a production hybrid visual format and offline 1080p FFmpeg renderer (render-story-cinema-mp4.py) that pairs anchor-seeded, character-consistent keyframe plates (26 locked multi-era character, 4-view vehicle, and unoccupied architectural set-piece reference sheets) with 8 GPU-accelerated Ken Burns camera vectors, live 4:3 telecine pan-and-scan, prefers-reduced-motion compliance, and human-verified WebVTT karaoke/caption sync—while offloading NTSC YCbCr VHS tape emulation, 1990s Kodak Gold 400 35mm film developing, and 1200x630 OpenGraph poster compositing to zero-token Python/Pillow CLIs and turning model hallucinations under HTTP 429 cooldowns into cohesive multi-album continuity.',
+    quantifiedImpact: [
+      { label: 'Post-FX & OG Token Cost', value: '0 AI Tokens (Python/Pillow)' },
+      { label: 'Pre-Production Continuity', value: '26 Locked Reference Sheets' },
+      { label: 'Motion & Caption Accessibility', value: 'Reduced-Motion + Human WebVTT' }
+    ],
+    technologies: [
+      'Applied GenAI & Prompt Architecture',
+      'Human-in-the-Loop (HITL) Direction',
+      'Svelte 5 Runes ($state / $derived)',
+      'Python 3 + Pillow (YCbCr VHS & 35mm)',
+      'Multi-Core FFmpeg + EBU R128 (-14 LUFS)',
+      'Human-Verified WebVTT (.vtt)',
+      'WCAG 2.1 AA & Reduced Motion'
+    ],
+    referenceLinks: [
+      { label: 'Experience Story Cinema™ Theater (music.raggiesoft.com/story-cinema)', url: 'https://music.raggiesoft.com/story-cinema' },
+      { label: 'Watch 5-Chapter Feature (42:09)', url: 'https://music.raggiesoft.com/playlists/ad-astra-evolution' },
+      { label: 'Inspect Listening Room PWA Spec (/web-apps/raggiesoft-music)', url: '/web-apps/raggiesoft-music' }
+    ],
+    ogTitle: 'CASE-08: Story Cinema™ Hybrid GenAI & 0-Token Media',
+    ogDescription:
+      'Why long-form AI video is not ready yet—and how Story Cinema™ pairs anchor-seeded GenAI, 8 GPU motion vectors, WebVTT sync & 0-token Python media CLIs.',
+    ogImageUrl: 'https://assets.raggiesoft.com/engine-room-records/images/og/story-cinema-og.jpg',
+    ogImageAlt:
+      'Story Cinema™ Theater showcase poster from The Listening Room featuring widescreen starship keyframe cinematography and deterministic Python typography',
+    vitalStats: [
+      { label: 'Case Identifier', value: 'CASE-08 • Applied GenAI & Media Systems' },
+      { label: 'Live Theater Hub', value: 'music.raggiesoft.com/story-cinema' },
+      { label: 'Optical/Tape Post-FX', value: 'Deterministic Python (0 AI Tokens)', isBadge: true },
+      { label: 'Future Video Readiness', value: 'Scene-Free Schema Ready for Motion AI', isBadge: true }
+    ],
+    implementationSteps: [
+      {
+        title: '1. Anchor-First 26-Sheet Visual Production Bible & 1x Serial API Metering',
+        detail:
+          'Eliminated cold-prompt drift by authoring 26 locked baseline sheets first—6 multi-era character lineups (teenagers through middle-aged adults, preserving distinct non-twin sibling faces, eyeglasses, and manual wheelchair geometry), 4 four-view vehicle turnarounds, and 16 unoccupied 2x2 architectural soundstage/set floorplans—and passing those exact JPEGs as visual anchors into 1x serialized image-generation requests to avoid concurrent HTTP 503 capacity collisions.'
+      },
+      {
+        title: '2. Svelte 5 Browser Theater: 8 GPU Camera Vectors, Live 4:3 Telecine & WebVTT Sync',
+        detail:
+          'Built ListeningStageModal.svelte with track-scoped DOM keying, synchronous active-frame decoding (eliminating cross-chapter bitmap flashes), 8 GPU-accelerated CSS transform presets (push-in, pull-out, climb, descend, float, pan-left, pan-right, drift-up-right) that disable automatically under prefers-reduced-motion, live 4:3 telecine pan-and-scan over 16:9 masters, YouTube-style sliding artist watermarks, and millisecond-locked WebVTT (SYNC_TYPE: HUMAN_VERIFIED) closed captions.'
+      },
+      {
+        title: '3. Zero-Token Deterministic Python Media Lab (VHS, 1990s 35mm & Layout A Posters)',
+        detail:
+          'Separated stochastic image synthesis from deterministic signal processing by building local Python/Pillow CLIs consuming 0 AI tokens: emulate-vhs.py (NTSC YCbCr 4:1:1 chroma subsampling, helical-scan head-switching jitter, and 3-phase VCR PLAY ▶ + 1987 chyron dissolves), emulate-1990s-35mm.py (Kodak Gold 400 silver-halide grain, highlight halation, and optional LED quartz date stamps like DEC 14 \'90), stamp-band-logo.py, and generate-song-og-cards.py (1200x630 SHA-256 cache-busted Layout A posters).'
+      },
+      {
+        title: '4. Multi-Core 1080p FFmpeg Export & Future-Proof Motion-Video Schema',
+        detail:
+          'Engineered render-story-cinema-mp4.py to render YouTube-ready 1080p H.264 MP4 deliverables directly from private 24-bit Vault WAV masters normalized via 2-pass EBU R128 (-14 LUFS) at 0 AI credits—while structuring stageMedia entries (kind: "image" | "video") and omitting hardcoded scene counts from posters so full generative video clips can drop into existing URLs as soon as long-form AI video matures.'
+      },
+      {
+        title: '5. Zero-Fixed-Pixel Fluid Embed Architecture (/embed/... + embed.js)',
+        detail:
+          'Replaced rigid legacy iframe dimensions (width="560" height="315", which overflow 320px viewports under WCAG 1.4.10 Reflow and clip 4:3 editions or expandable chapter drawers) with chromeless prerendered SvelteKit embed routes offering two fluid contracts: Mode 1 Pure Zero-JS CSS (width: 100%; aspect-ratio: 16/9 or 4/3) and Mode 2 Smart Auto-Height (?autoheight=1 + ResizeObserver -> origin-verified postMessage bridge in embed.js).'
+      }
+    ],
+    verificationAndTradeoffs: [
+      'Enforcing Single-ISRC Lockstep (enforceIsrcSlideshowLockstep in build-catalog.js) guarantees that identical sound-recording ISRCs appearing on studio albums, compilations, and multi-chapter playlists inherit identical Story Cinema™ editions and timestamps from a single source of truth.',
+      'Keeping raw 16:9 cinema plates completely free of baked-in band watermarks, date stamps, or VHS chyrons allows the exact same clean master plate to serve three pipelines simultaneously: widescreen Story Cinema™, deterministic Python 35mm/VHS editions, and inline 1200x675 chapter illustrations inside RaggieSoft Book Reader.',
+      'Marking all /embed/... routes with <meta name="robots" content="noindex, follow"> and canonical links back to their parent Song or Playlist URLs prevents duplicate-content index bloat while allowing any external documentation site, blog, or portfolio to embed fluid, keyboard-accessible presentations via Content-Security-Policy: frame-ancestors *.'
+    ],
+    liveEmbedDemos: [
+      {
+        id: 'ad-astra-5-chapter-feature',
+        label: '5-Chapter Feature (42:09)',
+        badge: '16:9 Widescreen • Multi-Chapter Auto-Height',
+        aspect: '16 / 9',
+        title: 'From Blueprints to the Stars: The U.S.S. Ad Astra Story Cinema™ (Fluid Embed)',
+        embedUrl: 'https://music.raggiesoft.com/embed/playlists/ad-astra-evolution?autoheight=1',
+        watchUrl: 'https://music.raggiesoft.com/playlists/ad-astra-evolution',
+        note:
+          'Continuous 5-chapter progressive-rock feature spanning 1986 basement blueprints through the X-1 and X-2 prototypes, the wheelchair-accessible cruiser U.S.S. Ad Astra, and 65,000 fans aboard the flagship U.S.S. Aethelgard. Toggle "Chapters" inside the player to watch Mode 2 ResizeObserver + postMessage expand the host iframe live with zero inner scrollbars.',
+        mode1Snippet:
+          '<div style="width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #050814;">\n  <iframe\n    src="https://music.raggiesoft.com/embed/playlists/ad-astra-evolution"\n    title="From Blueprints to the Stars: The U.S.S. Ad Astra — Story Cinema™"\n    style="width: 100%; height: 100%; border: 0; display: block;"\n    loading="lazy"\n    allow="autoplay; fullscreen; picture-in-picture"\n    allowfullscreen\n  ></iframe>\n</div>',
+        mode2Snippet:
+          '<div data-rs-story-cinema-wrap style="width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #050814;">\n  <iframe\n    src="https://music.raggiesoft.com/embed/playlists/ad-astra-evolution?autoheight=1"\n    title="From Blueprints to the Stars: The U.S.S. Ad Astra — Story Cinema™"\n    style="width: 100%; height: 100%; border: 0; display: block;"\n    loading="lazy"\n    allow="autoplay; fullscreen; picture-in-picture"\n    allowfullscreen\n  ></iframe>\n</div>\n<script async src="https://music.raggiesoft.com/embed.js"></script>'
+      },
+      {
+        id: 'light-up-the-night-1987-vhs',
+        label: '1987 4:3 Broadcast VHS & Hallucination Arc',
+        badge: '4:3 Telecine Pan & Scan • 0-Token NTSC YCbCr',
+        aspect: '4 / 3',
+        title: 'Light Up the Night — 1987 4:3 Broadcast VHS Edition (Fluid Embed)',
+        embedUrl:
+          'https://music.raggiesoft.com/embed/the-stardust-engine/1987-electric-color/light-up-the-night/apex-1987-vhs-4x3?autoheight=1',
+        watchUrl:
+          'https://music.raggiesoft.com/the-stardust-engine/1987-electric-color/light-up-the-night/apex-1987-vhs-4x3',
+        note:
+          'Showcases both deterministic Python NTSC YCbCr 3-phase VCR PLAY ▶ + chyron dissolves (0:00 -> 0:04 -> 0:11) AND Human-in-the-Loop hallucination direction (repurposing romantic couple blocking, omitted prescription glasses, and 1987 glam styling into a four-album story arc). Switching from 16:9 to 4:3 reshapes the fluid container cleanly with zero hardcoded pixel width or height.',
+        mode1Snippet:
+          '<div style="width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #050814;">\n  <iframe\n    src="https://music.raggiesoft.com/embed/the-stardust-engine/1987-electric-color/light-up-the-night/apex-1987-vhs-4x3"\n    title="Light Up the Night (1987 4:3 Broadcast VHS) — Story Cinema™"\n    style="width: 100%; height: 100%; border: 0; display: block;"\n    loading="lazy"\n    allow="autoplay; fullscreen; picture-in-picture"\n    allowfullscreen\n  ></iframe>\n</div>',
+        mode2Snippet:
+          '<div data-rs-story-cinema-wrap style="width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #050814;">\n  <iframe\n    src="https://music.raggiesoft.com/embed/the-stardust-engine/1987-electric-color/light-up-the-night/apex-1987-vhs-4x3?autoheight=1"\n    title="Light Up the Night (1987 4:3 Broadcast VHS) — Story Cinema™"\n    style="width: 100%; height: 100%; border: 0; display: block;"\n    loading="lazy"\n    allow="autoplay; fullscreen; picture-in-picture"\n    allowfullscreen\n  ></iframe>\n</div>\n<script async src="https://music.raggiesoft.com/embed.js"></script>'
+      },
+      {
+        id: 'brothers-keeper-1990-35mm',
+        label: '1990s Kodak Gold 400 35mm Edition',
+        badge: '16:9 35mm Chemical Print • Anchor-Seeded Floorplans',
+        aspect: '16 / 9',
+        title: 'Brother’s Keeper — 1990s Kodak Gold 400 35mm Film Edition (Fluid Embed)',
+        embedUrl:
+          'https://music.raggiesoft.com/embed/the-stardust-engine/2008-our-own-frequency/brother-s-keeper/1990-35mm-film?autoheight=1',
+        watchUrl:
+          'https://music.raggiesoft.com/the-stardust-engine/2008-our-own-frequency/brother-s-keeper/1990-35mm-film',
+        note:
+          'Pairs anchor-seeded architectural floorplan continuity (Studio A’s honey-walnut upright piano and Aunt Martha’s Progress Street NE kitchen staircase) with deterministic Python Kodak Gold 400 silver-halide grain, warm highlight halation, prefers-reduced-motion compliance, and human-verified WebVTT closed captions.',
+        mode1Snippet:
+          '<div style="width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #050814;">\n  <iframe\n    src="https://music.raggiesoft.com/embed/the-stardust-engine/2008-our-own-frequency/brother-s-keeper/1990-35mm-film"\n    title="Brother’s Keeper (1990s 35mm Film Edition) — Story Cinema™"\n    style="width: 100%; height: 100%; border: 0; display: block;"\n    loading="lazy"\n    allow="autoplay; fullscreen; picture-in-picture"\n    allowfullscreen\n  ></iframe>\n</div>',
+        mode2Snippet:
+          '<div data-rs-story-cinema-wrap style="width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #050814;">\n  <iframe\n    src="https://music.raggiesoft.com/embed/the-stardust-engine/2008-our-own-frequency/brother-s-keeper/1990-35mm-film?autoheight=1"\n    title="Brother’s Keeper (1990s 35mm Film Edition) — Story Cinema™"\n    style="width: 100%; height: 100%; border: 0; display: block;"\n    loading="lazy"\n    allow="autoplay; fullscreen; picture-in-picture"\n    allowfullscreen\n  ></iframe>\n</div>\n<script async src="https://music.raggiesoft.com/embed.js"></script>'
+      }
+    ],
+    deepDiveSections: [
+      {
+        eyebrow: 'Engineering Constraint Analysis',
+        badge: 'Why Not Full AI Video Yet?',
+        heading: 'Why We Cannot Use Generative AI Video Just Yet — Five Frontier Diffusion Video Bottlenecks',
+        paragraphs: [
+          'A frequent engineering question is why Story Cinema™ pairs directed high-resolution keyframe plates with programmatic camera vectors instead of generating end-to-end AI music videos directly. Evaluating current diffusion video models against real 4-to-15-minute songs and a 42-minute, 5-chapter progressive-rock feature revealed five hard production blockers today:'
+        ],
+        bullets: [
+          {
+            title: '1. Short Temporal Horizons (5–10s Clips vs. 42-Minute Multi-Chapter Arcs)',
+            detail:
+              'Current generative video models synthesize 4-to-10-second shots. Assembling 80 to 250+ separate clips across a 15-minute suite or 42-minute rock-opera compounds facial, lighting, and architectural drift across every single cut.'
+          },
+          {
+            title: '2. Multi-Era Character & Assistive-Mobility Hardware Breakdowns in Motion',
+            detail:
+              'Our narratives follow five recurring musicians across four decades (1981–2016) with specific biomechanical invariants: a paraplegic lead guitarist propelling his own rigid-frame titanium manual wheelchair with an unbolted right guitar-side armrest, 4-point deck tie-downs + front-buckling 5-point flight harnesses, and an autistic co-lead with cerebral palsy using his rear push-handles as a rolling walker. In current temporal video diffusion, wheelchair spokes warp, harnesses flip backwards, eyeglasses vanish mid-pan, and extra limbs appear during complex interactions.'
+          },
+          {
+            title: '3. Musical Downbeat, Cutoff & Human-Verified WebVTT Desynchronization',
+            detail:
+              'Musical storytelling demands millisecond visual precision—hitting exact drum fills, abrupt Main Engine Cutoff silence, and human-verified WebVTT lyric cues—whereas stochastic video clips drift out of phase with master audio.'
+          },
+          {
+            title: '4. Garbled On-Screen Typography, Broadcast Chyrons & Date Stamps',
+            detail:
+              'Prompting video models for 1987 VCR PLAY ▶ overlays, lower-third broadcast chyrons, or 1990s 35mm quartz date stamps routinely corrupts letterforms, whereas deterministic Python/Pillow composites them pixel-perfectly in milliseconds.'
+          },
+          {
+            title: '5. Token Economics, HTTP 429 Cooldowns & Deliberate Forward Compatibility',
+            detail:
+              'Full-motion video generation costs orders of magnitude more quota per minute than anchor-seeded keyframe plates, making surgical continuity fixes prohibitive under rolling 429 rate limits. Story Cinema™ ships a cohesive theater experience today while keeping a scene-count-free UI and kind: "image" | "video" manifest schema ready to adopt long-form AI video the day temporal consistency and unit costs cross the production threshold.'
+          }
+        ]
+      },
+      {
+        eyebrow: 'Human-in-the-Loop Prompt Engineering',
+        badge: 'Turning Hallucinations Into Canon',
+        heading: 'Editorial Direction Under HTTP 429 Rate Limits — Repurposing Three Model Hallucinations Into Load-Bearing Continuity',
+        paragraphs: [
+          'During production of the 1987 synth-pop presentations ("Electric Color" and "Light Up the Night"), the image generator entered a rolling HTTP 429 cooling-off period. Rather than burning fresh quota brute-force re-rolling unexpected frames once the cooldown cleared, I audited the outputs as a Human-in-the-Loop director and turned three model hallucinations into a four-album narrative arc at zero regeneration cost:'
+        ],
+        bullets: [
+          {
+            title: '1. Romantic Almost-Kiss Blocking Between Siblings ("Light Up the Night", Scene 3)',
+            detail:
+              'The model posed brother-and-sister vocalists Ryan and Cassidy O’Connell inches apart like a romantic pop couple about to kiss. Instead of discarding the plate, I made it canonical: in 1987 the public did not yet know they were siblings, and their controlling fictional major label (Apex Records) forced "married couple" blocking on set—directly setting up the band’s 1990 live sibling reveal and 1992 label emancipation.'
+          },
+          {
+            title: '2. Omitted Prescription Eyeglasses on Both Lead Musicians',
+            detail:
+              'Both characters canonically wear prescription glasses, yet the generator omitted them. I canonized that 1987 label stylists confiscated their wire-frames twenty seconds before rolling tape ("pop idols don’t wear glasses"), leaving both musicians squinting nearly blind under studio lights until the label caved on 1989’s sophomore shoot.'
+          },
+          {
+            title: '3. Uncharacteristic 1980s Glam Makeup, Hairspray & Sequins',
+            detail:
+              'Cassidy canonically dislikes makeup and jewelry, yet the model rendered full 1987 MTV glam styling. Canonizing her reluctant compliance under label pressure gave the band’s self-owned 2011 Starfield Calibration reclamation—prescription glasses back on, Ryan seated in his titanium manual wheelchair, and youngest sister Holly running Mission Control—tenfold visual and emotional payoff.'
+          }
+        ]
+      }
+    ],
+    visualFigures: [
+      {
+        badge: '0-Token Python Poster CLI',
+        title: 'Scene-Free Layout A Theater & OpenGraph Card (generate-song-og-cards.py)',
+        imageUrl: 'https://assets.raggiesoft.com/engine-room-records/playlists/ad-astra-evolution/social-preview.jpg',
+        imageAlt:
+          '1200x630 Layout A Story Cinema™ Feature poster for From Blueprints to the Stars: U.S.S. Ad Astra showing the X-2 orbital shuttle with its glowing cyan bow ring, top badges without hardcoded scene counts, and bottom-right vector band mark',
+        caption:
+          'Synthesized deterministically in Python/Pillow at 0 AI tokens—omitting hardcoded scene counts so cards remain valid as Story Cinema™ transitions from keyframe motion to full AI video.'
+      },
+      {
+        badge: '0-Token NTSC YCbCr Pipeline',
+        title: '1987 4:3 Broadcast VHS Emulation — Phase 1 OSD + Chyron (emulate-vhs.py)',
+        imageUrl: 'https://assets.raggiesoft.com/raggiesoft-books/images/scenes/stardust-engine/slides-1987-electric-color-vhs/ec87-01-monochrome-blinds-neon-switch-p1-play-chyron.jpg',
+        imageAlt:
+          '1987 VHS emulated frame from Electric Color showing NTSC chroma bleed, scanlines, top-left VCR PLAY arrow OSD, lower-third cable music-television chyron, and confiscated-glasses wardrobe',
+        caption:
+          'Derived from clean 16:9 plates via YCbCr chroma subsampling, helical-scan head-switching noise, and automated 3-phase PLAY ▶ / chyron dissolves (0:00 -> 0:04 -> 0:11) at 0 AI credits.'
+      },
+      {
+        badge: '0-Token Kodak Gold 400 CLI',
+        title: '1990s 35mm Chemical Print & Quartz Date Emulation (emulate-1990s-35mm.py)',
+        imageUrl: 'https://assets.raggiesoft.com/raggiesoft-books/images/scenes/stardust-engine/slides-1990-brothers-keeper-35mm/bk90-05-closing-basement-moving-first-floor.jpg',
+        imageAlt:
+          '1991 Kodak Gold 400 35mm emulated frame from Brother’s Keeper showing twin cousins carrying an analog synthesizer up out of the 36-inch basement staircase doorway into Aunt Martha’s honey-oak kitchen while Ryan watches from his manual wheelchair',
+        caption:
+          'Clean digital cinema plate anchored to our locked farmhouse floorplan sheet and developed locally into a 1990s 35mm print with organic silver-halide grain and warm halation.'
+      }
     ]
   }
 ] as const;

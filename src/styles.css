@@ -1616,6 +1616,126 @@
     flex-direction: column;
     gap: 0.25rem;
   }
+
+  /*
+   * Extended Case Study Deep-Dive Stack & Visual Artifact `<figure>` Grid
+   * ---------------------------------------------------------------------------
+   * Used on `/case-studies/:id` (such as `/case-studies/story-cinema`) to stack
+   * full-width architectural constraint analyses (e.g., why long-form AI video
+   * is not yet production-ready) above a responsive 1-to-3 column `<figure>`
+   * showcase grid that adapts cleanly across Light, Dark, and High-Contrast modes.
+   */
+  .case-study-deep-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .case-study-visual-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+  }
+
+  .case-study-figure {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .case-study-figure-title {
+    font-size: 1.02rem;
+    line-height: 1.35;
+    color: var(--text-primary);
+  }
+
+  .case-study-figure-frame {
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-sm);
+    overflow: clip;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface-elevated);
+  }
+
+  .case-study-figure-frame img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .case-study-figure-caption {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  /*
+   * Zero-Fixed-Pixel Fluid `Story Cinema™` Embed Sandbox (`/case-studies/story-cinema`)
+   * ---------------------------------------------------------------------------
+   * Demonstrates Mode 1 (`inline-size: 100%` + CSS `aspect-ratio: 16 / 9` or `4 / 3`)
+   * smoothly upgrading to Mode 2 (`aspect-ratio: auto` + live `ResizeObserver`
+   * `postMessage` pixel height) with zero `width="560" height="315"` attributes.
+   */
+  .case-study-embed-sandbox {
+    border-inline-start: 4px solid var(--accent-primary);
+  }
+
+  .case-study-embed-stage {
+    inline-size: 100%;
+    border-radius: var(--radius-md);
+    overflow: clip;
+    border: 1px solid var(--border-strong);
+    background-color: #050814;
+    box-shadow: var(--shadow-card);
+    transition: block-size 180ms ease;
+  }
+
+  .case-study-embed-iframe {
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 14rem;
+    border: 0;
+    display: block;
+  }
+
+  .case-study-embed-code-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background-color: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+  }
+
+  .case-study-embed-code-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .case-study-embed-pre {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    background-color: #090d16;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    overflow-x: auto;
+    white-space: pre;
+  }
 }
 
 /* ==========================================================================

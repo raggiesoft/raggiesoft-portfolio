@@ -51,7 +51,7 @@ export type RoleLens =
  * - `'dossier'`               -> `/` (Complete scannable `Cmd+F` home dossier)
  * - `'web-apps-overview'`     -> `/web-apps` (21 Web Properties landing hub)
  * - `'web-app-detail'`        -> `/web-apps/:slug` (Individual web property deep dive)
- * - `'case-studies-overview'` -> `/case-studies` (7 Case Studies landing hub)
+ * - `'case-studies-overview'` -> `/case-studies` (8 Case Studies landing hub)
  * - `'case-study-detail'`     -> `/case-studies/:slug` (Individual case study deep dive)
  * - `'build-team-overview'`   -> `/build-team` (7 CI/CD & Server modules landing hub)
  * - `'build-team-member'`     -> `/build-team/:slug` (Individual CI/CD module deep dive)
@@ -181,7 +181,54 @@ export interface DevOpsConstruct {
 }
 
 /**
- * Blueprint for the 7 Engineering, Desktop & Section 508 Web Case Studies.
+ * Optional extended architectural deep-dive card rendered on `/case-studies/:id`
+ * (for example, explaining why long-form generative AI video is not yet
+ * production-ready on `/case-studies/story-cinema`, alongside Human-in-the-Loop
+ * hallucination recovery under `HTTP 429` rate limits).
+ */
+export interface CaseStudyDeepDiveSection {
+  readonly eyebrow: string;
+  readonly badge: string;
+  readonly heading: string;
+  readonly paragraphs: readonly string[];
+  readonly bullets?: readonly TitledDetailItem[];
+}
+
+/**
+ * Optional accessible `<figure>` + `<figcaption>` showcase card displaying real
+ * production artifacts (such as zero-token Python VHS, 35mm film, and Layout A
+ * OpenGraph composites) on `/case-studies/:id`.
+ */
+export interface CaseStudyVisualFigure {
+  readonly badge: string;
+  readonly title: string;
+  readonly imageUrl: string;
+  readonly imageAlt: string;
+  readonly caption: string;
+}
+
+/**
+ * Optional interactive live embed demo rendered on `/case-studies/:id` (such as
+ * `/case-studies/story-cinema`), demonstrating zero-fixed-pixel fluid `<iframe>`
+ * embedding (`width: 100%` + CSS `aspect-ratio` fallback + `ResizeObserver`
+ * cross-window `postMessage` auto-height) without legacy `width="560" height="315"`
+ * viewport clipping.
+ */
+export interface CaseStudyLiveEmbedDemo {
+  readonly id: string;
+  readonly label: string;
+  readonly badge: string;
+  readonly aspect: '16 / 9' | '4 / 3';
+  readonly title: string;
+  readonly embedUrl: string;
+  readonly watchUrl: string;
+  readonly note: string;
+  readonly mode1Snippet: string;
+  readonly mode2Snippet: string;
+}
+
+/**
+ * Blueprint for the 8 Engineering, Applied GenAI, Desktop & Section 508 Web Case Studies.
  * Powers both the summary cards on `/` & `/case-studies` AND the full deep-dive
  * specification page at `/case-studies/:id`.
  */
@@ -200,9 +247,14 @@ export interface ArchitecturalCaseStudy {
   readonly referenceLinks: readonly ReferenceLinkItem[];
   readonly ogTitle: string;
   readonly ogDescription: string;
+  readonly ogImageUrl?: string;
+  readonly ogImageAlt?: string;
   readonly vitalStats: readonly VitalStatItem[];
   readonly implementationSteps: readonly TitledDetailItem[];
   readonly verificationAndTradeoffs: readonly string[];
+  readonly liveEmbedDemos?: readonly CaseStudyLiveEmbedDemo[];
+  readonly deepDiveSections?: readonly CaseStudyDeepDiveSection[];
+  readonly visualFigures?: readonly CaseStudyVisualFigure[];
 }
 
 /**

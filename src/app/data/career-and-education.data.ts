@@ -79,15 +79,15 @@ export const SECTION_LANDINGS: Readonly<Record<'webApps' | 'caseStudies' | 'expe
   },
   caseStudies: {
     routePath: 'case-studies',
-    eyebrow: '7 Applied Engineering, Accessibility, Desktop, Compiler & Dogfooding Deep Dives',
-    title: 'Engineering & Web Accessibility Case Studies',
+    eyebrow: '8 Applied Engineering, Applied GenAI, Accessibility, Desktop & Compiler Deep Dives',
+    title: 'Engineering, Applied GenAI & Web Accessibility Case Studies',
     subtitle:
-      'Problem-to-solution architectural breakdowns across municipal ActiveNet data workflows, ODU Online PLE & Canvas LMS accessibility, C++20 / .NET 11 / SwiftUI apps, accessible HTML5 Canvas, CI/CD, Win32 C++20 MSI compiler tooling, and Runebreaker end-to-end Studio dogfooding.',
+      'Problem-to-solution architectural breakdowns across Story Cinema™ hybrid Generative AI & zero-token Python media pipelines, ODU Online PLE & Canvas LMS accessibility, municipal ActiveNet data workflows, C++20 / .NET 11 / SwiftUI apps, accessible HTML5 Canvas, CI/CD, Win32 C++20 MSI compiler tooling, and Runebreaker Studio dogfooding.',
     quote:
-      'Real engineering lives in the constraints: legacy LMS markup, zero-port desktop IPC, 60fps screen-reader parity, and zero-dependency OS installer APIs.',
-    ogTitle: 'Engineering & Accessibility Case Studies | M. Ragsdale',
+      'Real engineering lives in the constraints: frontier AI video limits, HTTP 429 cooldowns, legacy LMS markup, zero-port desktop IPC, and 60fps screen-reader parity.',
+    ogTitle: 'Engineering & Applied GenAI Case Studies | M. Ragsdale',
     ogDescription:
-      'Seven production case studies covering ODU Section 508 web, ActiveNet data, .NET 11 & SwiftUI, Canvas ARIA, C++20 MSI, and Runebreaker dogfooding.'
+      'Eight production case studies covering Story Cinema™ Applied GenAI, ODU Section 508 web, ActiveNet data, .NET 11/SwiftUI, Canvas ARIA, and C++20 MSI.'
   },
   experience: {
     routePath: 'experience',
@@ -123,7 +123,7 @@ export const ROLE_LENSES: readonly RoleLensOption[] = [
     id: 'all',
     label: 'All Projects & Case Studies',
     shortDescription:
-      'Showing all 21 live production web applications, 7 engineering & accessibility case studies, and full work history.'
+      'Showing all 21 live production web applications, 8 engineering, Applied GenAI & accessibility case studies, and full work history.'
   },
   {
     id: 'architecture',
