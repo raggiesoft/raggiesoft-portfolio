@@ -568,6 +568,46 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     ],
     deepDiveSections: [
       {
+        eyebrow: 'Domain Vocabulary & Information Architecture',
+        badge: 'Story Cinema™ Taxonomy',
+        heading: 'Official Story Cinema™ Terminology — Defining a Hybrid Visual Medium Beyond "Videos" and "Slideshows"',
+        paragraphs: [
+          'Because Story Cinema™ sits deliberately between static album artwork and continuous 24fps generative video, neither "music video" nor "slideshow" accurately communicates its capabilities or schema contract. Establishing an explicit, shared product and engineering taxonomy keeps consumer UI copy, JSON manifests, OpenGraph posters, and embed APIs 100% aligned:'
+        ],
+        bullets: [
+          {
+            title: '1. Story Cinema™ (The Medium • Common-Law Unregistered Trademark ™)',
+            detail:
+              'Denotes our choreographed audio-visual theater format combining anchor-seeded keyframe plates, 8 GPU camera motion vectors, live 4:3 telecine pan-and-scan, original studio/live masters, era-authentic optical/tape processing, and millisecond-locked WebVTT sing-along captions. Always styled with ™ (never ®) to reflect common-law brand claim prior to USPTO registration.'
+          },
+          {
+            title: '2. Story Cinema™ Presentation vs. Story Cinema™ Feature',
+            detail:
+              'A Presentation is a standalone directed narrative choreographed to a single song (storyCinemaApproved: true). A Feature is a continuous, gapless multi-song motion picture—such as the 5-chapter, 42-minute U.S.S. Ad Astra rock-opera, full single-night concert albums (Live in Chicago), or the two 10-track Engine Room Records Planetarium shows—where each song inherits the exact physical location, wardrobe, and narrative state of the preceding song.'
+          },
+          {
+            title: '3. Chapters & Scenes (Book-Aligned Hierarchy & Scene-Free Forward Compatibility)',
+            detail:
+              'Inside a multi-song Feature, each track serves as a Chapter and each timed visual cue serves as a Scene—mirroring chapters and illustrated pages in companion RaggieSoft Book Reader novels. Layout A posters and UI badges intentionally omit hardcoded scene counts so full-motion video clips (kind: "video") can replace or mix with keyframe plates inside existing URLs without breaking social cards.'
+          },
+          {
+            title: '4. Editions (track.stageShows • Multi-Cut Period & Perspective Variants)',
+            detail:
+              'Alternate visual cuts synchronized to the exact same canonical ISRC recording—including 16:9 Widescreen Cinema, 1980s 4:3 Broadcast VHS (3-phase VCR PLAY ▶ + chyron dissolve via emulate-vhs.py), 1990s Kodak Gold 400 35mm Film (emulate-1990s-35mm.py), and dual True Concert vs. Record-Label Promo narrative perspectives—each served at its own static route (/.../[track]/[edition]) with a dedicated 1200x630 OpenGraph poster.'
+          },
+          {
+            title: '5. Cinema Plates & Visual Anchor Sheets (Clean Masters vs. Zero-Token Derivatives)',
+            detail:
+              'Raw 16:9 high-resolution frames generated from our 26-sheet Visual Production Bible and stored completely free of baked-in logos, date stamps, or chyrons—enabling one clean master plate to feed widescreen Story Cinema™, zero-token Python VHS/35mm print pipelines, and inline novel illustrations simultaneously.'
+          },
+          {
+            title: '6. Stage View, Sliding Artist Bug, Fluid Frame & Auto-Sizing Frame',
+            detail:
+              'Stage View (?stage=1) is The Listening Room’s full-screen theater featuring a YouTube-style sliding bottom-right artist corner bug (band-logo.png) that glides down when transport controls auto-hide. Fluid Frame (Mode 1 zero-JS CSS width: 100%; aspect-ratio) and Auto-Sizing Frame (Mode 2 ?autoheight=1 + ResizeObserver postMessage via embed.js) are our two zero-fixed-pixel website embed modes replacing rigid width="560" height="315" boxes.'
+          }
+        ]
+      },
+      {
         eyebrow: 'Engineering Constraint Analysis',
         badge: 'Why Not Full AI Video Yet?',
         heading: 'Why We Cannot Use Generative AI Video Just Yet — Five Frontier Diffusion Video Bottlenecks',
