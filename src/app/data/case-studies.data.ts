@@ -581,9 +581,9 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
               'Denotes our choreographed audio-visual theater format combining anchor-seeded keyframe plates, 8 GPU camera motion vectors, live 4:3 telecine pan-and-scan, original studio/live masters, era-authentic optical/tape processing, and millisecond-locked WebVTT sing-along captions. Always styled with ™ (never ®) to reflect common-law brand claim prior to USPTO registration.'
           },
           {
-            title: '2. Story Cinema™ Presentation vs. Story Cinema™ Feature',
+            title: '2. Story Cinema™ Presentation, Multi-Chapter Feature & Behind-the-Scenes Feature',
             detail:
-              'A Presentation is a standalone directed narrative choreographed to a single song (storyCinemaApproved: true). A Feature is a continuous, gapless multi-song motion picture—such as the 5-chapter, 42-minute U.S.S. Ad Astra rock-opera, full single-night concert albums (Live in Chicago), or the two 10-track Engine Room Records Planetarium shows—where each song inherits the exact physical location, wardrobe, and narrative state of the preceding song.'
+              'A Presentation is a standalone finished visual story choreographed to a single song (storyCinemaApproved: true). A Multi-Chapter Feature is a continuous, gapless multi-song motion picture—such as the 5-chapter, 42-minute U.S.S. Ad Astra rock-opera, full single-night concert albums (Live in Chicago), or the two 10-track Engine Room Records Planetarium shows. By contrast, a Behind-the-Scenes Feature (storyCinemaFormat: "behind-the-scenes", such as the October 14, 1989 Chicago loft shoot of "If You Walked Away") is framed like an archival music documentary—intentionally keeping 35mm dolly cameras, clapperboards, C-stand rigging, playback monitors, label executives, and sidelined bandmates visible inside the frame rather than presenting a finished in-universe broadcast product.'
           },
           {
             title: '3. Chapters & Scenes (Book-Aligned Hierarchy & Scene-Free Forward Compatibility)',
