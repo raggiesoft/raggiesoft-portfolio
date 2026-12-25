@@ -1910,14 +1910,36 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
               <span class="domain-badge">{{ fig.badge }}</span>
             </div>
             <h3 class="case-study-figure-title">{{ fig.title }}</h3>
-            <div class="case-study-figure-frame" [class.is-contain]="fig.fitContain">
-              <img
-                [src]="fig.imageUrl"
-                [alt]="fig.imageAlt"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
+            @if (fig.expandable) {
+              <button
+                type="button"
+                class="case-study-figure-zoom-btn"
+                [class.is-contain]="fig.fitContain"
+                aria-haspopup="dialog"
+                [attr.aria-label]="'Expand full-resolution image: ' + fig.title"
+                (click)="openFigureLightbox(fig)"
+              >
+                <img
+                  [src]="fig.imageUrl"
+                  [alt]="fig.imageAlt"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="case-study-figure-zoom-pill" aria-hidden="true">
+                  <i class="ph-bold ph-arrows-out-simple"></i>
+                  <span>Expand</span>
+                </span>
+              </button>
+            } @else {
+              <div class="case-study-figure-frame" [class.is-contain]="fig.fitContain">
+                <img
+                  [src]="fig.imageUrl"
+                  [alt]="fig.imageAlt"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            }
             <figcaption class="case-study-figure-caption">{{ fig.caption }}</figcaption>
           </figure>
         }
@@ -3289,3 +3311,88 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </div>
 </footer>
+
+<!--
+  NATIVE HTML5 MODAL LIGHTBOX (dialog.showModal() + closedby="any"):
+  - Per W3C HTML5 & modern-web-guidance specifications, native modal dialogs
+    opened via showModal() automatically expose dialog semantics, promote to
+    the browser Top Layer, mark background DOM inert, trap Tab focus, handle
+    Escape dismissal, and return focus to the invoking figure button on close
+    (so redundant role="dialog" or aria-modal attributes are intentionally omitted).
+  - Enabled strictly on fine-detail inspection figures (CASE-03 native Win32 UI
+    screenshots, CASE-08 signal-processing media frames, and CASE-09 architectural
+    audit plates)—leaving large-type 3D Studio box banners static.
+-->
+<dialog
+  #imageLightboxDialog
+  class="mpr-lightbox-dialog"
+  closedby="any"
+  aria-labelledby="mpr-lightbox-heading"
+  (close)="onLightboxNativeClose()"
+  (pointerdown)="onLightboxPointerDown($event)"
+  (pointerup)="onLightboxPointerUp($event)"
+>
+  @if (activeLightboxFigure(); as lbFig) {
+    <div class="mpr-lightbox-inner">
+      <div class="mpr-lightbox-header">
+        <div class="mpr-lightbox-title-wrap">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+            <span class="domain-badge">{{ lbFig.badge }}</span>
+            @if (expandableCaseFigures().length > 1 && lightboxOpenIndex() !== null) {
+              <span class="mono text-muted" style="font-size: 0.78rem;" aria-live="polite">
+                Plate {{ (lightboxOpenIndex() ?? 0) + 1 }} of {{ expandableCaseFigures().length }} (Use ← / → keys to compare)
+              </span>
+            }
+          </div>
+          <h2 id="mpr-lightbox-heading" class="mpr-lightbox-heading">{{ lbFig.title }}</h2>
+        </div>
+
+        <form method="dialog" class="mpr-lightbox-close-form">
+          <button
+            type="submit"
+            class="btn btn-secondary mpr-lightbox-close-btn"
+            autofocus
+            aria-label="Close full-resolution image viewer"
+          >
+            <i class="ph-bold ph-x" aria-hidden="true"></i>
+            <span>Close (Esc)</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="mpr-lightbox-stage">
+        <img
+          class="mpr-lightbox-img"
+          [src]="lbFig.imageUrl"
+          [alt]="lbFig.imageAlt"
+          decoding="async"
+        />
+      </div>
+
+      <div class="mpr-lightbox-footer">
+        <p class="mpr-lightbox-caption">{{ lbFig.caption }}</p>
+
+        @if (expandableCaseFigures().length > 1) {
+          <div class="mpr-lightbox-nav" role="group" aria-label="Compare sibling figures">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              (click)="stepLightbox(-1)"
+            >
+              <i class="ph-bold ph-arrow-left" aria-hidden="true"></i>
+              <span>Previous</span>
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              (click)="stepLightbox(1)"
+            >
+              <span>Next</span>
+              <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</dialog>

@@ -102,9 +102,9 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
           'Wraps SPA route updates in document.startViewTransition() (disabled automatically under prefers-reduced-motion: reduce), bypasses both header and left rail via Skip-to-Main-Content (#main-content), and focuses <h1 tabindex="-1"> so JAWS, NVDA, and VoiceOver announce new views immediately.'
       },
       {
-        title: 'Zero-FOUC Theme Engine & Windows Forced-Colors Support',
+        title: 'Zero-FOUC Theme Engine, Top-Layer <dialog> Lightbox & Forced-Colors Support',
         detail:
-          'Synchronizes OS prefers-color-scheme, manual localStorage overrides, CSS light-dark(), and @media (forced-colors: active) System Color tokens (CanvasText, ButtonText, Highlight) with >= 7:1 primary text contrast.'
+          'Uses native HTML5 <dialog closedby="any"> + showModal() (with CSS ::backdrop overscroll-behavior: contain and Safari pointer-bounds light-dismiss) for full-resolution case-study plate inspection, alongside OS prefers-color-scheme, CSS light-dark(), and @media (forced-colors: active) System Color tokens.'
       }
     ]
   },

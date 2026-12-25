@@ -247,7 +247,8 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
           'Native Windows Dark Mode screenshot of RaggieSoft StoreTrainer 2.0 showing game and trainer library pane, launch sequence and save-game backup controls, and pinned shortcut cheat sheet',
         caption:
           'Native Windows desktop interface honoring OS Dark Mode, explicit keyboard mnemonics and function-key accelerators (F1, F5, Ctrl+M), and offline archive unpacking.',
-        fitContain: true
+        fitContain: true,
+        expandable: true
       },
       {
         badge: '1998 Compact Mode • Light Theme',
@@ -257,7 +258,8 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
           'Native Windows Light Mode screenshot of RaggieSoft StoreTrainer 2.0 in Classic 1998 Single-Window Compact Mode with crisp Per-Monitor V2 DPI scaling',
         caption:
           'Pressing Ctrl+M switches instantaneously between the modern multi-pane organizer and a distraction-free single-column layout honoring native Windows system colors.',
-        fitContain: true
+        fitContain: true,
+        expandable: true
       },
       {
         badge: 'Sandboxed RaggieScript (.rssc) VM',
@@ -267,7 +269,8 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
           'Screenshot of the StoreScript Save-Game Patcher modal executing a sandboxed RaggieScript (.rssc) module with automatic backup and passing 0 ms self-test log',
         caption:
           'Embeds the capability-sandboxed RaggieScript (.rssc) VM directly inside a native desktop utility—running static safety checks and unit self-tests before touching user files.',
-        fitContain: true
+        fitContain: true,
+        expandable: true
       }
     ]
   },
@@ -779,7 +782,8 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
         imageAlt:
           '1200x630 Layout A Story Cinema™ Feature poster for From Blueprints to the Stars: U.S.S. Ad Astra showing the X-2 orbital shuttle with its glowing cyan bow ring, top badges without hardcoded scene counts, and bottom-right vector band mark',
         caption:
-          'Synthesized deterministically in Python/Pillow at 0 AI tokens—omitting hardcoded scene counts so cards remain valid as Story Cinema™ transitions from keyframe motion to full AI video.'
+          'Synthesized deterministically in Python/Pillow at 0 AI tokens—omitting hardcoded scene counts so cards remain valid as Story Cinema™ transitions from keyframe motion to full AI video.',
+        expandable: true
       },
       {
         badge: '0-Token NTSC YCbCr Pipeline',
@@ -788,7 +792,8 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
         imageAlt:
           '1987 VHS emulated frame from Electric Color showing NTSC chroma bleed, scanlines, top-left VCR PLAY arrow OSD, lower-third cable music-television chyron, and confiscated-glasses wardrobe',
         caption:
-          'Derived from clean 16:9 plates via YCbCr chroma subsampling, helical-scan head-switching noise, and automated 3-phase PLAY ▶ / chyron dissolves (0:00 -> 0:04 -> 0:11) at 0 AI credits.'
+          'Derived from clean 16:9 plates via YCbCr chroma subsampling, helical-scan head-switching noise, and automated 3-phase PLAY ▶ / chyron dissolves (0:00 -> 0:04 -> 0:11) at 0 AI credits.',
+        expandable: true
       },
       {
         badge: '0-Token Kodak Gold 400 CLI',
@@ -797,7 +802,8 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
         imageAlt:
           '1991 Kodak Gold 400 35mm emulated frame from Brother’s Keeper showing twin cousins carrying an analog synthesizer up out of the 36-inch basement staircase doorway into Aunt Martha’s honey-oak kitchen while Ryan watches from his manual wheelchair',
         caption:
-          'Clean digital cinema plate anchored to our locked farmhouse floorplan sheet and developed locally into a 1990s 35mm print with organic silver-halide grain and warm halation.'
+          'Clean digital cinema plate anchored to our locked farmhouse floorplan sheet and developed locally into a 1990s 35mm print with organic silver-halide grain and warm halation.',
+        expandable: true
       }
     ]
   },
@@ -928,7 +934,8 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
         imageAlt:
           'Rejected 16:9 architectural render of the carpeted public lobby showing a gold-plated passenger elevator door on the front face of the concrete hoistway core AND a heavy steel vertical bi-parting freight elevator door with pull-strap and wooden dolly cut directly into the 90-degree right side wall of that exact same elevator shaft',
         caption:
-          'Prompted for "a freight elevator to work alongside the passenger elevator," the model placed the gold passenger doors on the front face of the concrete cube and bolted the industrial freight doors + platform dolly onto the 90-degree right wall of the exact same hoistway shaft right on the public lobby carpet—a physical impossibility caught immediately during human visual review.'
+          'Prompted for "a freight elevator to work alongside the passenger elevator," the model placed the gold passenger doors on the front face of the concrete cube and bolted the industrial freight doors + platform dolly onto the 90-degree right wall of the exact same hoistway shaft right on the public lobby carpet—a physical impossibility caught immediately during human visual review.',
+        expandable: true
       },
       {
         badge: '2 • Human Review Fix (Public Zone)',
@@ -937,7 +944,8 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
         imageAlt:
           'Corrected 16:9 architectural render of the carpeted public ground-floor lobby showing a single gold-plated passenger elevator next to the escalators while the right-hand corridor now terminates cleanly at closed grey steel SERVICE ONLY double doors',
         caption:
-          'During mandatory read_file human verification, I rejected the shared-core shortcut, instructed the agent to delete the freight door from the public lobby core, and established an explicit SERVICE ONLY double-door boundary down the right corridor.'
+          'During mandatory read_file human verification, I rejected the shared-core shortcut, instructed the agent to delete the freight door from the public lobby core, and established an explicit SERVICE ONLY double-door boundary down the right corridor.',
+        expandable: true
       },
       {
         badge: '3 • Separated Back-of-House Zone',
@@ -946,7 +954,8 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
         imageAlt:
           'Corrected 16:9 architectural render of a dedicated concrete-slab shipping and receiving loading dock behind the service doors featuring overhead roll-up truck doors, shrink-wrapped pallets, a mechanical platform scale, and its own vertical bi-parting freight elevator',
         caption:
-          'Placed the vertical bi-parting freight elevator inside its own concrete-slab shipping and receiving loading dock with roll-up truck bays and pallet staging—enforcing real-world physical and operational separation of concerns.'
+          'Placed the vertical bi-parting freight elevator inside its own concrete-slab shipping and receiving loading dock with roll-up truck bays and pallet staging—enforcing real-world physical and operational separation of concerns.',
+        expandable: true
       }
     ]
   }

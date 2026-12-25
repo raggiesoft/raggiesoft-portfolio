@@ -1874,12 +1874,198 @@
 
   /* Preserves full window borders & typography on native desktop UI screenshots
      and 1200x630 Studio product banners without edge cropping. */
-  .case-study-figure-frame.is-contain {
+  .case-study-figure-frame.is-contain,
+  .case-study-figure-zoom-btn.is-contain {
     background-color: #070b14;
   }
 
-  .case-study-figure-frame.is-contain img {
+  .case-study-figure-frame.is-contain img,
+  .case-study-figure-zoom-btn.is-contain img {
     object-fit: contain;
+  }
+
+  /*
+   * Interactive Expandable Figure Trigger (`<button class="case-study-figure-zoom-btn">`):
+   * Applied ONLY when `fig.expandable === true` (fine-detail architectural audit
+   * plates, native Win32 desktop UI screenshots, and signal-processing frames).
+   */
+  .case-study-figure-zoom-btn {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border-radius: var(--radius-sm);
+    overflow: clip;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface-elevated);
+    cursor: zoom-in;
+    text-align: start;
+    transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .case-study-figure-zoom-btn img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .case-study-figure-zoom-btn:hover,
+  .case-study-figure-zoom-btn:focus-visible {
+    border-color: var(--accent-primary);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.18);
+  }
+
+  .case-study-figure-zoom-pill {
+    position: absolute;
+    inset-block-end: 0.55rem;
+    inset-inline-end: 0.55rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.6rem;
+    border-radius: var(--radius-sm);
+    background-color: rgb(9 13 22 / 0.86);
+    color: #f8fafc;
+    border: 1px solid rgb(148 163 184 / 0.45);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .case-study-figure-zoom-btn:hover .case-study-figure-zoom-pill,
+  .case-study-figure-zoom-btn:focus-visible .case-study-figure-zoom-pill {
+    background-color: var(--accent-primary);
+    color: var(--bg-surface);
+    border-color: transparent;
+  }
+
+  /*
+   * Native HTML5 Top-Layer Inspection Lightbox (`<dialog class="mpr-lightbox-dialog">`):
+   * - Scopes `display: flex` strictly to `.mpr-lightbox-dialog[open]` so closed
+   *   `<dialog>` stays hidden by user-agent styles.
+   * - Uses `overscroll-behavior: contain` on `:modal` and `overflow: hidden;
+   *   overscroll-behavior: contain` on `::backdrop` (per W3C & modern-web-guidance)
+   *   so background scrolling is contained without mutating `<html>`/`<body>`
+   *   overflow or shifting sticky layout rails!
+   */
+  .mpr-lightbox-dialog {
+    margin: auto;
+    padding: 0;
+    inline-size: min(94vw, 86rem);
+    max-inline-size: 94vw;
+    max-block-size: 92dvh;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.65);
+  }
+
+  .mpr-lightbox-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mpr-lightbox-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  .mpr-lightbox-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgb(5 8 20 / 0.85);
+    backdrop-filter: blur(4px);
+  }
+
+  .mpr-lightbox-inner {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+    max-block-size: 92dvh;
+  }
+
+  .mpr-lightbox-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding: 1rem 1.25rem;
+    border-block-end: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+  }
+
+  .mpr-lightbox-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-inline-size: 0;
+    flex: 1 1 18rem;
+  }
+
+  .mpr-lightbox-heading {
+    font-size: clamp(1rem, 1.1vw + 0.75rem, 1.25rem);
+    line-height: 1.3;
+  }
+
+  .mpr-lightbox-close-form {
+    flex: 0 0 auto;
+  }
+
+  .mpr-lightbox-close-btn {
+    padding: 0.45rem 0.85rem;
+    min-block-size: 2.5rem;
+    font-size: 0.85rem;
+  }
+
+  .mpr-lightbox-stage {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #050814;
+    padding: 0.65rem;
+    overflow: auto;
+  }
+
+  .mpr-lightbox-img {
+    max-inline-size: 100%;
+    max-block-size: 64dvh;
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+  }
+
+  .mpr-lightbox-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    padding: 0.9rem 1.25rem;
+    border-block-start: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+  }
+
+  .mpr-lightbox-caption {
+    flex: 1 1 24rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .mpr-lightbox-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 0 0 auto;
   }
 
   /* 1200x630 Workstation Banner Frame inside `/raggiesoft-studio` 4x2 Roadmap Cards */
@@ -2102,7 +2288,9 @@
     .btn,
     .lens-btn,
     .theme-btn,
-    .mobile-menu-toggle {
+    .mobile-menu-toggle,
+    .case-study-figure-zoom-btn,
+    .mpr-lightbox-dialog {
       border: 1px solid ButtonText;
     }
 

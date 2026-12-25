@@ -60,6 +60,7 @@ import {
   BUILD_TEAM_PROFILES,
   BuildTeamMember,
   CaseStudyLiveEmbedDemo,
+  CaseStudyVisualFigure,
   DEVOPS_CONSTRUCTS,
   EDUCATION_CREDENTIALS,
   EXECUTIVE_PROFILE,
@@ -158,6 +159,21 @@ export class AppComponent implements OnInit {
    */
   @ViewChild('interiorSidebarEl')
   private interiorSidebarRef?: ElementRef<HTMLElement>;
+
+  /**
+   * Reference to the native HTML5 `<dialog #imageLightboxDialog>` element so we
+   * invoke `.showModal()` for top-layer promotion, native `inert` background
+   * focus containment, `Esc` dismissal, and invoker focus restoration.
+   */
+  @ViewChild('imageLightboxDialog')
+  private imageLightboxDialogRef?: ElementRef<HTMLDialogElement>;
+
+  /**
+   * Tracks whether a `pointerdown` started outside `<dialog>`'s bounding box
+   * on browsers (such as Safari) that do not yet implement `closedby="any"`,
+   * ensuring text-selection drags that release over `::backdrop` never close it!
+   */
+  private lightboxPressedOutside = false;
 
   /*
    * ---------------------------------------------------------------------------
@@ -322,6 +338,31 @@ export class AppComponent implements OnInit {
   protected readonly embedAutoHeightPx = signal<number | null>(null);
   protected readonly selectedEmbedSnippetMode = signal<'mode1' | 'mode2'>('mode1');
   protected readonly embedSnippetCopied = signal<boolean>(false);
+
+  /**
+   * Reactive Signals powering the native HTML5 `<dialog>` full-resolution
+   * inspection lightbox (strictly for `fig.expandable === true` figures such
+   * as CASE-09's architectural audit plates, CASE-03's Win32 UI screenshots,
+   * and CASE-08's signal-processing frames):
+   */
+  protected readonly lightboxOpenIndex = signal<number | null>(null);
+
+  protected readonly expandableCaseFigures = computed<readonly CaseStudyVisualFigure[]>(() => {
+    const study = this.activeCaseStudy();
+    if (!study?.visualFigures) {
+      return [];
+    }
+    return study.visualFigures.filter((f) => f.expandable === true);
+  });
+
+  protected readonly activeLightboxFigure = computed<CaseStudyVisualFigure | null>(() => {
+    const idx = this.lightboxOpenIndex();
+    const list = this.expandableCaseFigures();
+    if (idx === null || idx < 0 || idx >= list.length) {
+      return null;
+    }
+    return list[idx];
+  });
 
   protected readonly activeEmbedDemo = computed<CaseStudyLiveEmbedDemo | null>(() => {
     const study = this.activeCaseStudy();
@@ -852,9 +893,10 @@ export class AppComponent implements OnInit {
    */
   private syncRouteFromPathname(rawPathname: string): void {
     const cleanPath = (rawPathname || '/').replace(/\/+$/, '') || '/';
-    // Reset live embed height & copy feedback whenever navigating to a new route
+    // Reset live embed height, copy feedback & any open lightbox on route change
     this.embedAutoHeightPx.set(null);
     this.embedSnippetCopied.set(false);
+    this.closeLightboxIfOpen();
 
     // 0. Dedicated RaggieSoft Studio Architectural Explainer (`/raggiesoft-studio`)
     if (cleanPath === '/raggiesoft-studio') {
@@ -1023,10 +1065,136 @@ export class AppComponent implements OnInit {
 
   @HostListener('document:keydown.escape')
   protected onEscapeKey(): void {
+    // Note: When `<dialog>` is open as a modal (`showModal()`), the browser
+    // handles `Escape` natively for `<dialog>`—we only close the mobile menu
+    // if the lightbox is NOT currently open.
+    if (this.imageLightboxDialogRef?.nativeElement.open) {
+      return;
+    }
     if (this.mobileMenuOpen()) {
       this.mobileMenuOpen.set(false);
       this.mobileMenuToggleRef?.nativeElement.focus();
     }
+  }
+
+  /**
+   * Allows `ArrowLeft` and `ArrowRight` keyboard comparison stepping between
+   * Before/After plates (such as CASE-09's identical-angle elevator figures!)
+   * whenever the native `<dialog>` inspection lightbox is open.
+   */
+  @HostListener('document:keydown', ['$event'])
+  protected onDocumentKeydown(event: KeyboardEvent): void {
+    const dlg = this.imageLightboxDialogRef?.nativeElement;
+    if (!dlg || !dlg.open || this.expandableCaseFigures().length <= 1) {
+      return;
+    }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      this.stepLightbox(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      this.stepLightbox(1);
+    }
+  }
+
+  /*
+   * ===========================================================================
+   * NATIVE HTML5 `<dialog>` FULL-RESOLUTION IMAGE INSPECTION LIGHTBOX
+   * ===========================================================================
+   */
+
+  /**
+   * Opens the native `<dialog>` modal via `.showModal()` for an expandable
+   * `CaseStudyVisualFigure`. The browser automatically marks the background
+   * document `inert`, traps `Tab` focus inside `<dialog>`, handles `Esc`, and
+   * restores focus to the invoking `<button>` when closed!
+   */
+  protected openFigureLightbox(fig: CaseStudyVisualFigure): void {
+    if (!fig.expandable) {
+      return;
+    }
+    const list = this.expandableCaseFigures();
+    const idx = list.findIndex((item) => item.imageUrl === fig.imageUrl);
+    if (idx === -1) {
+      return;
+    }
+    this.lightboxOpenIndex.set(idx);
+
+    const dlg = this.imageLightboxDialogRef?.nativeElement;
+    if (dlg && !dlg.open) {
+      dlg.showModal();
+    }
+  }
+
+  /**
+   * Cycles backward (`-1`) or forward (`+1`) through the current case study's
+   * expandable figures inside the open `<dialog>` lightbox.
+   */
+  protected stepLightbox(delta: -1 | 1): void {
+    const list = this.expandableCaseFigures();
+    const current = this.lightboxOpenIndex();
+    if (current === null || list.length <= 1) {
+      return;
+    }
+    const nextIdx = (current + delta + list.length) % list.length;
+    this.lightboxOpenIndex.set(nextIdx);
+  }
+
+  /**
+   * Cleans up `returnValue` and resets `lightboxOpenIndex` whenever `<dialog>`
+   * closes (via `<form method="dialog">`, `Esc`, mobile back gesture, or
+   * `closedby="any"` backdrop light-dismiss).
+   */
+  protected onLightboxNativeClose(): void {
+    const dlg = this.imageLightboxDialogRef?.nativeElement;
+    if (dlg) {
+      dlg.returnValue = '';
+    }
+    this.lightboxOpenIndex.set(null);
+    this.lightboxPressedOutside = false;
+  }
+
+  private closeLightboxIfOpen(): void {
+    const dlg = this.imageLightboxDialogRef?.nativeElement;
+    if (dlg?.open) {
+      dlg.close();
+    }
+    this.lightboxOpenIndex.set(null);
+  }
+
+  /**
+   * Progressive-Enhancement Light-Dismiss Fallback for Safari (`!('closedBy' in HTMLDialogElement.prototype)`):
+   * Checks whether BOTH `pointerdown` and `pointerup` occurred outside `<dialog>`'s
+   * bounding box so clicking `::backdrop` closes the modal cleanly everywhere
+   * without misfiring if a user drags a text selection out onto the backdrop!
+   */
+  private isPointerOutsideDialog(event: PointerEvent, dlg: HTMLDialogElement): boolean {
+    const rect = dlg.getBoundingClientRect();
+    return (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    );
+  }
+
+  protected onLightboxPointerDown(event: PointerEvent): void {
+    const dlg = this.imageLightboxDialogRef?.nativeElement;
+    if (!dlg || 'closedBy' in HTMLDialogElement.prototype) {
+      return;
+    }
+    this.lightboxPressedOutside = this.isPointerOutsideDialog(event, dlg);
+  }
+
+  protected onLightboxPointerUp(event: PointerEvent): void {
+    const dlg = this.imageLightboxDialogRef?.nativeElement;
+    if (!dlg || 'closedBy' in HTMLDialogElement.prototype) {
+      return;
+    }
+    if (this.lightboxPressedOutside && this.isPointerOutsideDialog(event, dlg)) {
+      dlg.close();
+    }
+    this.lightboxPressedOutside = false;
   }
 
   protected selectLens(lens: RoleLens): void {

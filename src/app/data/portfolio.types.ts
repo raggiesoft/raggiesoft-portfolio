@@ -207,6 +207,13 @@ export interface CaseStudyVisualFigure {
   readonly caption: string;
   /** When `true`, renders with `object-fit: contain` so desktop UI windows and 1200x630 banners are never edge-cropped. */
   readonly fitContain?: boolean;
+  /**
+   * When `true`, wraps the figure preview in an accessible `<button>` that opens
+   * the native HTML5 `<dialog>` full-resolution inspection lightbox (used strictly
+   * on high-detail architectural audit plates, native desktop UI screenshots, and
+   * signal-processing media frames—never on large-type 3D box marketing banners).
+   */
+  readonly expandable?: boolean;
 }
 
 /**
