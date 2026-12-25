@@ -923,12 +923,12 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     visualFigures: [
       {
         badge: '1 • Rejected AI Shortcut (Before)',
-        title: 'Two Doors on One Core — Industrial Freight Entrance Bolted Onto the Carpeted Public Lobby',
-        imageUrl: 'https://assets.raggiesoft.com/portfolio/images/case-studies/case-09-rejected-lobby-freight-door.jpg',
+        title: 'Two Doors on One Shaft — Gold Passenger Door & Industrial Freight Door Colliding in the Same Concrete Core',
+        imageUrl: 'https://assets.raggiesoft.com/portfolio/images/case-studies/case-09-rejected-dual-door-elevator-shaft.jpg',
         imageAlt:
-          'Rejected 16:9 architectural render where the AI cut a heavy olive-steel vertical bi-parting industrial freight elevator door and wooden platform dolly directly into the side wall of the red-carpeted public gift-shop lobby shaft next to open-air breeze blocks and a walnut bookcase',
+          'Rejected 16:9 architectural render of the carpeted public lobby showing a gold-plated passenger elevator door on the front face of the concrete hoistway core AND a heavy steel vertical bi-parting freight elevator door with pull-strap and wooden dolly cut directly into the 90-degree right side wall of that exact same elevator shaft',
         caption:
-          'Prompted for "a freight elevator to work alongside the passenger elevator," the model satisfied both nouns literally by cutting a heavy industrial freight door and platform dolly directly onto the crimson public lobby carpet around the corner of the passenger cab—mirroring how unsupervised coding agents wire admin endpoints onto public client views.'
+          'Prompted for "a freight elevator to work alongside the passenger elevator," the model placed the gold passenger doors on the front face of the concrete cube and bolted the industrial freight doors + platform dolly onto the 90-degree right wall of the exact same hoistway shaft right on the public lobby carpet—a physical impossibility caught immediately during human visual review.'
       },
       {
         badge: '2 • Human Review Fix (Public Zone)',
