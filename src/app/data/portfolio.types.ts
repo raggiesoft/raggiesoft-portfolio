@@ -13,7 +13,7 @@
  *      - The all-in-one homepage dossier (`/`) for rapid recruiter `Cmd+F` scanning.
  *      - Five section landing pages (`/web-apps`, `/case-studies`, `/build-team`,
  *        `/experience`, `/education`).
- *      - All 37 individual deep-dive specification pages (`/web-apps/:slug`,
+ *      - All 44 individual deep-dive specification pages (`/web-apps/:slug`,
  *        `/case-studies/:slug`, `/build-team/:slug`, `/experience/:slug`, and
  *        `/education/:slug`).
  *
@@ -51,7 +51,7 @@ export type RoleLens =
  * - `'dossier'`               -> `/` (Complete scannable `Cmd+F` home dossier)
  * - `'web-apps-overview'`     -> `/web-apps` (21 Web Properties landing hub)
  * - `'web-app-detail'`        -> `/web-apps/:slug` (Individual web property deep dive)
- * - `'case-studies-overview'` -> `/case-studies` (8 Case Studies landing hub)
+ * - `'case-studies-overview'` -> `/case-studies` (9 Case Studies landing hub)
  * - `'case-study-detail'`     -> `/case-studies/:slug` (Individual case study deep dive)
  * - `'build-team-overview'`   -> `/build-team` (7 CI/CD & Server modules landing hub)
  * - `'build-team-member'`     -> `/build-team/:slug` (Individual CI/CD module deep dive)
@@ -205,6 +205,8 @@ export interface CaseStudyVisualFigure {
   readonly imageUrl: string;
   readonly imageAlt: string;
   readonly caption: string;
+  /** When `true`, renders with `object-fit: contain` so desktop UI windows and 1200x630 banners are never edge-cropped. */
+  readonly fitContain?: boolean;
 }
 
 /**
@@ -228,7 +230,7 @@ export interface CaseStudyLiveEmbedDemo {
 }
 
 /**
- * Blueprint for the 8 Engineering, Applied GenAI, Desktop & Section 508 Web Case Studies.
+ * Blueprint for the 9 Engineering, Applied GenAI, Desktop & Section 508 Web Case Studies.
  * Powers both the summary cards on `/` & `/case-studies` AND the full deep-dive
  * specification page at `/case-studies/:id`.
  */
@@ -254,6 +256,8 @@ export interface ArchitecturalCaseStudy {
   readonly verificationAndTradeoffs: readonly string[];
   readonly liveEmbedDemos?: readonly CaseStudyLiveEmbedDemo[];
   readonly deepDiveSections?: readonly CaseStudyDeepDiveSection[];
+  readonly visualFiguresEyebrow?: string;
+  readonly visualFiguresHeading?: string;
   readonly visualFigures?: readonly CaseStudyVisualFigure[];
 }
 
@@ -346,7 +350,7 @@ export interface BuildTeamMember {
 
 /**
  * Pre-rendered static route record consumed by `scripts/postbuild-routes.mjs`
- * to emit `<routePath>/index.html` and `sitemap.xml` across all 42 sub-routes.
+ * to emit `<routePath>/index.html` and `sitemap.xml` across all 50 sub-routes.
  */
 export interface StaticRouteMeta {
   readonly routePath: string;
@@ -354,4 +358,42 @@ export interface StaticRouteMeta {
   readonly description: string;
   readonly image: string;
   readonly imageAlt: string;
+}
+
+/**
+ * In-page `#anchor` jump link displayed under "On This Page" inside the
+ * flush-left interior `<aside>` sidebar (and mobile hamburger drawer).
+ */
+export interface InteriorSidebarAnchor {
+  readonly id: string;
+  readonly label: string;
+  readonly icon: string;
+}
+
+/**
+ * Sibling or hub navigation link rendered inside the flush-left interior
+ * `<aside>` sidebar so visitors can jump directly between any of the 9 case
+ * studies, 21 web apps, 7 CI/CD modules, 4 career roles, or 3 credentials
+ * without scrolling back to the top of the page.
+ */
+export interface InteriorSidebarItem {
+  readonly href: string;
+  readonly label: string;
+  readonly icon: string;
+  readonly badge?: string;
+  readonly isActive: boolean;
+}
+
+/**
+ * Strongly typed view-model computed dynamically from `activeView()` and
+ * `activeItemSlug()` in `app.component.ts` to populate the flush-left
+ * interior sidebar across all 50 interior routes.
+ */
+export interface InteriorSidebarConfig {
+  readonly tocHeading: string;
+  readonly anchors: readonly InteriorSidebarAnchor[];
+  readonly siblingHeading: string;
+  readonly siblingAriaLabel: string;
+  readonly siblingIcon: string;
+  readonly siblings: readonly InteriorSidebarItem[];
 }

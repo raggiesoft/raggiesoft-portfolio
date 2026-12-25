@@ -9,16 +9,18 @@
  *
  * 1. What is this file, and what views does it power?
  *    `case-studies.data.ts` holds `ARCHITECTURAL_CASE_STUDIES` (`CASE-01`
- *    through `CASE-08`)—concrete problem-to-solution engineering studies across
+ *    through `CASE-09`)—concrete problem-to-solution engineering studies across
  *    municipal operations, public higher-education LMS migration, native desktop
  *    suites, accessible HTML5 `<canvas>` interfaces, zero-database infrastructure,
  *    Win32 C++20 compiler tooling, Collector DVD-ROM / `msi.dll` Install-on-Demand
- *    dogfooding, and `Story Cinema™` Applied Generative AI & zero-token Python
- *    visual media engineering.
+ *    dogfooding, `Story Cinema™` Applied Generative AI & zero-token Python visual
+ *    media engineering, and Multimodal Agentic Software Engineering (connecting
+ *    lived cerebral palsy & autistic situational mutism ergonomics to modular
+ *    `SKILL.md`/`llms.txt` specs and deterministic pre-push Section 508/CI gates).
  *
  *    This dataset drives:
  *      - **Home Dossier (`/`)**: Summary cards for quick recruiter scanning.
- *      - **Section Landing Page (`/case-studies`)**: Dedicated 8-study overview
+ *      - **Section Landing Page (`/case-studies`)**: Dedicated 9-study overview
  *        with Role-Lens filtering.
  *      - **Individual Deep-Dive Pages (`/case-studies/:id`)**: Full step-by-step
  *        implementation breakdowns, verification strategies, and architectural
@@ -29,7 +31,7 @@
 import type { ArchitecturalCaseStudy } from './portfolio.types.ts';
 
 /**
- * Eight deep-dive Engineering, Applied GenAI, Desktop & Section 508 Web Case Studies.
+ * Nine deep-dive Engineering, Applied GenAI, Desktop & Section 508 Web Case Studies.
  */
 export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
   {
@@ -116,6 +118,9 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     ogTitle: 'CASE-02: ODU Online PLE & Canvas Section 508 Web',
     ogDescription:
       'Higher-ed web accessibility case study at Old Dominion University: source HTML5/CSS refactoring, Canvas LMS templates, JAWS/NVDA, and C#/.NET QA tools.',
+    ogImageUrl: 'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-accessibility-studio.jpg',
+    ogImageAlt:
+      'RaggieSoft Accessibility Studio workstation evolved from the Old Dominion University PLE batch QA scanner — featuring source HTML5/ARIA auditing, Monaco diffs, and SARIF 2.1.0',
     vitalStats: [
       { label: 'Case Identifier', value: 'CASE-02 • Higher-Ed LMS Accessibility' },
       { label: 'Institution', value: 'Old Dominion University (ODU Online)' },
@@ -147,6 +152,30 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     verificationAndTradeoffs: [
       'Canvas LMS strips <script> tags and external stylesheets inside course pages for student security, so every reusable template had to achieve responsive reflow (up to 400% zoom) and >= 4.5:1 contrast using strictly Canvas-safe semantic HTML5 and scoped styles.',
       'Pairing automated rule checks with real JAWS and NVDA listening passes ensured course pages were genuinely pleasant to navigate by heading and table shortcuts—not merely passing a linter score.'
+    ],
+    visualFiguresEyebrow: 'Engineering Lineage • From University .NET 5 Batch Utility to Commercial Workstation',
+    visualFiguresHeading: 'Source-Level Web & LMS Accessibility Architecture Evolved from ODU Online',
+    visualFigures: [
+      {
+        badge: '.NET 11 + Monaco IDE & SARIF CLI',
+        title: 'RaggieSoft Accessibility Studio (Direct Evolution of the ODU PLE Scanner)',
+        imageUrl: 'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-accessibility-studio.jpg',
+        imageAlt:
+          'RaggieSoft Accessibility Studio product banner highlighting source-level HTML5, WAI-ARIA, CSS, and WebVTT auditing, Monaco side-by-side refactoring diffs, Forced-Colors inspector, and SARIF 2.1.0 export',
+        caption:
+          'Expands the self-initiated C# / .NET 5 course scanner built at ODU Online into a full offline source-code WCAG 2.2 AA & Section 508 workstation IDE and CI gatekeeper.',
+        fitContain: true
+      },
+      {
+        badge: '< 50 KB WCAG 2.2 AA LMS Compiler',
+        title: 'RaggieSoft Training Studio (Zero-Bloat Accessible LMS Courseware)',
+        imageUrl: 'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-training-studio.jpg',
+        imageAlt:
+          'RaggieSoft Training Studio product banner highlighting plain-text Markdown slides, synchronized audio/WebVTT captions, < 50 KB zero-dependency player, and bundled VPAT 2.5',
+        caption:
+          'Applies lessons from university distance-learning modules to compile lightweight, semantic HTML5 and WebVTT-captioned LMS packages directly from plain-text Markdown.',
+        fitContain: true
+      }
     ]
   },
   {
@@ -206,6 +235,40 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     verificationAndTradeoffs: [
       'Choosing OS-kernel Named Pipes over a local HTTP localhost server eliminated Windows Defender Firewall prompts and port-collision bugs on multi-user workstations.',
       'Consuming the exact same static CDN JSON manifests (toc.json, catalog.json, /api/v1/*.json) as the web PWAs guarantees 100% content parity across Windows, Mac, iPhone, iPad, and the web with zero backend API servers to maintain.'
+    ],
+    visualFiguresEyebrow: 'Native Windows Desktop UI • System Dark/Light Themes, Keyboard Accelerators & Sandboxed RaggieScript VM',
+    visualFiguresHeading: 'Production Native Win32 Desktop Interface & Embedded Bytecode Sandbox',
+    visualFigures: [
+      {
+        badge: 'Native Win32 Dark Theme',
+        title: 'RaggieSoft StoreTrainer 2.0 — Full Library & Keyboard Accelerators (F5 / Ctrl+M)',
+        imageUrl: 'https://assets.raggiesoft.com/storetrainer/screenshots/storetrainer-v2-library-dark.png',
+        imageAlt:
+          'Native Windows Dark Mode screenshot of RaggieSoft StoreTrainer 2.0 showing game and trainer library pane, launch sequence and save-game backup controls, and pinned shortcut cheat sheet',
+        caption:
+          'Native Windows desktop interface honoring OS Dark Mode, explicit keyboard mnemonics and function-key accelerators (F1, F5, Ctrl+M), and offline archive unpacking.',
+        fitContain: true
+      },
+      {
+        badge: '1998 Compact Mode • Light Theme',
+        title: 'Single-Window Classic Compact Layout & High-DPI System Light Mode',
+        imageUrl: 'https://assets.raggiesoft.com/storetrainer/screenshots/storetrainer-v2-compact-1998.png',
+        imageAlt:
+          'Native Windows Light Mode screenshot of RaggieSoft StoreTrainer 2.0 in Classic 1998 Single-Window Compact Mode with crisp Per-Monitor V2 DPI scaling',
+        caption:
+          'Pressing Ctrl+M switches instantaneously between the modern multi-pane organizer and a distraction-free single-column layout honoring native Windows system colors.',
+        fitContain: true
+      },
+      {
+        badge: 'Sandboxed RaggieScript (.rssc) VM',
+        title: 'Embedded StoreScript Save-Game Patcher & Deterministic Self-Test Runner',
+        imageUrl: 'https://assets.raggiesoft.com/storetrainer/screenshots/storetrainer-v2-storescript.png',
+        imageAlt:
+          'Screenshot of the StoreScript Save-Game Patcher modal executing a sandboxed RaggieScript (.rssc) module with automatic backup and passing 0 ms self-test log',
+        caption:
+          'Embeds the capability-sandboxed RaggieScript (.rssc) VM directly inside a native desktop utility—running static safety checks and unit self-tests before touching user files.',
+        fitContain: true
+      }
     ]
   },
   {
@@ -234,6 +297,9 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     ogTitle: 'CASE-04: Dual-Layer HTML5 Canvas Accessibility',
     ogDescription:
       'How lore.raggiesoft.com pairs a 60fps 2D HTML5 Canvas force graph with a synchronized React 19 WAI-ARIA DOM tree for JAWS, NVDA, and VoiceOver parity.',
+    ogImageUrl: 'https://assets.raggiesoft.com/raggiesoft-lore/images/og/default-og.jpg',
+    ogImageAlt:
+      'RaggieSoft Lore Archive Semantic Knowledge Graph visualization showing interconnected constellation nodes and directional relationship edges',
     vitalStats: [
       { label: 'Case Identifier', value: 'CASE-04 • Accessible Data Visualization' },
       { label: 'Live Deployment', value: 'lore.raggiesoft.com (Next.js 16 + React 19)' },
@@ -347,6 +413,9 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     ogTitle: 'CASE-06: RaggieSoft Studio — C++20 Delivery & VPAT 2.5',
     ogDescription:
       'Native Win32 C++20 RaggieSoft Delivery Studio, Two-Stage Web/DVD Setup, MPL-2.0 Prism & Capsule, RaggieScript, and automated HTML5 VPAT 2.5.',
+    ogImageUrl: 'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-delivery-studio.jpg',
+    ogImageAlt:
+      'RaggieSoft Delivery Studio — Zero-dependency static /MT Win32 C++20 MSI, Two-Stage Web EXE, Collector DVD Hub, and automated VPAT 2.5 workstation',
     vitalStats: [
       { label: 'Case Identifier', value: 'CASE-06 • RaggieSoft Studio Platform' },
       { label: 'Suite Portals', value: 'raggiesoftstudio.com • raggiesoft.dev' },
@@ -378,6 +447,40 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
     verificationAndTradeoffs: [
       'Calling stock System32 APIs (msi.dll, cabinet.dll, Msftedit.dll, gdiplus.dll) from static /MT C++20 eliminates multi-hundred-megabyte runtime prerequisites on customer machines while guaranteeing instant cold start across x64 and ARM64.',
       'Pairing Common Paper SLA v1.1 commercial governance (including a $0 Community tier at v1.0 GA for solo devs, OSS, schools, non-profits, and small teams < 5 devs & < $1M revenue) with MPL-2.0 Prism/Capsule utilities and never paywalling WCAG 2.2 AA runtime accessibility keeps enterprise procurement clean and open standards accessible.'
+    ],
+    visualFiguresEyebrow: 'Native Win32 C++20 Workstations • Commercial B2B & Free MIT Creator Suite',
+    visualFiguresHeading: 'RaggieSoft Studio Flagship & Companion Workstations',
+    visualFigures: [
+      {
+        badge: 'Flagship Win32 C++20 Workstation',
+        title: 'RaggieSoft Delivery Studio — Unified MSI, Two-Stage Web EXE, DVD Hubs & VPAT 2.5',
+        imageUrl: 'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-delivery-studio.jpg',
+        imageAlt:
+          'RaggieSoft Delivery Studio 3D box and architectural card detailing Two-Stage Tiny Web EXE, Enterprise MSI, Collector DVD Hubs, static /MT Win32 C++20 (x64 & ARM64), and VPAT 2.5',
+        caption:
+          'Consolidates Windows 11 x64 & ARM64 .msi/.msm/.mst/.msp compilation, ~320 KB .ico-only web bootstrappers, Collector DVD launchpads, kiosks, and --emit-vpat into one zero-dependency C++20 toolchain.',
+        fitContain: true
+      },
+      {
+        badge: 'Clean-Room .CHM/.HLP Rescue & F1',
+        title: 'RaggieSoft Help Studio — Sub-5ms Named-Pipe F1 Viewer & Static Reference Portals',
+        imageUrl: 'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-help-studio.jpg',
+        imageAlt:
+          'RaggieSoft Help Studio 3D box and architectural card detailing legacy .CHM/.HHP import, modular .rshm packs, standalone C++20 viewer, Named Pipe F1 routing, and VPAT 2.5',
+        caption:
+          'Rescues legacy Microsoft HTML Help (.chm) and WinHelp (.hlp) archives into < 650 KB offline C++20 F1 viewers (dogfooded inside Delivery Studio) and three-column web documentation portals.',
+        fitContain: true
+      },
+      {
+        badge: '100% Free MIT Creator Workstation',
+        title: 'RaggieSoft Publishing Studio — Digital Press, Branch Graph Auditor & BYO Signing',
+        imageUrl: 'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-publishing-studio.jpg',
+        imageAlt:
+          'RaggieSoft Publishing Studio 3D box and architectural card detailing .EPUB/.DOCX/Markdown import, split-pane reader, Story Crossroads branch canvas, and BYO Authenticode add-on installers',
+        caption:
+          'Demonstrates our dual-license architecture: independent authors and educators get a free MIT-licensed native C++20 publishing IDE powered by the exact same WCAG 2.2 AA compliance engine.',
+        fitContain: true
+      }
     ]
   },
   {
@@ -695,6 +798,155 @@ export const ARCHITECTURAL_CASE_STUDIES: readonly ArchitecturalCaseStudy[] = [
           '1991 Kodak Gold 400 35mm emulated frame from Brother’s Keeper showing twin cousins carrying an analog synthesizer up out of the 36-inch basement staircase doorway into Aunt Martha’s honey-oak kitchen while Ryan watches from his manual wheelchair',
         caption:
           'Clean digital cinema plate anchored to our locked farmhouse floorplan sheet and developed locally into a 1990s 35mm print with organic silver-halide grain and warm halation.'
+      }
+    ]
+  },
+  {
+    id: 'agentic-multimodal-accessibility',
+    shortName: 'CASE-09 • Agentic A11y & QA',
+    code: 'CASE-09',
+    title: 'Multimodal Agentic Software Engineering — Lived Motor & Neurodivergent Accessibility, Domain Specs & Deterministic Verification Gates',
+    organization: 'RaggieSoft Workspace Architecture (21 Web Apps, RaggieSoft Studio & Native Suites)',
+    timeframe: '2025 – Present',
+    lenses: ['accessibility', 'architecture', 'devops', 'data-etl'],
+    problemStatement:
+      'Traditional software engineering couples architectural throughput to tens of thousands of daily high-precision mechanical keystrokes—creating cumulative Repetitive Strain Injury (RSI) risk when living with cerebral palsy—while voice-only dictation workarounds fail during autistic situational mutism when speaking is temporarily unavailable. At the same time, unconstrained "vibe coding" agents routinely reintroduce resolved bugs, take literal prompt shortcuts that violate real-world domain boundaries, and emit div-soup ARIA anti-patterns.',
+    architecturalSolution:
+      'Engineered a Multimodal, Verification-First Agentic Development Workspace governing 21 production web applications, the 8-product RaggieSoft Studio Win32 C++20 / .NET 11 suite, and SwiftUI client apps. Decoupled engineering intent from repetitive syntax keystrokes by pairing concise low-keystroke natural-language text direction (with optional audio input available but never mandatory) against hierarchical workspace specifications (llms/*.txt and .agents/skills/*/SKILL.md)—while enforcing zero-bypass pre-push build, SEO, and code-level WCAG 2.1/2.2 AA & Section 508 web verification gates (jenna-sync.sh, validate-network-seo.mjs, and mandatory human architectural & DOM reviews) so no unverified agent shortcut reaches production.',
+    quantifiedImpact: [
+      { label: 'Ergonomic Input Model', value: 'Low-Keystroke Text + Optional Voice' },
+      { label: 'Persistent Agent Context', value: 'Modular SKILL.md & llms/*.txt' },
+      { label: 'Pre-Push Release Safety', value: '100% Deterministic CI/508 Gates' }
+    ],
+    technologies: [
+      'Multimodal Developer Accessibility',
+      'Agentic Context Engineering (SKILL.md & llms.txt)',
+      'Human-in-the-Loop (HITL) Verification',
+      'Code-Level WCAG 2.1/2.2 AA & Section 508 Web',
+      'Deterministic Pre-Push CI Gates (jenna-sync.sh)',
+      'TypeScript • PHP 8.5 • Win32 C++20 • C#/.NET 11'
+    ],
+    referenceLinks: [
+      { label: 'Inspect CI/CD Verification Gate (/build-team/jenna)', url: '/build-team/jenna' },
+      { label: 'Inspect CASE-02: ODU Section 508 Web (/case-studies/odu-section-508-gatekeeper)', url: '/case-studies/odu-section-508-gatekeeper' },
+      { label: 'Explore Open AI Skills & Schemas (raggiesoft.dev)', url: 'https://raggiesoft.dev' }
+    ],
+    ogTitle: 'CASE-09: Multimodal Agentic Accessibility & QA Gates',
+    ogDescription:
+      'How lived cerebral palsy & situational mutism shaped a low-strain agentic workflow backed by SKILL.md specs and deterministic Section 508 gates.',
+    vitalStats: [
+      { label: 'Case Identifier', value: 'CASE-09 • Multimodal Agentic Engineering' },
+      { label: 'Workspace Footprint', value: '21 Web Apps • 8 Studio IDEs • Native Suites' },
+      { label: 'Lived Ergonomics', value: 'CP / RSI Prevention + Situational Mutism', isBadge: true },
+      { label: 'Release Bottleneck Rule', value: 'Human + Deterministic Gate Verified', isBadge: true }
+    ],
+    implementationSteps: [
+      {
+        title: '1. Multimodal Developer Ergonomics (Cerebral Palsy RSI Prevention & Situational Mutism)',
+        detail:
+          'Designed daily development around interchangeable, low-strain input rather than single-modality assumptions. Symbol-heavy programming syntax ({}, [], ->, $vars, chorded modifier shortcuts) places disproportionate tendon and joint strain on hands affected by cerebral palsy, making long-term RSI prevention a career-longevity requirement. Conversely, legacy "just dictate code by voice" prescriptions break down whenever autistic situational mutism makes speaking inaccessible—even when fully verbal most of the time. Directing agents via concise, low-keystroke natural-language text (with audio input optional rather than required) offloads ~95% of mechanical syntax typing while keeping 100% of architectural decisions human-authored.'
+      },
+      {
+        title: '2. Hierarchical Domain Memory (< 24 KB llms/*.txt Specs & Task-Scoped SKILL.md Modules)',
+        detail:
+          'Eliminated repetitive prompt re-typing and stateless agent amnesia by factoring architectural invariants into compact domain knowledge files (llms/*.txt) and lazy-loaded .agents/skills/*/SKILL.md engineering playbooks. When an agent touches any web, CMS, compiler, or desktop repository, a two-sentence instruction automatically inherits strict project contracts for semantic HTML5 (<th scope>, <fieldset>/<legend>, landmarks), WAI-ARIA focus management, zero-database static routing, licensing boundaries, and 100-level read-along teaching comments.'
+      },
+      {
+        title: '3. Catching "Two Doors on One Elevator Shaft" — Human Domain & Architectural Auditing',
+        detail:
+          'Generative models optimize for literal token satisfaction rather than lived physical or operational reality. During production of an architectural set piece, prompting an image model for "a freight elevator to work alongside the passenger elevator" yielded a single carpeted lobby cab with a passenger door on one side and an industrial freight door bolted onto the back—satisfying every noun in the prompt while violating how real facilities separate public lobbies from shipping/receiving loading docks. Coding agents take the exact same shortcut in software: wiring admin overrides onto public client payloads or slapping role="grid" onto unmounting virtual-scroll <div>s. Mandatory human diff reviews, visual asset inspections, and screen-reader checks catch and re-architect these shortcuts before merge.'
+      },
+      {
+        title: '4. Zero-Bypass Deterministic Compilers, SEO & Section 508 Gates (jenna-sync.sh)',
+        detail:
+          'Treated verification throughput—not code-generation speed—as the governing engineering constraint. Every push passes through deterministic local compilers and validators (jenna-sync.sh, validate-network-seo.mjs, paige.php, postbuild-routes.mjs, and structural Section 508 / WCAG assertions) that compile TypeScript, Angular, SvelteKit, Astro, Next.js, PHP 8.5, and C++20/.NET targets and exit non-zero (exit 1) on any broken route, invalid OpenGraph length (> 60 / > 155 chars), missing mobile drawer hook, or accessibility regression.'
+      }
+    ],
+    verificationAndTradeoffs: [
+      'Aligns lived ergonomic workflow directly with mainstream enterprise software engineering: when Microsoft disclosed rebuilding the Windows 11 Photos Gallery front end using Claude Code and GitHub Copilot agents, their engineering retrospective reached the exact same architectural conclusion—unconstrained agents repeatedly reintroduce fixed bugs unless governed by ~30 reusable skills and automated checks, proving that "the limit on agent-written code is how fast you can verify it."',
+      'Automated DOM linters and build scripts catch structural regressions immediately at zero cognitive or motor cost, freeing human attention and keystrokes for the nuanced ~60% of accessibility and systems engineering that machines cannot judge alone: logical keyboard Tab order, Windows Forced-Colors usability, clean domain boundaries, and live JAWS, NVDA, and VoiceOver announcements.'
+    ],
+    deepDiveSections: [
+      {
+        eyebrow: 'Inclusive Developer Tooling & Lived Accessibility',
+        badge: 'Multimodal Ergonomics',
+        heading: 'Why Single-Modality Developer Workflows Fail — Designing for Both Motor Longevity and Neurodivergent Communication',
+        paragraphs: [
+          'Discussions around AI coding agents often collapse into false binaries ("hand-typing every semicolon vs. blind vibe coding"), overlooking how profoundly agentic workflows expand physical and neurodivergent accessibility for working software engineers when paired with strong architectural fundamentals:'
+        ],
+        bullets: [
+          {
+            title: '1. Decoupling Engineering Judgment from Fine-Motor Keystroke Wear (Cerebral Palsy & RSI)',
+            detail:
+              'With cerebral palsy, muscle tone and compensatory finger/wrist mechanics multiply the physical cost of repetitive symbol chord sequences across multi-hour coding sessions. Shifting high-volume boilerplate typing (HTML/ARIA attributes, TypeScript interfaces, C++20 headers, test fixtures, and multi-file refactors) onto a coding agent preserves hand and tendon health for decades of sustainable W-2 engineering.'
+          },
+          {
+            title: '2. Avoiding the "Voice-Only Accommodation Trap" (Autism & Situational Mutism)',
+            detail:
+              'Many accessibility guides assume developers seeking low-keystroke workflows can simply switch to continuous voice dictation. In practice, autistic situational mutism can make spoken dictation temporarily impossible even for verbal engineers—and dictating raw punctuation symbol-by-symbol is cognitively exhausting. Context-rich workspace specs (SKILL.md + llms/*.txt) let a 15-word typed sentence—or a single-click structured prompt—carry 500 lines of architectural precision with zero speech required.'
+          },
+          {
+            title: '3. Lived Disability Experience as an Anti-Hallucination Advantage in Web Accessibility',
+            detail:
+              'Coding agents trained on public web corpora routinely reproduce the public web’s worst accessibility bugs—clickable <div>s, broken modal focus traps, missing forced-colors borders, and unlabeled WebGL/Canvas surfaces. Approaching WCAG 2.1/2.2 AA and Revised Section 508 web compliance from both lived disability experience and three years of institutional HTML5/CSS auditing at Old Dominion University turns human code review into a high-signal accessibility firewall.'
+          }
+        ]
+      },
+      {
+        eyebrow: 'Enterprise Agentic Architecture',
+        badge: 'Spec + Gate Discipline',
+        heading: 'Unconstrained "Vibe Coding" vs. Verification-First Agentic Engineering',
+        paragraphs: [
+          'As enterprise teams adopt GitHub Copilot, Claude Code, and workspace agents across production codebases, the differentiator between fragile AI prototypes and maintainable production systems is deterministic verification architecture:'
+        ],
+        bullets: [
+          {
+            title: '1. Stateless Regression Loops vs. Versioned Workspace Skills',
+            detail:
+              'Without persistent domain specs, a fresh agent session fixing Feature B routinely breaks an invariant established three weeks earlier in Feature A. Encoding non-negotiable architectural contracts inside version-controlled SKILL.md modules and llms/*.txt specifications keeps every session aligned before a single line of code is proposed.'
+          },
+          {
+            title: '2. Literal Prompt Shortcuts vs. Domain Boundary Separation',
+            detail:
+              'Just as an unsupervised image model will bolt a freight elevator door onto the back of a lobby passenger elevator cab instead of creating a shipping/receiving loading dock, an unsupervised coding agent will couple admin logic, storage paths, or UI concerns onto the nearest convenient component unless a human engineer enforces clean separation of concerns.'
+          },
+          {
+            title: '3. Hard Pre-Push Compilers Over Optimistic Spot-Checks',
+            detail:
+              'Every repository in this workspace enforces machine-verified invariants—strict TypeScript compilation, pre-rendered route OpenGraph length checks (title <= 60, description <= 155), single-hamburger mobile navigation hooks (#header-navigation-panel), genuine HTTP 404 boundaries, and 100-level teaching comments—ensuring velocity never outpaces verification.'
+          }
+        ]
+      }
+    ],
+    visualFiguresEyebrow: 'Human-in-the-Loop Architectural Audit • Literal Prompt Shortcut vs. Real-World Domain Separation',
+    visualFiguresHeading: 'Visual Proof: Catching the "Two Doors on One Elevator Shaft" AI Shortcut',
+    visualFigures: [
+      {
+        badge: '1 • Rejected AI Shortcut (Before)',
+        title: 'Two Doors on One Core — Industrial Freight Entrance Bolted Onto the Carpeted Public Lobby',
+        imageUrl: 'https://assets.raggiesoft.com/portfolio/images/case-studies/case-09-rejected-lobby-freight-door.jpg',
+        imageAlt:
+          'Rejected 16:9 architectural render where the AI cut a heavy olive-steel vertical bi-parting industrial freight elevator door and wooden platform dolly directly into the side wall of the red-carpeted public gift-shop lobby shaft next to open-air breeze blocks and a walnut bookcase',
+        caption:
+          'Prompted for "a freight elevator to work alongside the passenger elevator," the model satisfied both nouns literally by cutting a heavy industrial freight door and platform dolly directly onto the crimson public lobby carpet around the corner of the passenger cab—mirroring how unsupervised coding agents wire admin endpoints onto public client views.'
+      },
+      {
+        badge: '2 • Human Review Fix (Public Zone)',
+        title: 'Cleaned Public Passenger Lobby with Explicit SERVICE ONLY Threshold Doors',
+        imageUrl: 'https://assets.raggiesoft.com/raggiesoft-backstage/images/scenes/milepost-124-ground-breeze-blocks-and-gold-elevator.jpg',
+        imageAlt:
+          'Corrected 16:9 architectural render of the carpeted public ground-floor lobby showing a single gold-plated passenger elevator next to the escalators while the right-hand corridor now terminates cleanly at closed grey steel SERVICE ONLY double doors',
+        caption:
+          'During mandatory read_file human verification, I rejected the shared-core shortcut, instructed the agent to delete the freight door from the public lobby core, and established an explicit SERVICE ONLY double-door boundary down the right corridor.'
+      },
+      {
+        badge: '3 • Separated Back-of-House Zone',
+        title: 'Dedicated Shipping & Receiving Loading Dock with Independent Freight Hoistway',
+        imageUrl: 'https://assets.raggiesoft.com/raggiesoft-backstage/images/scenes/milepost-124-peelle-vertical-freight-bay.jpg',
+        imageAlt:
+          'Corrected 16:9 architectural render of a dedicated concrete-slab shipping and receiving loading dock behind the service doors featuring overhead roll-up truck doors, shrink-wrapped pallets, a mechanical platform scale, and its own vertical bi-parting freight elevator',
+        caption:
+          'Placed the vertical bi-parting freight elevator inside its own concrete-slab shipping and receiving loading dock with roll-up truck bays and pallet staging—enforcing real-world physical and operational separation of concerns.'
       }
     ]
   }

@@ -53,36 +53,36 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
     repoUrl: 'https://github.com/raggiesoft/raggiesoft-portfolio',
     categoryLabel: '01 • Engineering & Web Accessibility Portfolio',
     primaryStack: 'Angular 19 (Standalone + Zoneless Signals + TypeScript 5.7) + Native CSS',
-    architecturalPattern: 'Multi-Tier Static Pre-Rendered SPA with CSS Cascade Layers (@layer), Subgrid & View Transitions',
+    architecturalPattern: 'Multi-Tier Static Pre-Rendered SPA with Flush-Left Interior Rail, CSS @layer, Subgrid & View Transitions',
     summary:
-      'Built on a dedicated engineering domain combining an all-in-one Cmd+F homepage dossier with a RaggieSoft Studio flagship explainer, 5 section hubs, and 41 pre-rendered deep-dive pages using Zoneless Angular Signals and dependency-free CSS.',
+      'Built on a dedicated engineering domain combining a centered all-in-one Cmd+F homepage dossier with a flush-left interior navigation shell across the RaggieSoft Studio flagship explainer, 5 section hubs, and 44 pre-rendered deep-dive pages using Zoneless Angular Signals and dependency-free CSS.',
     highlights: [
       'Zero zone.js runtime overhead via provideExperimentalZonelessChangeDetection() and reactive Angular Signals (signal, computed).',
-      '100% Native CSS architecture (@layer, CSS Grid subgrid, container queries, light-dark() with prefers-color-scheme and forced-colors fallbacks) with zero CSS framework bloat.',
-      'Pre-renders 48 static HTML route entry points with tailored OpenGraph cards, genuine HTTP 404 routing, and View Transitions focus management.'
+      'Flush-left interior sidebar (left: 0) beneath a compact single-row sticky header across all 50 interior routes, paired with 100% Native CSS (@layer, subgrid, container queries, light-dark(), and forced-colors).',
+      'Pre-renders 51 static HTML route entry points (/ + 50 sub-routes) with tailored OpenGraph cards, genuine HTTP 404 routing, and View Transitions focus management.'
     ],
     tags: ['Angular 19', 'TypeScript 5.7', 'Zoneless Signals', 'CSS @layer', 'CSS Subgrid', 'View Transitions', 'WCAG / Section 508 Web'],
     lenses: ['architecture', 'accessibility'],
     isCurrentSite: true,
     ogTitle: 'michaelpragsdale.com — Angular 19 Zoneless Specs',
     ogDescription:
-      'Architecture and Section 508 web accessibility breakdown of michaelpragsdale.com: Angular 19 Zoneless Signals, CSS @layer/subgrid, and 48 static routes.',
+      'Architecture and Section 508 web accessibility breakdown of michaelpragsdale.com: Angular 19 Zoneless Signals, flush-left rail, and 51 static routes.',
     vitalStats: [
       { label: 'Live Domain', value: 'michaelpragsdale.com' },
       { label: 'Frontend Engine', value: 'Angular 19 Standalone (Zoneless Signals)' },
-      { label: 'Pre-Rendered Routes', value: '48 Static HTML + OpenGraph Pages', isBadge: true },
-      { label: 'Styling Engine', value: '100% Native CSS (@layer + subgrid)', isBadge: true }
+      { label: 'Pre-Rendered Routes', value: '51 Static HTML + OpenGraph Pages', isBadge: true },
+      { label: 'Interior Navigation', value: 'Flush-Left Sticky Rail (left: 0)', isBadge: true }
     ],
     deepDiveArchitecture: [
       {
         title: 'Zoneless Change Detection with Angular Signals',
         detail:
-          'Eliminates legacy Zone.js monkey-patching across browser events and timers. Writable signal() state and memoized computed() selectors drive instantaneous filtering and hierarchical route transitions (/ -> /<section> -> /<section>/<slug>).'
+          'Eliminates legacy Zone.js monkey-patching across browser events and timers. Writable signal() state and memoized computed() selectors drive instantaneous filtering, contextual left-rail sibling trees, and hierarchical route transitions (/ -> /<section> -> /<section>/<slug>).'
       },
       {
-        title: 'Dual-Mode Information Architecture (Cmd+F Dossier + 47 Sub-Routes)',
+        title: 'Dual-Mode Information Architecture (Cmd+F Dossier + 50 Flush-Left Interior Routes)',
         detail:
-          'Preserves all cards on / so recruiters can scan or Cmd+F any keyword in seconds, while scripts/postbuild-routes.mjs imports this TypeScript dataset directly in Node.js to pre-render 47 sub-route index.html files and a 48-URL sitemap.xml.'
+          'Keeps / full-width and centered so recruiters can scan or Cmd+F any keyword in seconds, while all 50 interior routes dock a context-aware <aside> flush to the left viewport edge (left: 0) and scripts/postbuild-routes.mjs pre-renders 50 sub-route index.html files plus a 51-URL sitemap.xml.'
       },
       {
         title: 'Dependency-Free CSS Cascade Layers & Subgrid Alignment',
@@ -92,14 +92,14 @@ export const POLYGLOT_ECOSYSTEM: readonly EcosystemProperty[] = [
     ],
     accessibilityDeepDive: [
       {
-        title: 'View Transitions API + Programmatic Heading Focus',
+        title: 'Low-Travel Flush-Left Interior Rail & Single-Hamburger Drawer (< 64rem)',
         detail:
-          'Wraps SPA route updates in document.startViewTransition() (disabled automatically under prefers-reduced-motion: reduce) and routes focus to the new view’s <h1 tabindex="-1"> so JAWS, NVDA, and VoiceOver announce page transitions immediately.'
+          'Replaces multi-row wrapping pill clouds on desktop (>= 1024px) with a persistent sticky left rail offering "On This Page" #anchor jumps, active sibling items with aria-current="page", and Portfolio Section hubs—collapsing cleanly into #header-navigation-panel on mobile and tablet screens.'
       },
       {
-        title: 'Semantic Breadcrumbs with CSS Alt-Empty Dividers',
+        title: 'View Transitions API + Programmatic Heading Focus & Skip-Link Bypass',
         detail:
-          'Uses <nav aria-label="Breadcrumbs"><ol> trails where the active page remains an <a aria-current="page"> link and visual "/" dividers are generated via content: "/" / "" so screen readers never read decorative punctuation aloud.'
+          'Wraps SPA route updates in document.startViewTransition() (disabled automatically under prefers-reduced-motion: reduce), bypasses both header and left rail via Skip-to-Main-Content (#main-content), and focuses <h1 tabindex="-1"> so JAWS, NVDA, and VoiceOver announce new views immediately.'
       },
       {
         title: 'Zero-FOUC Theme Engine & Windows Forced-Colors Support',

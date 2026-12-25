@@ -7,19 +7,19 @@ License: MIT License (Code) | CC BY-SA 4.0 (Creative Case Study References)
 =============================================================================
 READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility):
 
-1. What is this file, and how does our 3-Tier "Listening Room" Routing work?
-   `app.component.html` renders all 47 routes of `https://michaelpragsdale.com`
-   inside a single `<main id="main-content">` landmark:
-     - **Tier 1 (`/` — `'dossier'`)**: Preserves EVERY card across all 5 sections
-       on the home page so recruiters and hiring managers can scan or press
-       `Cmd+F` / `Ctrl+F` to locate any framework, standard, or employer at once.
-     - **Tier 2 (`/<section>`)**: Five dedicated Section Landing Pages
-       (`/web-apps`, `/case-studies`, `/build-team`, `/experience`, `/education`)
-       with semantic breadcrumbs, quick-jump pills, and Role-Lens filtering.
-     - **Tier 3 (`/<section>/<slug>`)**: 43 Individual Card Deep-Dive Pages
-       (`21` web apps, `8` case studies, `7` CI/CD modules, `4` career roles,
-       and `3` credentials) with deeper architecture, accessibility, coursework,
-       and circular Previous/Next navigation!
+1. What is this file, and how does our 3-Tier Routing & Flush-Left Rail work?
+   `app.component.html` renders all 51 routes of `https://michaelpragsdale.com`:
+     - **Tier 1 (`/` — `'dossier'`)**: Full-width centered recruiter dossier
+       preserving EVERY card across all 5 sections so hiring teams can scan or
+       press `Cmd+F` / `Ctrl+F` to locate any framework, standard, or employer.
+     - **Tier 2 (`/<section>` + `/raggiesoft-studio`)**: Dedicated Studio
+       explainer + 5 Section Landing Pages (`/web-apps`, `/case-studies`,
+       `/build-team`, `/experience`, `/education`) docked to a persistent
+       `left: 0` flush-left sticky `<aside>` sidebar beneath a single-row header.
+     - **Tier 3 (`/<section>/<slug>`)**: 44 Individual Card Deep-Dive Pages
+       (`21` web apps, `9` case studies, `7` CI/CD modules, `4` career roles,
+       and `3` credentials) with contextual "On This Page" jumps, flush-left
+       sibling navigation, and circular Previous/Next pagination!
 
 2. Key WAI-ARIA & Modern Web Accessibility Details Used Below:
    - Single primary heading per view (`id="page-main-heading" tabindex="-1"`),
@@ -37,9 +37,13 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
 
 <a class="skip-link" href="#main-content">Skip to main portfolio content</a>
 
-<!-- Desktop Recruiter Ecosystem Strip (Hidden on < 768px; Mobile Drawer Includes It Below) -->
+<!-- Desktop Recruiter Ecosystem Strip (Hidden on < 64rem; Mobile Drawer Includes It Below) -->
 <nav class="mpr-ecosystem-bar" aria-label="Live Engineering Systems and Repositories">
-  <div class="dossier-container mpr-ecosystem-inner">
+  <div
+    [class.dossier-container]="!isInteriorRoute()"
+    [class.mpr-full-header-container]="isInteriorRoute()"
+    class="mpr-ecosystem-inner"
+  >
     <span class="mpr-ecosystem-label">
       <i class="ph-duotone ph-squares-four" aria-hidden="true"></i>
       <span>Live Systems:</span>
@@ -58,9 +62,13 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
   </div>
 </nav>
 
-<!-- Sticky Portfolio Header Bar Linking `/` + All 5 Section Landing Hubs -->
+<!-- Compact Single-Row Sticky Portfolio Header Bar -->
 <header class="site-header" role="banner">
-  <div class="dossier-container header-inner">
+  <div
+    [class.dossier-container]="!isInteriorRoute()"
+    [class.mpr-full-header-container]="isInteriorRoute()"
+    class="header-inner"
+  >
     <div class="header-top-bar">
       <a
         class="brand-identity"
@@ -72,12 +80,12 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
           class="brand-logo"
           [src]="profile.assets.logoUrl"
           alt=""
-          width="40"
-          height="40"
+          width="36"
+          height="36"
         />
         <span class="brand-title-group">
           <span class="brand-name">{{ profile.fullName }}</span>
-          <span class="brand-subtitle">Full-Stack Web Developer • Web Accessibility Engineer</span>
+          <span class="brand-subtitle">Full-Stack &amp; Web Accessibility</span>
         </span>
       </a>
 
@@ -147,7 +155,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
               [attr.aria-current]="activeView() === 'dossier' ? 'page' : null"
               (click)="navigateInternal('/', $event)"
             >
-              All-in-One Dossier
+              Dossier
             </a>
           </li>
           <li>
@@ -157,7 +165,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
               [attr.aria-current]="isStudioSection() ? 'page' : null"
               (click)="navigateInternal('/raggiesoft-studio', $event)"
             >
-              RaggieSoft Studio
+              Studio
             </a>
           </li>
           <li>
@@ -221,14 +229,17 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
           (click)="setThemeMode('system')"
           [title]="'Follow operating system color scheme (Currently ' + (osPrefersDark() ? 'Dark' : 'Light') + ')'"
         >
-          <span>System ({{ osPrefersDark() ? 'Dark' : 'Light' }})</span>
+          <i class="ph-duotone ph-desktop" aria-hidden="true"></i>
+          <span>Auto</span>
         </button>
         <button
           type="button"
           class="theme-btn"
           [attr.aria-pressed]="themeMode() === 'light'"
           (click)="setThemeMode('light')"
+          title="Pin Light color scheme"
         >
+          <i class="ph-duotone ph-sun" aria-hidden="true"></i>
           <span>Light</span>
         </button>
         <button
@@ -236,10 +247,61 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
           class="theme-btn"
           [attr.aria-pressed]="themeMode() === 'dark'"
           (click)="setThemeMode('dark')"
+          title="Pin Dark color scheme"
         >
+          <i class="ph-duotone ph-moon" aria-hidden="true"></i>
           <span>Dark</span>
         </button>
       </div>
+
+      <!-- Mobile & Tablet (< 64rem) Contextual Interior Sidebar Sections Inside Drawer -->
+      @if (interiorSidebar(); as mobileRail) {
+        <div class="mpr-mobile-sidebar-mirror">
+          @if (mobileRail.anchors.length > 0) {
+            <nav [attr.aria-label]="mobileRail.tocHeading + ' (Mobile)'" style="margin-block-end: 0.85rem;">
+              <p class="eyebrow-label" style="margin-block-end: 0.4rem;">
+                <i class="ph-duotone ph-list-bullets" aria-hidden="true"></i>
+                {{ mobileRail.tocHeading }}
+              </p>
+              <ul class="mpr-mobile-ecosystem-grid">
+                @for (anc of mobileRail.anchors; track anc.id) {
+                  <li>
+                    <a
+                      [href]="currentRoutePath() + '#' + anc.id"
+                      (click)="scrollToSectionAnchor(anc.id, $event)"
+                    >
+                      <i [class]="anc.icon" aria-hidden="true"></i>
+                      <span>{{ anc.label }}</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            </nav>
+          }
+
+          <nav [attr.aria-label]="mobileRail.siblingAriaLabel + ' (Mobile)'">
+            <p class="eyebrow-label" style="margin-block-end: 0.4rem;">
+              <i [class]="mobileRail.siblingIcon" aria-hidden="true"></i>
+              {{ mobileRail.siblingHeading }}
+            </p>
+            <ul class="mpr-mobile-ecosystem-grid">
+              @for (item of mobileRail.siblings; track item.href) {
+                <li>
+                  <a
+                    [href]="item.href"
+                    [attr.aria-current]="item.isActive ? 'page' : null"
+                    [class.is-active-mobile-item]="item.isActive"
+                    (click)="navigateInternal(item.href, $event)"
+                  >
+                    <i [class]="item.icon" aria-hidden="true"></i>
+                    <span>{{ item.label }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          </nav>
+        </div>
+      }
 
       <nav class="mpr-mobile-ecosystem" aria-label="Live Engineering Systems (Mobile)">
         <p class="eyebrow-label" style="margin-block-end: 0.45rem;">Live Systems &amp; Repositories</p>
@@ -258,7 +320,167 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
   </div>
 </header>
 
-<main id="main-content" class="dossier-container">
+<!--
+  DUAL-SHELL LAYOUT ARCHITECTURE:
+  - On / (!isInteriorRoute()): main#main-content.dossier-container stays
+    centered at max-width: 78rem with zero left rail for wide recruiter scanning.
+  - On all 50 interior routes (isInteriorRoute()): .mpr-interior-shell pins
+    aside.mpr-left-sidebar 100% flush to left: 0 beneath the sticky single-row
+    header while main#main-content.mpr-interior-main fills the remaining width!
+-->
+<div [class.mpr-interior-shell]="isInteriorRoute()">
+
+  @if (interiorSidebar(); as sidebar) {
+    <aside
+      #interiorSidebarEl
+      class="mpr-left-sidebar"
+      aria-label="Page Sections and Portfolio Navigation"
+    >
+      @if (sidebar.anchors.length > 0) {
+        <nav class="mpr-sidebar-group" [attr.aria-label]="sidebar.tocHeading">
+          <div class="mpr-sidebar-heading">
+            <i class="ph-duotone ph-list-bullets" aria-hidden="true"></i>
+            <span>{{ sidebar.tocHeading }}</span>
+          </div>
+          <ul class="mpr-sidebar-list">
+            @for (anc of sidebar.anchors; track anc.id) {
+              <li>
+                <a
+                  class="mpr-sidebar-link mpr-sidebar-anchor-link"
+                  [href]="currentRoutePath() + '#' + anc.id"
+                  (click)="scrollToSectionAnchor(anc.id, $event)"
+                >
+                  <i [class]="anc.icon" aria-hidden="true"></i>
+                  <span>{{ anc.label }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+      }
+
+      <nav class="mpr-sidebar-group" [attr.aria-label]="sidebar.siblingAriaLabel">
+        <div class="mpr-sidebar-heading">
+          <i [class]="sidebar.siblingIcon" aria-hidden="true"></i>
+          <span>{{ sidebar.siblingHeading }}</span>
+        </div>
+        <ul class="mpr-sidebar-list">
+          @for (item of sidebar.siblings; track item.href) {
+            <li>
+              <a
+                class="mpr-sidebar-link"
+                [href]="item.href"
+                [attr.aria-current]="item.isActive ? 'page' : null"
+                (click)="navigateInternal(item.href, $event)"
+              >
+                <i [class]="item.icon" aria-hidden="true"></i>
+                <span class="mpr-sidebar-link-text">{{ item.label }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <nav class="mpr-sidebar-group" aria-label="Portfolio Hubs and Resume">
+        <div class="mpr-sidebar-heading">
+          <i class="ph-duotone ph-squares-four" aria-hidden="true"></i>
+          <span>Portfolio Hubs</span>
+        </div>
+        <ul class="mpr-sidebar-list">
+          <li>
+            <a class="mpr-sidebar-link" href="/" (click)="navigateInternal('/', $event)">
+              <i class="ph-duotone ph-house" aria-hidden="true"></i>
+              <span class="mpr-sidebar-link-text">All-in-One Dossier (/)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="mpr-sidebar-link"
+              href="/raggiesoft-studio"
+              [attr.aria-current]="isStudioSection() ? 'page' : null"
+              (click)="navigateInternal('/raggiesoft-studio', $event)"
+            >
+              <i class="ph-duotone ph-package" aria-hidden="true"></i>
+              <span class="mpr-sidebar-link-text">RaggieSoft Studio</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="mpr-sidebar-link"
+              href="/experience"
+              [attr.aria-current]="activeView() === 'experience-overview' ? 'page' : null"
+              (click)="navigateInternal('/experience', $event)"
+            >
+              <i class="ph-duotone ph-briefcase" aria-hidden="true"></i>
+              <span class="mpr-sidebar-link-text">Experience (4)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="mpr-sidebar-link"
+              href="/case-studies"
+              [attr.aria-current]="activeView() === 'case-studies-overview' ? 'page' : null"
+              (click)="navigateInternal('/case-studies', $event)"
+            >
+              <i class="ph-duotone ph-compass" aria-hidden="true"></i>
+              <span class="mpr-sidebar-link-text">Case Studies ({{ caseStudiesList.length }})</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="mpr-sidebar-link"
+              href="/web-apps"
+              [attr.aria-current]="activeView() === 'web-apps-overview' ? 'page' : null"
+              (click)="navigateInternal('/web-apps', $event)"
+            >
+              <i class="ph-duotone ph-globe" aria-hidden="true"></i>
+              <span class="mpr-sidebar-link-text">Web Apps ({{ ecosystemList.length }})</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="mpr-sidebar-link"
+              href="/build-team"
+              [attr.aria-current]="activeView() === 'build-team-overview' ? 'page' : null"
+              (click)="navigateInternal('/build-team', $event)"
+            >
+              <i class="ph-duotone ph-terminal-window" aria-hidden="true"></i>
+              <span class="mpr-sidebar-link-text">CI/CD Tooling (7)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="mpr-sidebar-link"
+              href="/education"
+              [attr.aria-current]="activeView() === 'education-overview' ? 'page' : null"
+              (click)="navigateInternal('/education', $event)"
+            >
+              <i class="ph-duotone ph-graduation-cap" aria-hidden="true"></i>
+              <span class="mpr-sidebar-link-text">Education (3)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="mpr-sidebar-link"
+              [href]="profile.assets.resumePdfUrl"
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="ph-duotone ph-file-pdf" aria-hidden="true"></i>
+              <span class="mpr-sidebar-link-text">Download Resume (PDF)</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+  }
+
+  <main
+    id="main-content"
+    [class.dossier-container]="!isInteriorRoute()"
+    [class.mpr-interior-main]="isInteriorRoute()"
+  >
+    <div [class.mpr-interior-content]="isInteriorRoute()">
 
   <!-- Polite WAI-ARIA Live Region Centralized for Role-Lens Filter Updates -->
   <div class="sr-only" aria-live="polite" aria-atomic="true">
@@ -593,7 +815,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
         <p class="eyebrow-label">Applied Problem Solving Across Applied GenAI, Municipal, University, Desktop, Compiler &amp; Web Systems</p>
         <h2>Engineering, Applied GenAI &amp; Web Accessibility Case Studies</h2>
         <p class="section-lead">
-          Concrete examples of Story Cinema™ hybrid Generative AI &amp; zero-token Python media pipelines, operational data workflows in municipal service, source-level PLE &amp; Canvas LMS web accessibility engineering at ODU, native C++20 / C# .NET 11 / SwiftUI apps, accessible HTML5 Canvas, and RaggieSoft Studio C++20/LSP compiler tooling.
+          Concrete examples of Multimodal Agentic Software Engineering (lived CP/RSI &amp; situational mutism ergonomics + deterministic verification gates), Story Cinema™ hybrid Generative AI &amp; zero-token Python media pipelines, operational data workflows in municipal service, source-level PLE &amp; Canvas LMS web accessibility engineering at ODU, native C++20 / C# .NET 11 / SwiftUI apps, accessible HTML5 Canvas, and RaggieSoft Studio C++20/LSP compiler tooling.
         </p>
       </div>
       <div>
@@ -999,7 +1221,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <section class="dossier-section">
+  <section id="section-catalog" class="dossier-section">
     <div class="subgrid-card-matrix">
       @for (prop of filteredEcosystem(); track prop.id) {
         <article class="subgrid-card">
@@ -1185,7 +1407,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <section class="dossier-section">
+  <section id="webapp-architecture" class="dossier-section">
     <div class="dual-column-grid">
       <article class="case-study-card">
         <div class="card-header-top">
@@ -1222,7 +1444,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
   </section>
 
   @if (adjacentWebApps(); as adj) {
-    <section class="dossier-section" aria-label="Web Application Pagination">
+    <section id="webapp-pagination" class="dossier-section" aria-label="Web Application Pagination">
       <div class="card-footer-actions" style="border-block-start: none; padding-block-start: 0;">
         <a
           class="btn btn-secondary"
@@ -1324,7 +1546,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <section class="dossier-section">
+  <section id="section-catalog" class="dossier-section">
     <div class="dual-column-grid">
       @for (study of filteredCaseStudies(); track study.id) {
         <article class="case-study-card">
@@ -1505,7 +1727,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <section class="dossier-section">
+  <section id="case-engineering-breakdown" class="dossier-section">
     <div class="dual-column-grid">
       <article class="case-study-card">
         <div class="card-header-top">
@@ -1541,7 +1763,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
   <!-- Optional Interactive Zero Fixed Pixel Fluid Embed Sandbox -->
   @if (study.liveEmbedDemos && study.liveEmbedDemos.length > 0) {
     @if (activeEmbedDemo(); as demo) {
-      <section class="dossier-section" aria-labelledby="live-embed-sandbox-heading">
+      <section id="live-embed-sandbox" class="dossier-section" aria-labelledby="live-embed-sandbox-heading">
         <article class="case-study-card case-study-embed-sandbox">
           <div class="card-header-top">
             <span class="eyebrow-label">Interactive Fluid Embed Architecture (0 Fixed Pixel Attributes)</span>
@@ -1642,7 +1864,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
 
   <!-- Optional Extended Engineering & Human in the Loop Deep Dive Cards -->
   @if (study.deepDiveSections && study.deepDiveSections.length > 0) {
-    <section class="dossier-section" aria-label="Extended Architectural Analysis">
+    <section id="case-extended-analysis" class="dossier-section" aria-label="Extended Architectural Analysis">
       <div class="case-study-deep-stack">
         @for (sec of study.deepDiveSections; track sec.heading) {
           <article class="case-study-card">
@@ -1674,11 +1896,11 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
 
   <!-- Optional Production Artifact Showcase Grid Using Semantic Figure & Figcaption -->
   @if (study.visualFigures && study.visualFigures.length > 0) {
-    <section class="dossier-section" aria-label="Production Media Pipeline Artifacts">
+    <section id="case-visual-artifacts" class="dossier-section" aria-label="Production Media Pipeline Artifacts">
       <div class="section-header" style="margin-block-end: 1.25rem;">
         <div>
-          <p class="eyebrow-label">Deterministic Zero-Token Python &amp; Anchor-Seeded Production Outputs</p>
-          <h2>Visual Pipeline Artifacts</h2>
+          <p class="eyebrow-label">{{ study.visualFiguresEyebrow ?? 'Deterministic Zero-Token Python &amp; Anchor-Seeded Production Outputs' }}</p>
+          <h2>{{ study.visualFiguresHeading ?? 'Visual Pipeline Artifacts' }}</h2>
         </div>
       </div>
       <div class="case-study-visual-grid">
@@ -1688,7 +1910,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
               <span class="domain-badge">{{ fig.badge }}</span>
             </div>
             <h3 class="case-study-figure-title">{{ fig.title }}</h3>
-            <div class="case-study-figure-frame">
+            <div class="case-study-figure-frame" [class.is-contain]="fig.fitContain">
               <img
                 [src]="fig.imageUrl"
                 [alt]="fig.imageAlt"
@@ -1704,7 +1926,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
   }
 
   @if (adjacentCaseStudies(); as adj) {
-    <section class="dossier-section" aria-label="Case Study Pagination">
+    <section id="case-pagination" class="dossier-section" aria-label="Case Study Pagination">
       <div class="card-footer-actions" style="border-block-start: none; padding-block-start: 0;">
         <a
           class="btn btn-secondary"
@@ -1868,7 +2090,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <section class="dossier-section">
+  <section id="section-catalog" class="dossier-section">
     <div class="section-header">
       <div>
         <p class="eyebrow-label">7 Modular Pipeline Components</p>
@@ -2087,7 +2309,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <section class="dossier-section">
+  <section id="module-implementation" class="dossier-section">
     <div class="dual-column-grid">
       <article class="case-study-card">
         <div class="card-header-top">
@@ -2133,7 +2355,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <section class="dossier-section">
+  <section id="module-terminal" class="dossier-section">
     <div class="terminal-window">
       <div class="terminal-header">
         <div style="display: flex; align-items: center; gap: 0.65rem;">
@@ -2173,7 +2395,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
   </section>
 
   @if (adjacentMembers(); as adj) {
-    <section class="dossier-section" aria-label="CI/CD Module Pagination">
+    <section id="module-pagination" class="dossier-section" aria-label="CI/CD Module Pagination">
       <div class="card-footer-actions" style="border-block-start: none; padding-block-start: 0;">
         <a
           class="btn btn-secondary"
@@ -2271,7 +2493,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <section class="dossier-section">
+  <section id="section-catalog" class="dossier-section">
     <ol class="timeline-list" role="list">
       @for (job of experienceList; track job.slug) {
         <li class="timeline-card">
@@ -2445,7 +2667,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <section class="dossier-section">
+  <section id="experience-deliverables" class="dossier-section">
     <div class="dual-column-grid">
       <article class="case-study-card">
         <div class="card-header-top">
@@ -2479,7 +2701,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
   </section>
 
   @if (adjacentExperiences(); as adj) {
-    <section class="dossier-section" aria-label="Experience Pagination">
+    <section id="experience-pagination" class="dossier-section" aria-label="Experience Pagination">
       <div class="card-footer-actions" style="border-block-start: none; padding-block-start: 0;">
         <a
           class="btn btn-secondary"
@@ -2571,7 +2793,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <section class="dossier-section">
+  <section id="section-catalog" class="dossier-section">
     <div class="dual-column-grid">
       @for (edu of educationList; track edu.slug) {
         <article class="timeline-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
@@ -2732,7 +2954,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <section class="dossier-section">
+  <section id="education-competencies" class="dossier-section">
     <div class="dual-column-grid">
       <article class="case-study-card">
         <div class="card-header-top">
@@ -2766,7 +2988,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
   </section>
 
   @if (adjacentEducation(); as adj) {
-    <section class="dossier-section" aria-label="Education Pagination">
+    <section id="education-pagination" class="dossier-section" aria-label="Education Pagination">
       <div class="card-footer-actions" style="border-block-start: none; padding-block-start: 0;">
         <a
           class="btn btn-secondary"
@@ -2896,7 +3118,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <section class="dossier-section" aria-labelledby="studio-flagship-heading">
+  <section id="studio-flagship" class="dossier-section" aria-labelledby="studio-flagship-heading">
     <div class="dual-column-grid">
       <article class="case-study-card">
         <div class="card-header-top">
@@ -2932,7 +3154,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <section class="dossier-section" aria-labelledby="studio-pillars-heading">
+  <section id="studio-pillars" class="dossier-section" aria-labelledby="studio-pillars-heading">
     <div class="section-header">
       <div>
         <p class="eyebrow-label">Four Pillars (4 &times; 2) • 8 RaggieSoft Studio Workstations</p>
@@ -2960,12 +3182,20 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
 
           <div class="subgrid-card-matrix">
             @for (tool of pillar.tools; track tool.name) {
-              <div class="timeline-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem;">
+              <div class="timeline-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;">
                 <div>
                   <div class="card-header-top">
                     <span class="domain-badge">{{ tool.statusBadge }}</span>
                   </div>
-                  <h4 style="font-size: 1.02rem; margin-block-start: 0.4rem;">{{ tool.name }}</h4>
+                  <div class="studio-tool-banner">
+                    <img
+                      [src]="tool.imageUrl"
+                      [alt]="tool.imageAlt"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <h4 style="font-size: 1.05rem; margin-block-start: 0.55rem;">{{ tool.name }}</h4>
                   <p style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-primary); margin-block-start: 0.2rem;">
                     {{ tool.cliAndSchema }}
                   </p>
@@ -2986,7 +3216,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
     </div>
   </section>
 
-  <section class="dossier-section" aria-labelledby="studio-governance-heading">
+  <section id="studio-governance" class="dossier-section" aria-labelledby="studio-governance-heading">
     <article class="case-study-card">
       <div class="card-header-top">
         <span class="eyebrow-label">Procurement, Licensing &amp; Domain Separation</span>
@@ -3006,10 +3236,12 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
 
   }
 
-</main>
+    </div>
+  </main>
+</div>
 
 <!-- Global Footer with Mandatory Licensing & Fictitious Entities Disclaimer -->
-<footer class="site-footer" role="contentinfo">
+<footer class="site-footer" [class.mpr-interior-footer]="isInteriorRoute()" role="contentinfo">
   <div class="dossier-container">
     <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
       <div>
@@ -3017,7 +3249,7 @@ READ-ALONG TEACHING OVERVIEW (100-Level HTML, Angular Templates & Accessibility)
           {{ profile.fullName }} — Full-Stack &amp; Web Accessibility Portfolio (michaelpragsdale.com)
         </strong>
         <p style="margin-block-start: 0.2rem;">
-          Built with Angular 19 (Standalone + Zoneless Signals + TypeScript) &amp; Modern Native CSS (<code>&#64;layer</code>, <code>subgrid</code>, <code>&#64;container</code>, <code>light-dark()</code>). 48 Pre-Rendered Static Routes Hosted on NYC1 (142.93.244.239).
+          Built with Angular 19 (Standalone + Zoneless Signals + TypeScript) &amp; Modern Native CSS (<code>&#64;layer</code>, <code>subgrid</code>, <code>&#64;container</code>, <code>light-dark()</code>). {{ totalStaticRoutes }} Pre-Rendered Static Routes Hosted on NYC1 (142.93.244.239).
         </p>
       </div>
 

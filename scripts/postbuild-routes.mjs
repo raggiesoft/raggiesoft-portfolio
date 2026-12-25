@@ -15,14 +15,14 @@
  *    directly from `../src/app/data/portfolio.data.ts`—zero duplicated strings!
  *
  * 2. What files does it generate?
- *    - **48 Static Sub-Route HTML Entry Points (`<routePath>/index.html`)**:
+ *    - **50 Static Sub-Route HTML Entry Points (`<routePath>/index.html`)**:
  *      1 RaggieSoft Studio Hub (`/raggiesoft-studio`) + 5 Section Landing Hubs
  *      (`/web-apps`, `/case-studies`, `/build-team`, `/experience`, `/education`) +
- *      42 Individual Card Deep-Dive Pages (`21` web apps, `7` case studies, `7`
+ *      44 Individual Card Deep-Dive Pages (`21` web apps, `9` case studies, `7`
  *      CI/CD tools, `4` experience roles, and `3` academic credentials)—each
  *      stamped with its own `<title>` (`<= 60` chars), `<meta name="description">`
  *      (`<= 155` chars), canonical URL, and OpenGraph / Twitter social preview tags!
- *    - **Automated 49-URL `sitemap.xml`**: Includes `/` plus all 48 sub-routes.
+ *    - **Automated 51-URL `sitemap.xml`**: Includes `/` plus all 50 sub-routes.
  * =============================================================================
  */
 
@@ -142,7 +142,7 @@ for (const route of PORTFOLIO_STATIC_ROUTES) {
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
 }
 
-// Synthesize the complete 43-URL `sitemap.xml`
+// Synthesize the complete 51-URL `sitemap.xml` (`/` + all pre-rendered sub-routes)
 const todayIso = new Date().toISOString().split('T')[0];
 const allCanonicalUrls = [
   'https://michaelpragsdale.com/',
@@ -152,6 +152,7 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http:
   .map((u) => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${todayIso}</lastmod>\n  </url>`)
   .join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(browserDistDir, 'sitemap.xml'), sitemapXml, 'utf8');
+fs.writeFileSync(path.resolve(__dirname, '../public/sitemap.xml'), sitemapXml, 'utf8');
 
 console.log(
   `[postbuild-routes] Generated ${PORTFOLIO_STATIC_ROUTES.length} static OpenGraph route entry points + ${allCanonicalUrls.length}-URL sitemap.xml under dist/raggiesoft-portfolio/browser/.`

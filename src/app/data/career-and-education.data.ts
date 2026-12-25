@@ -79,15 +79,15 @@ export const SECTION_LANDINGS: Readonly<Record<'webApps' | 'caseStudies' | 'expe
   },
   caseStudies: {
     routePath: 'case-studies',
-    eyebrow: '8 Applied Engineering, Applied GenAI, Accessibility, Desktop & Compiler Deep Dives',
+    eyebrow: '9 Applied Engineering, Applied GenAI, Accessibility, Desktop & Compiler Deep Dives',
     title: 'Engineering, Applied GenAI & Web Accessibility Case Studies',
     subtitle:
-      'Problem-to-solution architectural breakdowns across Story Cinema™ hybrid Generative AI & zero-token Python media pipelines, ODU Online PLE & Canvas LMS accessibility, municipal ActiveNet data workflows, C++20 / .NET 11 / SwiftUI apps, accessible HTML5 Canvas, CI/CD, Win32 C++20 MSI compiler tooling, and Runebreaker Studio dogfooding.',
+      'Problem-to-solution architectural breakdowns across Multimodal Agentic Software Engineering (CP/RSI & situational mutism ergonomics + deterministic Section 508 gates), Story Cinema™ hybrid Generative AI & zero-token Python media pipelines, ODU Online PLE & Canvas LMS accessibility, municipal ActiveNet data workflows, C++20 / .NET 11 / SwiftUI apps, accessible HTML5 Canvas, CI/CD, Win32 C++20 MSI compiler tooling, and Runebreaker Studio dogfooding.',
     quote:
-      'Real engineering lives in the constraints: frontier AI video limits, HTTP 429 cooldowns, legacy LMS markup, zero-port desktop IPC, and 60fps screen-reader parity.',
+      'Real engineering lives in the constraints: verification-first agentic guardrails, frontier AI video limits, legacy LMS markup, zero-port desktop IPC, and 60fps screen-reader parity.',
     ogTitle: 'Engineering & Applied GenAI Case Studies | M. Ragsdale',
     ogDescription:
-      'Eight production case studies covering Story Cinema™ Applied GenAI, ODU Section 508 web, ActiveNet data, .NET 11/SwiftUI, Canvas ARIA, and C++20 MSI.'
+      'Nine production case studies covering Multimodal Agentic A11y, Story Cinema™ GenAI, ODU Section 508 web, ActiveNet, .NET 11/SwiftUI, and C++20 MSI.'
   },
   experience: {
     routePath: 'experience',
@@ -123,7 +123,7 @@ export const ROLE_LENSES: readonly RoleLensOption[] = [
     id: 'all',
     label: 'All Projects & Case Studies',
     shortDescription:
-      'Showing all 21 live production web applications, 8 engineering, Applied GenAI & accessibility case studies, and full work history.'
+      'Showing all 21 live production web applications, 9 engineering, Applied GenAI & accessibility case studies, and full work history.'
   },
   {
     id: 'architecture',

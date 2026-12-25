@@ -42,6 +42,8 @@ export interface StudioExplainerPillar {
     readonly cliAndSchema: string;
     readonly summary: string;
     readonly studioUrl: string;
+    readonly imageUrl: string;
+    readonly imageAlt: string;
   }[];
 }
 
@@ -161,7 +163,9 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
           cliAndSchema: 'rsdeliver.exe • .rsdp / .rsds / .rssc',
           summary:
             'Consolidates Windows 11 x64 & ARM64 MSI/MSM/MST/MSP packaging, .ico-only Stage 1 Web EXEs, Collector DVD Hubs, Kiosks, and Static-CDN App Shelves with --emit-vpat (301 target of installwithoutlimits.com).',
-          studioUrl: 'https://raggiesoftstudio.com/delivery-studio'
+          studioUrl: 'https://raggiesoftstudio.com/delivery-studio',
+          imageUrl: 'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-delivery-studio.jpg',
+          imageAlt: 'RaggieSoft Delivery Studio 3D workstation box and feature card showing Two-Stage Tiny Web EXE, Enterprise MSI, Static /MT Win32 C++20, and VPAT 2.5'
         },
         {
           name: 'RaggieSoft Help Studio',
@@ -169,15 +173,17 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
           cliAndSchema: 'rshbuild.exe • .rshp / .rshm.json',
           summary:
             'Legacy .CHM/.HLP clean-room importer, Named-Pipe offline F1 viewer compiler (dogfooded inside Delivery Studio today), and static 3-column Reference Portal generator.',
-          studioUrl: 'https://raggiesoftstudio.com/help-studio'
+          studioUrl: 'https://raggiesoftstudio.com/help-studio',
+          imageUrl: 'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-help-studio.jpg',
+          imageAlt: 'RaggieSoft Help Studio 3D workstation box and feature card showing .CHM/.HLP migration, modular .rshm packs, Named Pipe F1 routing, and VPAT 2.5'
         }
       ]
     },
     {
-      pillarCode: 'PILLAR 02 • COMPILE-TIME ACCESSIBILITY & DOCUMENT COMPLIANCE',
-      title: 'Shift-Left Source-Code WCAG 2.2 AA, Section 508 & ISO 14289-1 PDF/UA-1',
+      pillarCode: 'PILLAR 02 • COMPILE-TIME ACCESSIBILITY & STRUCTURED COMPLIANCE',
+      title: 'Shift-Left Source-Code WCAG 2.2 AA, Section 508 & ISO 14289-1 Compilation',
       executiveOutcome:
-        'Catch accessibility defects in source code and compile tagged PDF/UA-1 manuals and forms without manual post-processing.',
+        'Catch accessibility defects directly in source code and compile tagged technical manuals and accessible forms deterministically from plain text.',
       tools: [
         {
           name: 'RaggieSoft Accessibility Studio',
@@ -185,15 +191,19 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
           cliAndSchema: 'a11y-studio-cli.exe • .a11yproj / SARIF 2.1.0',
           summary:
             'Offline source-level HTML/JSX/Angular/Svelte/WebVTT WCAG 2.2 AA & Section 508 workstation IDE and CI gate (301 target of a11y.raggiesoft.com).',
-          studioUrl: 'https://raggiesoftstudio.com/accessibility-studio'
+          studioUrl: 'https://raggiesoftstudio.com/accessibility-studio',
+          imageUrl: 'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-accessibility-studio.jpg',
+          imageAlt: 'RaggieSoft Accessibility Studio 3D workstation box and feature card showing source-level HTML5/ARIA/CSS/WebVTT auditing, Monaco Guided Fix diffs, and SARIF 2.1.0'
         },
         {
           name: 'RaggieSoft Document Studio',
           statusBadge: 'In Active Development',
           cliAndSchema: 'rsdoc.exe • .rsdoc / .rsdf',
           summary:
-            'Deterministic plain-text-to-ISO 14289-1 (PDF/UA-1) manual and accessible AcroForm compiler with built-in Matterhorn Protocol byte verification.',
-          studioUrl: 'https://raggiesoftstudio.com/document-studio'
+            'Deterministic plain-text-to-ISO 14289-1 tagged technical manual and accessible form compiler with built-in Matterhorn Protocol byte verification.',
+          studioUrl: 'https://raggiesoftstudio.com/document-studio',
+          imageUrl: 'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-document-studio.jpg',
+          imageAlt: 'RaggieSoft Document Studio 3D workstation box and feature card showing plain-text Markdown compilation to verified tagged technical manuals and forms'
         }
       ]
     },
@@ -209,7 +219,9 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
           cliAndSchema: 'rstbuild.exe • .rstp',
           summary:
             'Plain-text Markdown + WebVTT compiler producing < 50 KB WCAG 2.2 AA SCORM 1.2, SCORM 2004, xAPI, and cmi5 packages for enterprise LMS deployments.',
-          studioUrl: 'https://raggiesoftstudio.com/training-studio'
+          studioUrl: 'https://raggiesoftstudio.com/training-studio',
+          imageUrl: 'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-training-studio.jpg',
+          imageAlt: 'RaggieSoft Training Studio 3D workstation box and feature card showing plain-text .rstp compilation into < 50 KB WCAG 2.2 AA SCORM 1.2 and 2004 courseware'
         },
         {
           name: 'RaggieSoft Localization Studio',
@@ -217,7 +229,9 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
           cliAndSchema: 'rsloc.exe • .rsloc / XLIFF 2.1',
           summary:
             'Local-first string table, XLIFF 2.1, Delivery Studio .rslang, and WebVTT localization workbench enforcing format-token and Win32 &Key accelerator safety.',
-          studioUrl: 'https://raggiesoftstudio.com/localization-studio'
+          studioUrl: 'https://raggiesoftstudio.com/localization-studio',
+          imageUrl: 'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-localization-studio.jpg',
+          imageAlt: 'RaggieSoft Localization Studio 3D workstation box and feature card showing XLIFF 2.1, format-token locking, <= 25 CPS caption checks, and BCP 47 validation'
         }
       ]
     },
@@ -233,7 +247,9 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
           cliAndSchema: 'rspub.exe • .rspub / .rssc',
           summary:
             'Free MIT digital book, Story Crossroads branching-narrative graph auditor, WCAG theme validator, and author-signed reader add-on compiler.',
-          studioUrl: 'https://raggiesoftstudio.com/publishing-studio'
+          studioUrl: 'https://raggiesoftstudio.com/publishing-studio',
+          imageUrl: 'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-publishing-studio.jpg',
+          imageAlt: 'RaggieSoft Publishing Studio 3D workstation box and feature card showing .EPUB/.DOCX/Markdown import, Story Crossroads branch canvas, and WCAG 2.2 AA'
         },
         {
           name: 'RaggieSoft Audio Studio',
@@ -241,7 +257,9 @@ export const STUDIO_EXPLAINER: StudioExplainerData = {
           cliAndSchema: 'rsaudio.exe • .rsap / .vtt',
           summary:
             'Free MIT real-time WASAPI waveform tap-to-sync WebVTT caption/lyric studio, <= 22 CPS reading-speed gate, and ISO 3901 ISRC validator.',
-          studioUrl: 'https://raggiesoftstudio.com/audio-studio'
+          studioUrl: 'https://raggiesoftstudio.com/audio-studio',
+          imageUrl: 'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-audio-studio.jpg',
+          imageAlt: 'RaggieSoft Audio Studio 3D workstation box and feature card showing visual waveform tap-to-sync .VTT lyrics, <= 22 CPS auditor, and album add-on packager'
         }
       ]
     }

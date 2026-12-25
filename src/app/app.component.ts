@@ -17,14 +17,16 @@
  *
  * 2. How does our 3-Tier "Listening Room" Information Architecture work?
  *    To give recruiters both instant `Cmd+F` scannability AND deep engineering
- *    documentation, `syncRouteFromPathname()` routes across **47 URLs**:
- *      - **Tier 1 (`/` — `'dossier'`)**: Complete all-in-one homepage dossier
- *        showing every card across all 5 sections for fast `Cmd+F` search.
- *      - **Tier 2 (`/<section>`)**: Five dedicated section landing hubs
- *        (`/web-apps`, `/case-studies`, `/build-team`, `/experience`, `/education`).
- *      - **Tier 3 (`/<section>/<slug>`)**: 41 individual deep-dive pages (`21`
- *        web apps + `6` case studies + `7` CI/CD tools + `4` career roles + `3`
- *        credentials) with sibling switcher pills and circular Prev/Next links!
+ *    documentation, `syncRouteFromPathname()` routes across **51 URLs**:
+ *      - **Tier 1 (`/` — `'dossier'`)**: Complete all-in-one centered homepage
+ *        dossier showing every card across all 5 sections for fast `Cmd+F` search.
+ *      - **Tier 2 (`/<section>` + `/raggiesoft-studio`)**: Dedicated Studio
+ *        explainer plus five section landing hubs (`/web-apps`, `/case-studies`,
+ *        `/build-team`, `/experience`, `/education`) with a `left: 0` flush-left
+ *        sticky navigation sidebar.
+ *      - **Tier 3 (`/<section>/<slug>`)**: 44 individual deep-dive pages (`21`
+ *        web apps + `9` case studies + `7` CI/CD tools + `4` career roles + `3`
+ *        credentials) with a persistent flush-left sibling rail and Prev/Next links!
  *
  * 3. Accessibility & Progressive Enhancement Highlights:
  *    - **Same-Document View Transitions + Heading Focus Handoff**: Uses
@@ -66,6 +68,9 @@ import {
   EducationEntry,
   ExperienceEntry,
   HIRING_PARAMETERS,
+  InteriorSidebarAnchor,
+  InteriorSidebarConfig,
+  PORTFOLIO_STATIC_ROUTES,
   POLYGLOT_ECOSYSTEM,
   PortfolioView,
   ROLE_LENSES,
@@ -145,12 +150,22 @@ export class AppComponent implements OnInit {
   @ViewChild('caseStudyEmbedIframe')
   private caseStudyEmbedIframeRef?: ElementRef<HTMLIFrameElement>;
 
+  /**
+   * Reference to `<aside #interiorSidebarEl>` on interior routes so when a user
+   * navigates between deep-dive items (for instance, Web App #01 -> #19), the
+   * newly active `[aria-current="page"]` row scrolls gently into view inside
+   * the independent left rail without disturbing main-window scroll position.
+   */
+  @ViewChild('interiorSidebarEl')
+  private interiorSidebarRef?: ElementRef<HTMLElement>;
+
   /*
    * ---------------------------------------------------------------------------
    * READ-ONLY DATASETS EXPOSED TO `app.component.html`
    * ---------------------------------------------------------------------------
    */
   protected readonly profile = EXECUTIVE_PROFILE;
+  protected readonly totalStaticRoutes = 1 + PORTFOLIO_STATIC_ROUTES.length;
   protected readonly sectionLandings = SECTION_LANDINGS;
   protected readonly roleLenses = ROLE_LENSES;
   protected readonly hiringParameters = HIRING_PARAMETERS;
@@ -215,6 +230,55 @@ export class AppComponent implements OnInit {
   protected readonly isEducationSection = computed(() => {
     const v = this.activeView();
     return v === 'education-overview' || v === 'education-detail';
+  });
+
+  /**
+   * Returns `true` on all 50 interior routes (`/raggiesoft-studio`, the 5 section
+   * hubs, and all 44 individual deep-dive pages) and `false` on the root `/`
+   * All-in-One Dossier—pinning `<aside class="mpr-left-sidebar">` flush left
+   * (`left: 0`) strictly on interior routes while keeping `/` centered!
+   */
+  protected readonly isInteriorRoute = computed(
+    () => this.activeView() !== 'dossier'
+  );
+
+  /**
+   * Normalized canonical pathname for the currently active route (e.g.,
+   * `'/case-studies/agentic-multimodal-accessibility'`).
+   * Why do we need this for `#anchor` links? Because `src/index.html` declares
+   * `<base href="/">`, a bare `href="#section"` would otherwise resolve to
+   * `/#section` (jumping back to the homepage)! Prefixing `currentRoutePath()`
+   * keeps every `"On This Page"` link anchored to the current sub-route.
+   */
+  protected readonly currentRoutePath = computed<string>(() => {
+    const view = this.activeView();
+    const slug = this.activeItemSlug();
+    switch (view) {
+      case 'studio-overview':
+        return '/raggiesoft-studio';
+      case 'web-apps-overview':
+        return '/web-apps';
+      case 'web-app-detail':
+        return slug ? `/web-apps/${slug}` : '/web-apps';
+      case 'case-studies-overview':
+        return '/case-studies';
+      case 'case-study-detail':
+        return slug ? `/case-studies/${slug}` : '/case-studies';
+      case 'build-team-overview':
+        return '/build-team';
+      case 'build-team-member':
+        return slug ? `/build-team/${slug}` : '/build-team';
+      case 'experience-overview':
+        return '/experience';
+      case 'experience-detail':
+        return slug ? `/experience/${slug}` : '/experience';
+      case 'education-overview':
+        return '/education';
+      case 'education-detail':
+        return slug ? `/education/${slug}` : '/education';
+      default:
+        return '/';
+    }
   });
 
   /**
@@ -324,6 +388,238 @@ export class AppComponent implements OnInit {
   );
 
   /**
+   * Dynamically builds the context-aware view-model for `<aside class="mpr-left-sidebar">`
+   * (and the matching mobile hamburger drawer section on `< 64rem` screens)
+   * across all 50 interior routes, returning `null` on `/`.
+   */
+  protected readonly interiorSidebar = computed<InteriorSidebarConfig | null>(() => {
+    const view = this.activeView();
+    const slug = this.activeItemSlug();
+    if (view === 'dossier') {
+      return null;
+    }
+
+    // 1. Engineering, Applied GenAI & Accessibility Case Studies (`/case-studies` & `/case-studies/:id`)
+    if (view === 'case-studies-overview' || view === 'case-study-detail') {
+      const study = this.activeCaseStudy();
+      const anchors: InteriorSidebarAnchor[] =
+        view === 'case-studies-overview'
+          ? [
+              { id: 'top', label: 'Overview & Discipline Filter', icon: 'ph-duotone ph-funnel' },
+              { id: 'section-catalog', label: `All ${this.caseStudiesList.length} Case Studies`, icon: 'ph-duotone ph-files' }
+            ]
+          : [
+              { id: 'top', label: 'Problem & Outcomes', icon: 'ph-duotone ph-target' },
+              { id: 'case-engineering-breakdown', label: 'Engineering & QA Breakdown', icon: 'ph-duotone ph-wrench' },
+              ...(study?.liveEmbedDemos && study.liveEmbedDemos.length > 0
+                ? [{ id: 'live-embed-sandbox', label: 'Live Fluid Embed Sandbox', icon: 'ph-duotone ph-film-strip' }]
+                : []),
+              ...(study?.deepDiveSections && study.deepDiveSections.length > 0
+                ? [{ id: 'case-extended-analysis', label: 'Extended Architecture', icon: 'ph-duotone ph-magnifying-glass' }]
+                : []),
+              ...(study?.visualFigures && study.visualFigures.length > 0
+                ? [{ id: 'case-visual-artifacts', label: 'Visual Pipeline Artifacts', icon: 'ph-duotone ph-images' }]
+                : []),
+              { id: 'case-pagination', label: 'Previous / Next Study', icon: 'ph-duotone ph-arrows-left-right' }
+            ];
+
+      return {
+        tocHeading: 'On This Page',
+        anchors,
+        siblingHeading: `Case Studies (${this.caseStudiesList.length})`,
+        siblingAriaLabel: 'Case Studies Navigation',
+        siblingIcon: 'ph-duotone ph-compass',
+        siblings: [
+          {
+            href: '/case-studies',
+            label: `All ${this.caseStudiesList.length} Case Studies`,
+            icon: 'ph-duotone ph-squares-four',
+            isActive: view === 'case-studies-overview'
+          },
+          ...this.caseStudiesList.map((c) => ({
+            href: `/case-studies/${c.id}`,
+            label: c.shortName,
+            icon: 'ph-duotone ph-file-code',
+            isActive: view === 'case-study-detail' && slug === c.id
+          }))
+        ]
+      };
+    }
+
+    // 2. Live Web Application Ecosystem (`/web-apps` & `/web-apps/:id`)
+    if (view === 'web-apps-overview' || view === 'web-app-detail') {
+      const anchors: InteriorSidebarAnchor[] =
+        view === 'web-apps-overview'
+          ? [
+              { id: 'top', label: 'Overview & Stack Filter', icon: 'ph-duotone ph-funnel' },
+              { id: 'section-catalog', label: `All ${this.ecosystemList.length} Web Apps`, icon: 'ph-duotone ph-globe' }
+            ]
+          : [
+              { id: 'top', label: 'Overview & Telemetry', icon: 'ph-duotone ph-target' },
+              { id: 'webapp-architecture', label: 'Architecture & Section 508', icon: 'ph-duotone ph-shield-check' },
+              { id: 'webapp-pagination', label: 'Previous / Next App', icon: 'ph-duotone ph-arrows-left-right' }
+            ];
+
+      return {
+        tocHeading: 'On This Page',
+        anchors,
+        siblingHeading: `Live Web Apps (${this.ecosystemList.length})`,
+        siblingAriaLabel: 'Live Web Applications Navigation',
+        siblingIcon: 'ph-duotone ph-globe',
+        siblings: [
+          {
+            href: '/web-apps',
+            label: `All ${this.ecosystemList.length} Web Apps`,
+            icon: 'ph-duotone ph-squares-four',
+            isActive: view === 'web-apps-overview'
+          },
+          ...this.ecosystemList.map((p) => ({
+            href: `/web-apps/${p.id}`,
+            label: p.shortName,
+            icon: 'ph-duotone ph-app-window',
+            isActive: view === 'web-app-detail' && slug === p.id
+          }))
+        ]
+      };
+    }
+
+    // 3. CI/CD & Media Automation Tooling (`/build-team` & `/build-team/:slug`)
+    if (view === 'build-team-overview' || view === 'build-team-member') {
+      const anchors: InteriorSidebarAnchor[] =
+        view === 'build-team-overview'
+          ? [
+              { id: 'top', label: '5-Stage Pipeline Topology', icon: 'ph-duotone ph-stack' },
+              { id: 'section-catalog', label: `All ${this.buildTeamProfiles.length} CI/CD Modules`, icon: 'ph-duotone ph-terminal-window' }
+            ]
+          : [
+              { id: 'top', label: 'Module Overview & CLI', icon: 'ph-duotone ph-terminal-window' },
+              { id: 'module-implementation', label: 'Capabilities & Rationale', icon: 'ph-duotone ph-wrench' },
+              { id: 'module-terminal', label: 'Terminal Verification Log', icon: 'ph-duotone ph-code' },
+              { id: 'module-pagination', label: 'Previous / Next Module', icon: 'ph-duotone ph-arrows-left-right' }
+            ];
+
+      return {
+        tocHeading: 'On This Page',
+        anchors,
+        siblingHeading: `CI/CD Tooling (${this.buildTeamProfiles.length})`,
+        siblingAriaLabel: 'CI/CD and Media Automation Modules',
+        siblingIcon: 'ph-duotone ph-terminal-window',
+        siblings: [
+          {
+            href: '/build-team',
+            label: 'CI/CD Suite Overview',
+            icon: 'ph-duotone ph-squares-four',
+            isActive: view === 'build-team-overview'
+          },
+          ...this.buildTeamProfiles.map((m) => ({
+            href: `/build-team/${m.slug}`,
+            label: `${m.name} (${m.shortLabel})`,
+            icon: 'ph-duotone ph-gear-six',
+            isActive: view === 'build-team-member' && slug === m.slug
+          }))
+        ]
+      };
+    }
+
+    // 4. Professional Experience (`/experience` & `/experience/:slug`)
+    if (view === 'experience-overview' || view === 'experience-detail') {
+      const anchors: InteriorSidebarAnchor[] =
+        view === 'experience-overview'
+          ? [
+              { id: 'top', label: 'W-2 Availability Overview', icon: 'ph-duotone ph-briefcase' },
+              { id: 'section-catalog', label: `Work History (${this.experienceList.length} Roles)`, icon: 'ph-duotone ph-buildings' }
+            ]
+          : [
+              { id: 'top', label: 'Role & HR Verification', icon: 'ph-duotone ph-briefcase' },
+              { id: 'experience-deliverables', label: 'Deliverables & Practices', icon: 'ph-duotone ph-wrench' },
+              { id: 'experience-pagination', label: 'Previous / Next Role', icon: 'ph-duotone ph-arrows-left-right' }
+            ];
+
+      return {
+        tocHeading: 'On This Page',
+        anchors,
+        siblingHeading: `Experience (${this.experienceList.length})`,
+        siblingAriaLabel: 'Professional Experience Timeline',
+        siblingIcon: 'ph-duotone ph-briefcase',
+        siblings: [
+          {
+            href: '/experience',
+            label: `All ${this.experienceList.length} Career Roles`,
+            icon: 'ph-duotone ph-squares-four',
+            isActive: view === 'experience-overview'
+          },
+          ...this.experienceList.map((e) => ({
+            href: `/experience/${e.slug}`,
+            label: e.shortName,
+            icon: 'ph-duotone ph-buildings',
+            isActive: view === 'experience-detail' && slug === e.slug
+          }))
+        ]
+      };
+    }
+
+    // 5. Education & Credentials (`/education` & `/education/:slug`)
+    if (view === 'education-overview' || view === 'education-detail') {
+      const anchors: InteriorSidebarAnchor[] =
+        view === 'education-overview'
+          ? [
+              { id: 'top', label: 'Academic & AHP Eligibility', icon: 'ph-duotone ph-graduation-cap' },
+              { id: 'section-catalog', label: `All ${this.educationList.length} Credentials`, icon: 'ph-duotone ph-certificate' }
+            ]
+          : [
+              { id: 'top', label: 'Credential Summary', icon: 'ph-duotone ph-graduation-cap' },
+              { id: 'education-competencies', label: 'Competencies & Tie-In', icon: 'ph-duotone ph-wrench' },
+              { id: 'education-pagination', label: 'Previous / Next Credential', icon: 'ph-duotone ph-arrows-left-right' }
+            ];
+
+      return {
+        tocHeading: 'On This Page',
+        anchors,
+        siblingHeading: `Education (${this.educationList.length})`,
+        siblingAriaLabel: 'Education and Credentials Navigation',
+        siblingIcon: 'ph-duotone ph-graduation-cap',
+        siblings: [
+          {
+            href: '/education',
+            label: `All ${this.educationList.length} Credentials`,
+            icon: 'ph-duotone ph-squares-four',
+            isActive: view === 'education-overview'
+          },
+          ...this.educationList.map((ed) => ({
+            href: `/education/${ed.slug}`,
+            label: ed.shortName,
+            icon: 'ph-duotone ph-certificate',
+            isActive: view === 'education-detail' && slug === ed.slug
+          }))
+        ]
+      };
+    }
+
+    // 6. RaggieSoft Studio Architectural Explainer (`/raggiesoft-studio`)
+    return {
+      tocHeading: 'On This Page',
+      anchors: [
+        { id: 'top', label: 'Platform Overview', icon: 'ph-duotone ph-package' },
+        { id: 'studio-flagship', label: 'Flagship Delivery Studio', icon: 'ph-duotone ph-rocket-launch' },
+        { id: 'studio-pillars', label: '8-Tool Roadmap (4×2)', icon: 'ph-duotone ph-squares-four' },
+        { id: 'studio-governance', label: 'Licensing & Governance', icon: 'ph-duotone ph-scales' }
+      ],
+      siblingHeading: 'Related Studio Specs',
+      siblingAriaLabel: 'Related RaggieSoft Studio Case Studies and Portals',
+      siblingIcon: 'ph-duotone ph-stack',
+      siblings: [
+        { href: '/raggiesoft-studio', label: 'Studio Architecture Hub', icon: 'ph-duotone ph-package', isActive: true },
+        { href: '/case-studies/raggiesoft-delivery-studio', label: 'CASE-06 • RaggieSoft Studio', icon: 'ph-duotone ph-file-code', isActive: false },
+        { href: '/case-studies/runebreaker-collector-delivery', label: 'CASE-07 • Runebreaker Dogfood', icon: 'ph-duotone ph-game-controller', isActive: false },
+        { href: '/case-studies/odu-section-508-gatekeeper', label: 'CASE-02 • ODU 508 & LMS', icon: 'ph-duotone ph-shield-check', isActive: false },
+        { href: '/case-studies/agentic-multimodal-accessibility', label: 'CASE-09 • Agentic A11y & QA', icon: 'ph-duotone ph-terminal-window', isActive: false },
+        { href: '/web-apps/raggiesoft-studio', label: '02 • raggiesoftstudio.com', icon: 'ph-duotone ph-globe', isActive: false },
+        { href: '/web-apps/raggiesoft-dev', label: '03 • raggiesoft.dev', icon: 'ph-duotone ph-code', isActive: false }
+      ]
+    };
+  });
+
+  /**
    * Role-Lens Filter, Color Scheme, and Mobile Drawer Signals:
    */
   protected readonly activeLens = signal<RoleLens>('all');
@@ -422,8 +718,8 @@ export class AppComponent implements OnInit {
         this.osPrefersDark.set(event.matches);
       });
 
-      // Auto-close mobile navigation drawer if viewport widens to desktop (>= 48rem)
-      const desktopQuery = win.matchMedia('(min-width: 48rem)');
+      // Auto-close mobile navigation drawer if viewport widens to desktop (>= 64rem / 1024px)
+      const desktopQuery = win.matchMedia('(min-width: 64rem)');
       desktopQuery.addEventListener('change', (event: MediaQueryListEvent) => {
         if (event.matches && this.mobileMenuOpen()) {
           this.mobileMenuOpen.set(false);
@@ -514,6 +810,14 @@ export class AppComponent implements OnInit {
         win.setTimeout(() => {
           const mainHeading = this.document.getElementById('page-main-heading');
           mainHeading?.focus({ preventScroll: true });
+
+          // Keep the newly active sibling link visible inside the independent
+          // flush-left `<aside>` scroll container without scrolling the window.
+          const activeRailLink =
+            this.interiorSidebarRef?.nativeElement.querySelector<HTMLElement>(
+              'a[aria-current="page"]'
+            );
+          activeRailLink?.scrollIntoView({ block: 'nearest' });
         }, 20);
       }
     };
@@ -664,6 +968,48 @@ export class AppComponent implements OnInit {
    * UI EVENT HANDLERS (MOBILE MENU, ESCAPE DISMISSAL, FILTER & THEME)
    * ===========================================================================
    */
+
+  /**
+   * Smoothly jumps to an in-page `#anchor` section from the flush-left sidebar
+   * or mobile drawer without `<base href="/">` redirecting to `/#<anchorId>`.
+   */
+  protected scrollToSectionAnchor(anchorId: string, event?: MouseEvent): void {
+    if (
+      event &&
+      (event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        event.button !== 0)
+    ) {
+      return;
+    }
+
+    const win = this.document.defaultView;
+    if (!win) {
+      return;
+    }
+
+    event?.preventDefault();
+    this.closeMobileMenu();
+
+    const fullHref = `${this.currentRoutePath()}#${anchorId}`;
+    win.history.replaceState({}, '', fullHref);
+
+    const targetEl = this.document.getElementById(anchorId);
+    if (!targetEl) {
+      return;
+    }
+
+    const prefersReducedMotion =
+      typeof win.matchMedia === 'function' &&
+      win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    targetEl.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'start'
+    });
+  }
 
   protected toggleMobileMenu(): void {
     this.mobileMenuOpen.update((open) => !open);
